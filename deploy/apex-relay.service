@@ -1,0 +1,29 @@
+[Unit]
+Description=Apex Relay storefront
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=apex-relay
+StateDirectoryMode=0700
+CacheDirectory=apex-relay
+WorkingDirectory=/opt/apex-relay/current
+EnvironmentFile=/etc/apex-relay.env
+Environment=HOSTNAME=127.0.0.1 PORT=4549 NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

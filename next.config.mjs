@@ -1,5 +1,5 @@
 export default {
-  ...(process.env.APEX_PACKAGE === "windows" ? { output: "standalone" } : {}),
+  ...(["windows", "standalone"].includes(process.env.APEX_PACKAGE) ? { output: "standalone" } : {}),
   outputFileTracingRoot: process.cwd(),
   distDir: ".next-payments",
   htmlLimitedBots: /.*/,
