@@ -19,13 +19,28 @@ const sources={
   "hjc": "https://www.hmsmotorsport.com/cdn/shop/files/V0001286_0001286_HJC.svg?v=1762982633&width=300",
   "racecom": "https://www.hmsmotorsport.com/cdn/shop/files/RaceComTracComMaster_FixedRacecomA_July2020.svg?height=50&v=1763082487",
   "takata": "https://www.hmsmotorsport.com/cdn/shop/files/TK-RA-O-Green-P-L_2013.svg?v=1747847287&width=80",
-  "mark20": "https://www.hmsmotorsport.com/cdn/shop/files/V0001312_0001312_IOLOGO-high_res.svg?v=1762545395&width=300",
-  "mark21": "https://www.hmsmotorsport.com/cdn/shop/files/XX00008_XX00017_Asset_1.svg?v=1762982385&width=300",
-  "mark32": "https://www.hmsmotorsport.com/cdn/shop/files/V0001028_0001028_logo_1.svg?v=1762982102&width=300",
-  "mark34": "https://www.hmsmotorsport.com/cdn/shop/files/V0001825_0001825_2020-headerlogo_1080x_f09ae4d1-0e84-41b7-8a70-b5e9b9513b0d.png?v=1762545369&width=300",
-  "schuberth-performance": "https://www.hmsmotorsport.com/cdn/shop/files/Schuberth-Performance-Logo.svg?height=50&v=1763082209",
-  "motorola": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/motorola.svg"
+  "motorola": "https://www.hmsmotorsport.com/cdn/shop/files/XX00008_XX00017_Asset_1.svg?v=1762982385&width=300",
+  "io-port": "https://www.hmsmotorsport.com/cdn/shop/files/V0001312_0001312_IOLOGO-high_res.svg?v=1762545395&width=300",
+  "stand-21": "https://rally.build/cdn/shop/collections/stand-21_1200x1200.jpg?v=1676569320",
+  "g-force": "https://s.turbifycdn.com/aah/yhst-11169648428637/g-force-34.gif"
 };
+for (const [brand,site] of Object.entries({'chicane':'https://www.chicaneracing.com/','gforce':'https://www.gforce.com/','chicaneog':'https://www.ogracing.com/en-ca/blogs/news/introducing-chicane-the-sole-of-racing'})) {
+  try {
+    const page=await fetch(site,{signal:AbortSignal.timeout(12000)});
+    const html=await page.text();
+    console.log('Page',brand,page.status,page.url);
+    let idx=0;
+    for (const img of html.match(/<img\b[^>]+>/gi)||[]) {
+      const path=img.match(/\s(?:data-src|src)=["']([^"']+)["']/i)?.[1];
+      if(!path||path.startsWith('data:')||!(/logo/i.test(img)||idx===0))continue;
+      const url=new URL(path.replaceAll('&amp;','&').replace('{width}','500'),page.url);
+      if(url.protocol!=='https:'||!['chicaneracing.com','www.chicaneracing.com','www.gforce.com','cdn.shopify.com','www.ogracing.com','static.wixstatic.com'].includes(url.hostname)||Object.values(sources).includes(url.href))continue;
+      sources[brand+idx++]=url.href;
+      console.log('Candidate',brand+(idx-1),url.href);
+      if(idx>=4)break;
+    }
+  }catch(err){console.log('Page error',brand,err.message)}
+}
 await mkdir('assets/originals',{recursive:true});
 await writeFile('assets/source-urls.json', JSON.stringify(sources,null,2));
 for (const [key,url] of Object.entries(sources)) {
@@ -35,15 +50,19 @@ for (const [key,url] of Object.entries(sources)) {
     const data=Buffer.from(await response.arrayBuffer());
     if(data.length>4000000) throw new Error('Too large');
     const {format,width,height} = await sharp(data).metadata();
-    if(!['svg','png','jpeg','webp'].includes(format)) throw new Error('Format');
+    if(!['svg','png','jpeg','webp','gif'].includes(format)) throw new Error('Format');
     if(format==='svg' && /<script|onload=|<foreignObject|<image\b|<!ENTITY/i.test(data.toString())) throw new Error('Unexpected SVG');
     await writeFile('assets/originals/'+key+'.'+format,data);
     const preview=await sharp(data,{density:format==='svg'?240:72})
       .resize(420,200,{fit:'inside',withoutEnlargement:format!=='svg'}).webp({lossless:true}).toBuffer();
     await writeFile('assets/'+key+'.webp',preview);
     console.log('Mark',key,format,width,height,data.length,preview.length);
+    if(data.length<=145000&&!/^(chicane|gforce)/.test(key)){
+      const {gzipSync}=await import('node:zlib');
+      for(const chunk of gzipSync(data).toString('base64').match(/.{1,5000}/g)) console.log('Original',key+'.'+format,chunk);
+    }
     // Data URIs for the public, rasterized review sheet. Retain original files separately.
-    if(preview.length<65000){
+    if(/^(stand-21|g-force|chicane|gforce)/.test(key)&&preview.length<50000){
       for(const chunk of preview.toString('base64').match(/.{1,5000}/g)) console.log('Preview',key,chunk);
     }
   } catch(e){console.log('Unavailable',key,e.message)}
