@@ -1,13 +1,18 @@
-name: Validate Apex Relay brand assets
+name: Validate Apex Relay catalog assets
 on:
   push:
     branches: [catalog/brand-assets-check]
 permissions:
   contents: read
 jobs:
-  logos:
+  catalogue:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        group: [0,1,2,3,4,5,6]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -16,10 +21,10 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Validate official brand images
-        run: node scripts/brand-sources.mjs
+      - name: Check public product images and variant data
+        run: node scripts/brand-sources.mjs ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
         with:
-          name: Apex-Relay-Brand-Review
+          name: Product-media-${{ matrix.group }}
           path: assets/
           retention-days: 5
