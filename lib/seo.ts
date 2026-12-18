@@ -1,0 +1,295 @@
+import type { Metadata } from "next";
+import {
+  type Product,
+  activePrice,
+  titleFor,
+  stock,
+  picture,
+  group,
+  listPath,
+  pathFor,
+  nav,
+  leaves,
+} from "./catalog";
+import { productContent } from "./product-content";
+import { collectionContent, PAGE_SIZE } from "./collections-content";
+import { guides, policies } from "./info";
+import { publicStore } from "./publication";
+
+export const privateRoutes = new Set([
+  "cart",
+  "checkout",
+  "account",
+  "order-confirmation",
+  "orders/track",
+  "admin",
+  "search",
+  "compare",
+  "returns/start",
+  "support",
+]);
+export const pageName = (k: string) =>
+  k.startsWith("guides/") ? titleFor(k.slice(7)) : titleFor(k);
+export function productImages(p: Product, all: Product[]) {
+  const i = [1, 2, 7, 19].indexOf(p.photo);
+  if (p.components)
+    return [
+      ...new Set([
+        p.photo,
+        ...p.components
+          .map((id) => all.find((z) => z.slug === id)?.photo)
+          .filter((n): n is number => !!n),
+      ]),
+    ].map(picture);
+  return (i < 0 ? [p.photo] : [p.photo, 37 + i, 41 + i]).map(picture);
+}
+export function summary(p: Product) {
+  return Array.from(new Set([p.desc, productContent(p).description])).join(" ");
+}
+export function sizeText(p: Product, size: string) {
+  return size === "One"
+    ? ""
+    : p.system === "cm"
+      ? size + " cm"
+      : ["EU", "US"].includes(p.system)
+        ? p.system + " " + size
+        : "Size " + size;
+}
+export function productSchema(p: Product, all: Product[], base: string) {
+  const content = productContent(p);
+  const common = {
+    description: summary(p),
+    category: leaves[p.cat],
+    brand: { "@type": "Brand", name: p.brand },
+    color: p.color,
+    image: productImages(p, all).map((src) => base + src),
+    keywords: content.tags.join(", "),
+  };
+  const variants = p.variants.map((v) => {
+    const url = base + pathFor(p, v.id);
+    const inStock = v.stock > 0 && (!p.components || stock(p, all) > 0);
+    return {
+      "@type": "Product",
+      "@id": url + "#product",
+      ...common,
+      name: [content.title, sizeText(p, v.size)].filter(Boolean).join(", "),
+      sku: v.id,
+      url,
+      ...(v.size !== "One" ? { size: sizeText(p, v.size) } : {}),
+      ...(!p.demo && v.gtin ? { gtin: v.gtin } : {}),
+      ...(!p.demo && v.mpn ? { mpn: v.mpn } : {}),
+      offers: {
+        "@type": "Offer",
+        url,
+        price: (activePrice(p) / 100).toFixed(2),
+        priceCurrency: "USD",
+        itemCondition: "https://schema.org/NewCondition",
+        availability:
+          "https://schema.org/" + (inStock ? "InStock" : "OutOfStock"),
+        ...(p.was && p.end && p.end > Date.now() && p.was > p.price
+          ? { priceValidUntil: new Date(p.end).toISOString().slice(0, 10) }
+          : {}),
+      },
+    };
+  });
+  return {
+    "@context": "https://schema.org",
+    ...(variants.length > 1
+      ? {
+          "@type": "ProductGroup",
+          "@id": base + pathFor(p) + "#group",
+          ...common,
+          url: base + pathFor(p),
+          name: content.title,
+          productGroupID: p.slug,
+          variesBy: ["https://schema.org/size"],
+          hasVariant: variants,
+        }
+      : variants[0]),
+  };
+}
+export function breadcrumbSchema(base: string, k: string, p?: Product) {
+  const path = p?.cat || k,
+    first = path.split("/")[0];
+  const entries = [["", "Home"]];
+  if (first !== path && (nav[first] || first === "brands"))
+    entries.push([first, titleFor(first)]);
+  if (first === "guides") entries.push(["fit-guides", "Fit guides"]);
+  entries.push([path, pageName(path)]);
+  if (p) entries.push([k, p.name]);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: entries.map(([url, name], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: base + "/" + url,
+      name,
+    })),
+  };
+}
+export function jsonForHtml(data: unknown) {
+  return JSON.stringify(data)
+    .replaceAll("<", "\\u003c")
+    .replaceAll(">", "\\u003e")
+    .replaceAll("&", "\\u0026");
+}
+export function cleanList(k: string, all: Product[], page: number) {
+  return all
+    .filter((p) => group(p, k))
+    .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+}
+export function listSchema(
+  base: string,
+  k: string,
+  all: Product[],
+  page: number,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: collectionContent(k, all).title,
+    itemListElement: cleanList(k, all, page).map((p, i) => ({
+      "@type": "ListItem",
+      position: (page - 1) * PAGE_SIZE + i + 1,
+      url: base + pathFor(p),
+      name: p.name,
+    })),
+  };
+}
+const staticDescriptions: Record<string, string> = {
+  "": "Shop auto racing helmets, karting suits, driver gear, motorcycle leathers and pit radios. Compare equipment, check sizes and build a driver kit.",
+  "fit-guides":
+    "Find measurement tips for race helmets, suits, gloves and boots, plus guidance on matching radio connectors and vehicle equipment.",
+  brands:
+    "Browse motorsport equipment by brand, from helmet systems and crew radios to race suits and track footwear.",
+  "special-orders":
+    "Request help with made to measure racing suits, driver cooling gear or a specific size and fit.",
+  "motorcycle/custom":
+    "Describe your motorcycle suit requirements and request help with sizing, fit and customization.",
+  "communications/kit-builder":
+    "Match a driver radio, crew headset, in-car cable, helmet audio and steering wheel switch. Review the parts and total cost together.",
+  contact:
+    "Get help choosing equipment or send a question about sizes, compatibility and order status.",
+};
+export function routeMeta(
+  base: string,
+  k: string,
+  all: Product[],
+  q: Record<string, string>,
+  p?: Product,
+  overrides: Record<string, string> = {},
+): Metadata {
+  const collection = listPath(k);
+  const page = collection ? Math.max(1, Math.trunc(Number(q.page) || 1)) : 1;
+  const facets =
+    collection &&
+    Object.keys(q).some(
+      (key) =>
+        !key.startsWith("utm_") && !["gclid", "fbclid", "page"].includes(key),
+    );
+  const url = base + "/" + k + (!facets && page > 1 ? "?page=" + page : "");
+  const listing = collection ? collectionContent(k, all) : null;
+  const content = p ? productContent(p) : null;
+  const title =
+    (content?.metaTitle ||
+      listing?.title ||
+      (k
+        ? pageName(k)
+        : "Racing Helmets, Driver Gear & Motorsport Equipment")) +
+    (page > 1 && !facets ? " | Page " + page : "");
+  const raw =
+    content?.metaDescription ||
+    listing?.description ||
+    staticDescriptions[k] ||
+    overrides[k] ||
+    policies[k] ||
+    (k.startsWith("guides/") ? guides[k.slice(7)] : null) ||
+    title + " at Apex Relay.";
+  const description = (typeof raw === "string" ? raw : title)
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(.{80,157})\s.+$/, "$1…");
+  const visible =
+    publicStore() &&
+    !privateRoutes.has(k) &&
+    !facets &&
+    (!k.startsWith("products/") || !!p);
+  const first = p || (collection ? cleanList(k, all, page)[0] : undefined);
+  const images = first
+    ? [
+        {
+          url: base + picture(first.photo),
+          alt: productContent(first).imageAlt,
+        },
+      ]
+    : [
+        {
+          url: base + "/hero.webp",
+          alt: "Driver in a white race helmet with a copper visor",
+        },
+      ];
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    robots: visible
+      ? {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+          },
+        }
+      : { index: false, follow: publicStore() && facets },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Apex Relay",
+      locale: "en_US",
+      type: "website",
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+    ...(p && content
+      ? {
+          keywords: content.tags,
+          other: {
+            "product:price:amount": (activePrice(p) / 100).toFixed(2),
+            "product:price:currency": "USD",
+            "product:brand": p.brand,
+          },
+        }
+      : {}),
+  };
+}
+export function sitemapPaths(all: Product[]) {
+  const paths = new Set([
+    "",
+    "brands",
+    "fit-guides",
+    "special-orders",
+    "contact",
+    ...Object.keys(policies),
+    ...Object.keys(guides).map((k) => "guides/" + k),
+  ]);
+  if (all.some((p) => p.cat.startsWith("communications/")))
+    paths.add("communications/kit-builder");
+  if (all.some((p) => p.cat.startsWith("motorcycle/")))
+    paths.add("motorcycle/custom");
+  for (const k of [
+    "shop",
+    "sale",
+    ...Object.keys(nav),
+    ...Object.keys(leaves),
+    ...new Set(all.map((p) => "brands/" + p.brand.toLowerCase())),
+  ]) {
+    const count = all.filter((p) => group(p, k)).length;
+    for (let page = 1; page <= Math.ceil(count / PAGE_SIZE); page++)
+      paths.add(k + (page === 1 ? "" : "?page=" + page));
+  }
+  return [...paths];
+}

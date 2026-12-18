@@ -1,0 +1,948 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowLeftRight,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+  Ruler,
+  ShoppingCart,
+  Truck,
+  ZoomIn,
+} from "lucide-react";
+import {
+  type Product,
+  type Variant,
+  type Line,
+  activePrice,
+  picture,
+  pathFor,
+  stock,
+  money,
+  matching,
+  group,
+  leaves,
+} from "../lib/catalog";
+import { productContent } from "../lib/product-content";
+import { delivery } from "../lib/commerce";
+import { Modal, useStore } from "./bag";
+import { Card } from "./store";
+
+function sizeLabel(p: Product, size: string) {
+  if (p.system === "cm") return size + " cm";
+  if (p.system === "US" || p.system === "EU") return p.system + " " + size;
+  if (p.cat === "helmets/parts") return size.replace("mm", " mm");
+  return size;
+}
+
+// A SKU can be in the cart on its own and inside a set at the same time.
+function remaining(cart: Line[], v: Variant) {
+  const used = cart.reduce(
+    (n, line) =>
+      line.id === v.id || line.parts?.includes(v.id) ? n + line.qty : n,
+    0,
+  );
+  return Math.max(0, Math.min(v.stock, 20) - used);
+}
+
+export function Chart({ p }: { p: Product }) {
+  const advice =
+    p.system === "cm"
+      ? "Measure your head just above the eyebrows with the tape level. Compare the result in centimeters with the chart for this helmet."
+      : p.system === "US"
+        ? "Use the model’s US size chart. Check chest, waist, torso and inseam measurements in your riding layers."
+        : p.system === "EU"
+          ? "Measure both feet with your driving socks on and compare the longer foot with the model’s EU size chart."
+          : p.cat.includes("gloves")
+            ? "Measure hand circumference at the knuckles and check finger length against the model’s glove chart."
+            : p.cat === "helmets/parts"
+              ? "Compare thickness with the marking on your current pads. Check the liner code as well as the thickness."
+              : p.cat === "vehicle-safety/seats"
+                ? "Compare the seat drawing with your seated hip width, mounting points and cockpit clearance."
+                : p.cat === "vehicle-safety/restraints"
+                  ? "Have a qualified fitter check the size, anchoring and seat angle for your driving position."
+                  : "Measure over your usual layers and compare the measurements with the manufacturer’s size chart for this exact model.";
+  return (
+    <div className="stack">
+      <h3>{p.name}</h3>
+      <p>{advice}</p>
+      <div className="pills" aria-label="Listed sizes">
+        {p.variants.map((v) => (
+          <span key={v.id}>
+            {sizeLabel(p, v.size)}
+            {!v.stock && " · Sold out"}
+          </span>
+        ))}
+      </div>
+      <p className="note">
+        These are the size labels for this model. Ask for the current
+        manufacturer’s chart if you’re between sizes.
+      </p>
+      <a
+        className="arrow"
+        href={"/support?topic=" + encodeURIComponent(p.name + " sizing")}
+      >
+        Ask about fit <ArrowRight size={17} />
+      </a>
+    </div>
+  );
+}
+
+function Gallery({ p, components }: { p: Product; components: Product[] }) {
+  const [pic, view] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  const start = useRef<[number, number] | null>(null);
+  const text = productContent(p);
+  const angle = [1, 2, 7, 19].indexOf(p.photo);
+  const full = {
+    photo: p.photo,
+    label: "Full product",
+    alt: text.imageAlt,
+    title: text.imageTitle,
+    crop: 0,
+  };
+  const direction = (label: string, photo: number) => ({
+    photo,
+    label,
+    alt: p.brand + " " + p.name + " in " + p.color + ", " + label.toLowerCase(),
+    title: text.imageTitle + " · " + label,
+    crop: 0,
+  });
+  const detail = (crop: number, label: string) => ({
+    ...full,
+    crop,
+    label,
+    alt: text.imageAlt + " · " + label,
+    title: text.imageTitle + " · " + label,
+  });
+  const album = components.length
+    ? components.map((item) => {
+        if (item.photo === p.photo) return { ...full, label: item.name };
+        const content = productContent(item);
+        return {
+          photo: item.photo,
+          label: item.name,
+          crop: 0,
+          alt: content.imageAlt + " from the " + p.name,
+          title: p.name + " · " + content.imageTitle,
+        };
+      })
+    : angle >= 0
+      ? [
+          full,
+          direction("Front view", 37 + angle),
+          direction("Rear view", 41 + angle),
+          detail(1, "Upper detail"),
+        ]
+      : [full, detail(1, "Upper detail"), detail(2, "Lower detail")];
+  const slide = album[pic] || album[0];
+  const step = (by: number) =>
+    view((current) => (current + by + album.length) % album.length);
+  function keys(e: React.KeyboardEvent) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  }
+  return (
+    <div
+      className="pdp-photos"
+      role="region"
+      aria-label={p.name + " images"}
+      onKeyDown={keys}
+    >
+      <div
+        className="gallery"
+        onTouchStart={(e) => {
+          start.current =
+            e.touches.length === 1
+              ? [e.touches[0].clientX, e.touches[0].clientY]
+              : null;
+        }}
+        onTouchCancel={() => {
+          start.current = null;
+        }}
+        onTouchEnd={(e) => {
+          if (!start.current) return;
+          const dx = start.current[0] - e.changedTouches[0].clientX;
+          const dy = start.current[1] - e.changedTouches[0].clientY;
+          if (Math.abs(dx) > Math.max(45, Math.abs(dy))) step(Math.sign(dx));
+          start.current = null;
+        }}
+      >
+        <button
+          className="photo"
+          aria-label="Zoom product"
+          aria-haspopup="dialog"
+          onClick={() => setZoom(true)}
+        >
+          <img
+            className={"zoom" + slide.crop}
+            src={picture(slide.photo)}
+            alt={slide.alt}
+            title={slide.title}
+            fetchPriority="high"
+            draggable={false}
+          />
+          <ZoomIn size={21} />
+        </button>
+        {components.length > 0 && (
+          <span className="tag">{components.length} pieces</span>
+        )}
+      </div>
+      <div className="thumbs">
+        {album.map((item, i) => (
+          <button
+            key={item.label}
+            className="photo"
+            aria-pressed={pic === i}
+            onClick={() => view(i)}
+            aria-label={item.label}
+          >
+            <img
+              className={"zoom" + item.crop}
+              src={picture(item.photo)}
+              alt={item.alt}
+              title={item.title}
+              loading="lazy"
+            />
+          </button>
+        ))}
+      </div>
+      {zoom && (
+        <Modal title={p.name} close={() => setZoom(false)}>
+          <div className="pdp-zoom-nav row spread">
+            <button
+              className="icon"
+              onClick={() => step(-1)}
+              aria-label="Previous photo"
+            >
+              <ChevronLeft />
+            </button>
+            <b aria-live="polite">{slide.label}</b>
+            <button
+              className="icon"
+              onClick={() => step(1)}
+              aria-label="Next photo"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+          <div
+            className="zoomwindow"
+            key={pic}
+            tabIndex={0}
+            aria-label="Enlarged photo"
+          >
+            <img
+              className="zoomed"
+              alt={slide.alt}
+              title={slide.title}
+              src={picture(slide.photo)}
+              onLoad={(e) => {
+                const viewport = e.currentTarget.parentElement!;
+                viewport.scrollLeft =
+                  (viewport.scrollWidth - viewport.clientWidth) / 2;
+                viewport.scrollTop =
+                  (viewport.scrollHeight - viewport.clientHeight) *
+                  (slide.crop === 1 ? 0 : slide.crop === 2 ? 1 : 0.5);
+              }}
+            />
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function VisorCheck({ p }: { p: Product }) {
+  const { all } = useStore();
+  const [code, model] = useState("");
+  const shield = p.cat === "helmets/visors";
+  const available = all.filter(
+    (x) => x.cat === (shield ? "helmets/auto/full-face" : "helmets/visors"),
+  );
+  const item = available.find((x) => x.slug === code);
+  if (!available.length) return null;
+  return (
+    <div className="pdp-interface">
+      <label>
+        Check {shield ? "your helmet" : "a visor"} · {p.fit} interface
+        <select value={code} onChange={(e) => model(e.target.value)}>
+          <option value="">Choose a model</option>
+          {available.map((x) => (
+            <option key={x.slug} value={x.slug}>
+              {x.name} · {x.fit}
+            </option>
+          ))}
+          <option value="unknown">My model isn’t listed</option>
+        </select>
+      </label>
+      <div aria-live="polite">
+        {code &&
+          (item && matching(p.fit, item.fit) === "Documented match" ? (
+            <p className="available">
+              Matching {p.fit} code.{" "}
+              <a className="under" href={pathFor(item)}>
+                View {item.name}
+              </a>
+            </p>
+          ) : (
+            <p className="error">
+              {item ? "Incompatible interface." : "Model not listed."}{" "}
+              <a
+                className="under"
+                href={
+                  "/support?topic=" +
+                  encodeURIComponent(p.name + " compatibility")
+                }
+              >
+                Ask about compatibility
+              </a>
+            </p>
+          ))}
+      </div>
+    </div>
+  );
+}
+
+function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
+  const [zip, enter] = useState("");
+  const freight = p.cat.endsWith("/seats");
+  const price = delivery(subtotal, freight, false);
+  const service = freight ? "Freight" : "Ground";
+  const valid =
+    /^\d{5}$/.test(zip) && !/^(00[679]|96[6789]|99[5-9]|000)/.test(zip);
+  return (
+    <div className="delivery pdp-delivery">
+      <div className="row">
+        <Truck size={20} />
+        <label htmlFor="delivery-zip">Delivery estimate</label>
+        <input
+          id="delivery-zip"
+          aria-label="Delivery ZIP"
+          placeholder="ZIP code"
+          inputMode="numeric"
+          autoComplete="postal-code"
+          value={zip}
+          onChange={(e) => enter(e.target.value.replace(/\D/g, "").slice(0, 5))}
+          maxLength={5}
+        />
+      </div>
+      <p aria-live="polite">
+        {zip && !valid ? (
+          "Enter a supported five-digit US ZIP code."
+        ) : (
+          <>
+            {price
+              ? service + " shipping · " + money(price)
+              : "Free ground shipping"}
+            {zip ? " to " + zip : " within the contiguous US"}.{" "}
+            {zip &&
+              (freight
+                ? "Allow 6–12 business days. "
+                : "Allow 3–7 business days. ")}
+            Final delivery cost depends on your full cart.
+          </>
+        )}
+      </p>
+      <div className="row wrapitems pdp-links">
+        <a href="/shipping" className="under">
+          Delivery details
+        </a>
+        <a href="/returns" className="under">
+          Returns & exchanges
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export function Detail({ p, id }: { p: Product; id: string }) {
+  const { add, all, pick, compare, cart, ready } = useStore();
+  const [sel, choose] = useState(id);
+  const [chart, setChart] = useState<Product | null>(null);
+  const [requested, count] = useState(1);
+  const [parts, change] = useState<string[]>([]);
+  const content = productContent(p);
+  const v = p.variants.find((o) => o.id === sel) ?? p.variants[0];
+  const price = activePrice(p);
+  const components = (p.components ?? [])
+    .map((s) => all.find((x) => x.slug === s))
+    .filter((x): x is Product => !!x);
+  const choices = components.map((c, i) =>
+    c.variants.find((o) => o.id === parts[i]),
+  );
+  const inStock =
+    v.stock > 0 && stock(p, all) > 0 && choices.every((o) => !o || o.stock > 0);
+  const fullSet =
+    components.length === (p.components?.length ?? 0) && choices.every(Boolean);
+  const available = Math.min(
+    remaining(cart, v),
+    ...choices.map((o) => (o ? remaining(cart, o) : 20)),
+  );
+  const qty = Math.min(requested, Math.max(1, available));
+  const allowed = ready && inStock && fullSet && available >= qty;
+  const hasVisor =
+    p.cat === "helmets/auto/full-face" || p.cat === "helmets/visors";
+  const radios = p.cat.startsWith("communications/");
+  const fitCode = p.fit && (radios ? "Connection" : "Interface");
+  const matches = all.filter(
+    (x) =>
+      p.fit &&
+      x.fit === p.fit &&
+      x.cat !== p.cat &&
+      x.cat.split("/")[0] === p.cat.split("/")[0],
+  );
+  const related = Array.from(
+    new Set([
+      ...content.related,
+      ...matches.map((x) => x.slug),
+      ...all.filter((x) => x.cat === p.cat).map((x) => x.slug),
+      ...all.filter((x) => group(x, p.cat.split("/")[0])).map((x) => x.slug),
+    ]),
+  )
+    .map((s) => all.find((x) => x.slug === s && x.slug !== p.slug))
+    .filter((x): x is Product => !!x)
+    .slice(0, 4);
+  const sizeName =
+    p.cat === "helmets/parts"
+      ? "Pad thickness"
+      : p.cat === "vehicle-safety/seats"
+        ? "Seat width"
+        : p.cat === "karting/suits"
+          ? "Junior size"
+          : "Size";
+  const guideName =
+    (
+      {
+        "/guides/seat-fit": "Seat and restraint fit guide",
+        "/guides/helmet-fit": "Helmet fit guide",
+        "/guides/driver-sizing": "Driver sizing guide",
+        "/guides/radio-connections": "Radio connection guide",
+        "/guides/motorcycle-fit": "Motorcycle fit guide",
+      } as Record<string, string>
+    )[content.guide] || "Browse fit guides";
+
+  useEffect(() => {
+    const update = () => {
+      const active = new URLSearchParams(location.search).get("variant");
+      choose(p.variants.find((o) => o.id === active)?.id || id);
+      count(1);
+    };
+    window.addEventListener("popstate", update);
+    return () => window.removeEventListener("popstate", update);
+  }, [id, p.variants]);
+
+  function select(opt: string) {
+    choose(opt);
+    count(1);
+    const u = new URL(location.href);
+    u.searchParams.set("variant", opt);
+    history.replaceState(null, "", u);
+  }
+
+  function purchase(now: boolean) {
+    if (allowed)
+      add([{ id: v.id, qty, ...(p.components ? { parts } : {}) }], now);
+  }
+
+  return (
+    <>
+      <div className="detail pdp">
+        <Gallery p={p} components={components} />
+        <section className="buy stack" aria-labelledby="product-name">
+          <div>
+            <div className="eyebrow">
+              <i />
+              <a href={"/brands/" + p.brand.toLowerCase()}>{p.brand}</a>
+              <span>/</span>
+              <a href={"/" + p.cat}>{leaves[p.cat]}</a>
+            </div>
+            <h1 id="product-name">{content.title}</h1>
+            <div className="pdp-identity row wrapitems">
+              <span>{p.color}</span>
+              <span>SKU {v.id}</span>
+            </div>
+          </div>
+          <div className="row spread">
+            <strong className="price">
+              {money(price)}
+              {!!p.was && p.was > price && <del>{money(p.was)}</del>}
+            </strong>
+            <b
+              className={"pdp-stock " + (inStock ? "available" : "error")}
+              aria-live="polite"
+            >
+              {inStock
+                ? "In stock"
+                : p.date && Date.parse(p.date) > Date.now()
+                  ? "Restock expected " + p.date.slice(0, 10)
+                  : "Out of stock"}
+            </b>
+          </div>
+          <p>{p.desc}</p>
+          {p.variants.length > 1 && (
+            <div className="pdp-sizes">
+              <div className="row spread">
+                <b id="size-label">
+                  {sizeName} · {sizeLabel(p, v.size)}
+                </b>
+                <button
+                  className="arrow"
+                  aria-haspopup="dialog"
+                  onClick={() => setChart(p)}
+                >
+                  <Ruler size={16} /> Size guide
+                </button>
+              </div>
+              <div
+                className="options"
+                role="group"
+                aria-labelledby="size-label"
+              >
+                {p.variants.map((o) => (
+                  <button
+                    key={o.id}
+                    aria-pressed={v.id === o.id}
+                    disabled={!o.stock}
+                    onClick={() => select(o.id)}
+                    title={
+                      sizeLabel(p, o.size) + (!o.stock ? " · Sold out" : "")
+                    }
+                  >
+                    {o.size}
+                    {!o.stock && <span className="pdp-sr-only"> Sold out</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {components.length > 0 && (
+            <div className="pdp-parts">
+              {components.map((c, i) => (
+                <div key={c.slug}>
+                  <div className="row spread">
+                    <label htmlFor={"part-" + c.slug}>{c.name}</label>
+                    <button
+                      aria-haspopup="dialog"
+                      className="arrow"
+                      onClick={() => setChart(c)}
+                    >
+                      <Ruler size={15} /> Size guide
+                    </button>
+                  </div>
+                  <select
+                    required
+                    id={"part-" + c.slug}
+                    value={parts[i] || ""}
+                    onChange={(e) => {
+                      const a = [...parts];
+                      a[i] = e.target.value;
+                      change(a);
+                      count(1);
+                    }}
+                  >
+                    <option value="">Choose size</option>
+                    {c.variants.map((x) => (
+                      <option
+                        value={x.id}
+                        key={x.id}
+                        disabled={!remaining(cart, x)}
+                      >
+                        {sizeLabel(c, x.size)}
+                        {!x.stock
+                          ? " · Sold out"
+                          : !remaining(cart, x)
+                            ? " · Already in cart"
+                            : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+            </div>
+          )}
+          <div>
+            <div className="purchase">
+              <div className="qty" role="group" aria-label="Quantity">
+                <button
+                  aria-label="Decrease"
+                  disabled={qty === 1}
+                  onClick={() => count(qty - 1)}
+                >
+                  <Minus />
+                </button>
+                <output aria-label="Quantity">{qty}</output>
+                <button
+                  aria-label="Increase"
+                  disabled={!inStock || !fullSet || qty >= available}
+                  onClick={() => count(qty + 1)}
+                >
+                  <Plus />
+                </button>
+              </div>
+              <button
+                className="primary"
+                disabled={!allowed}
+                onClick={() => purchase(false)}
+              >
+                <ShoppingCart size={18} />
+                {!inStock
+                  ? "Out of stock"
+                  : !fullSet
+                    ? "Choose sizes"
+                    : "Add to cart"}
+              </button>
+              <button
+                className="secondary pdp-buy-now"
+                disabled={!allowed}
+                onClick={() => purchase(true)}
+              >
+                Buy now
+              </button>
+            </div>
+            <div aria-live="polite" className="pdp-status">
+              {inStock && !available ? (
+                <p>
+                  Cart limit reached for this selection.{" "}
+                  <a href="/cart" className="under">
+                    View cart
+                  </a>
+                </p>
+              ) : qty > 1 ? (
+                <p>
+                  {qty} × {money(price)} <b>{money(price * qty)}</b>
+                </p>
+              ) : null}
+            </div>
+          </div>
+          <div className="pdp-links row wrapitems spread">
+            <button
+              className="arrow"
+              aria-pressed={compare.includes(p.slug)}
+              onClick={() => pick(p.slug)}
+            >
+              <ArrowLeftRight size={17} />
+              {compare.includes(p.slug)
+                ? "Remove from comparison"
+                : "Compare this model"}
+            </button>
+            {p.cat === "motorcycle/suits" && (
+              <a className="arrow" href="/motorcycle/custom">
+                Need a custom fit? <ArrowRight size={16} />
+              </a>
+            )}
+            {radios && (
+              <a className="arrow" href="/communications/kit-builder">
+                Build a radio kit <ArrowRight size={16} />
+              </a>
+            )}
+          </div>
+          {hasVisor && <VisorCheck p={p} />}
+          <DeliveryEstimate p={p} subtotal={price * qty} />
+        </section>
+      </div>
+
+      <section className="pdp-info" aria-label="Product information">
+        <div>
+          <h2>Product details</h2>
+          {content.description !== p.desc && <p>{content.description}</p>}
+          {!!content.highlights.length && (
+            <ul>
+              {content.highlights.map((line) => (
+                <li key={line}>
+                  <Check size={17} aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {components.length > 0 && (
+            <div className="pdp-contents">
+              <h3>Included in this set</h3>
+              {components.map((c, i) => (
+                <a href={pathFor(c, parts[i])} className="arrow" key={c.slug}>
+                  {c.name} <ArrowRight size={16} />
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="pdp-tags pills" aria-label="Product tags">
+            {content.tags.map((tag) => (
+              <a key={tag} href={"/shop?tag=" + encodeURIComponent(tag)}>
+                {tag}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="pdp-more">
+          <details open>
+            <summary>
+              Specifications <ChevronDown size={18} />
+            </summary>
+            <dl>
+              <div>
+                <dt>Brand</dt>
+                <dd>{p.brand}</dd>
+              </div>
+              <div>
+                <dt>Product</dt>
+                <dd>{p.name}</dd>
+              </div>
+              <div>
+                <dt>Color</dt>
+                <dd>{p.color}</dd>
+              </div>
+              {p.variants.length > 1 && (
+                <div>
+                  <dt>{sizeName}</dt>
+                  <dd>{sizeLabel(p, v.size)}</dd>
+                </div>
+              )}
+              {p.fit && (
+                <div>
+                  <dt>{fitCode}</dt>
+                  <dd>{p.fit}</dd>
+                </div>
+              )}
+              <div>
+                <dt>SKU</dt>
+                <dd>{v.id}</dd>
+              </div>
+            </dl>
+          </details>
+          <details>
+            <summary>
+              {radios ? "Connections & setup" : "Fit & care"}{" "}
+              <ChevronDown size={18} />
+            </summary>
+            <p>
+              {radios
+                ? "Confirm plug types, cable lengths and radio compatibility against the manufacturer’s wiring diagrams. Check the operating rules at your circuit."
+                : "Check the manufacturer’s fitting and care instructions for the exact model. Confirm event requirements and any required approvals with your organizer before ordering."}
+            </p>
+            <a
+              href={"/support?topic=" + encodeURIComponent(p.name)}
+              className="under"
+            >
+              Ask about this product
+            </a>
+          </details>
+          <a className="arrow" href={content.guide}>
+            {guideName} <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+      {chart && (
+        <Modal title="Size guide" close={() => setChart(null)}>
+          <Chart p={chart} />
+        </Modal>
+      )}
+      {!!related.length && (
+        <section className="pdp-related">
+          <div className="row spread blockTitle">
+            <h2>Related equipment</h2>
+            <a href={"/" + p.cat} className="arrow">
+              Shop {leaves[p.cat].toLowerCase()} <ArrowRight size={17} />
+            </a>
+          </div>
+          <div className="grid">
+            {related.map((x) => (
+              <Card p={x} key={x.slug} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+export function Kit() {
+  const { all, add, cart, ready } = useStore();
+  const group = (key: string) =>
+    all.filter((item) => item.cat === "communications/" + key);
+  const radios = group("radios"),
+    headsets = group("crew"),
+    cables = group("car").filter(
+      (x) => x.slug === "straight" || x.slug === "coil",
+    );
+  const initial = (items: Product[]) =>
+    items.find((p) => stock(p, all) > 0)?.slug ?? items[0]?.slug ?? "";
+  const [radio, r] = useState(() => initial(radios));
+  const [head, h] = useState(() => initial(headsets));
+  const [cable, c] = useState(() => initial(cables));
+  const [n, count] = useState(1);
+  const find = (slug: string) => all.find((p) => p.slug === slug);
+  const base = find(radio),
+    crew = find(head),
+    wire = find(cable),
+    ptt = find("push");
+  const compatible = (p: Product) =>
+    matching(base?.fit || "", p.fit) === "Documented match";
+  const headsetMatch = headsets.find(
+    (p) => compatible(p) && remaining(cart, p.variants[0]) >= n,
+  );
+  const audio = group("helmet-kits").filter(compatible);
+  const mic = audio.find((p) => remaining(cart, p.variants[0])) ?? audio[0];
+  if (!base || !crew || !wire || !ptt) {
+    return (
+      <section className="narrow stack">
+        <h1>Build a radio kit</h1>
+        <p>A required component is currently unavailable.</p>
+        <a href="/support?topic=Radio%20kit" className="arrow">
+          Ask about a radio kit <ArrowRight size={17} />
+        </a>
+      </section>
+    );
+  }
+  const parts = [base, crew, wire, ...(mic ? [mic] : []), ptt];
+  const lines = parts.map((p, i) => ({
+    id: p.variants[0].id,
+    qty: i === 1 ? n : 1,
+  }));
+  const total = parts.reduce(
+    (sum, p, i) => sum + activePrice(p) * lines[i].qty,
+    0,
+  );
+  const shortage = parts.find(
+    (p, i) => remaining(cart, p.variants[0]) < lines[i].qty,
+  );
+  const fits = !!mic && parts.every(compatible);
+  const canAdd = ready && fits && !shortage;
+  const choices = (items: Product[]) =>
+    items.map((p) => (
+      <option key={p.slug} value={p.slug} disabled={!stock(p, all)}>
+        {p.name} · {p.fit}
+        {stock(p, all) ? "" : " · Sold out"}
+      </option>
+    ));
+  return (
+    <section className="pdp-kit">
+      <h1>Build a radio kit</h1>
+      <div className="split">
+        <div className="stack">
+          <p>
+            Select a pair of radios and a crew headset with the same connection
+            code. Each item goes into your cart separately.
+          </p>
+          <label>
+            1. Radio system
+            <select value={radio} onChange={(e) => r(e.target.value)}>
+              {choices(radios)}
+            </select>
+          </label>
+          <label>
+            2. Crew headset
+            <select value={head} onChange={(e) => h(e.target.value)}>
+              {choices(headsets)}
+            </select>
+          </label>
+          {!compatible(crew) && headsetMatch && (
+            <button className="arrow" onClick={() => h(headsetMatch.slug)}>
+              Use {headsetMatch.name} instead <ArrowRight size={16} />
+            </button>
+          )}
+          <label>
+            Headset quantity
+            <select value={n} onChange={(e) => count(+e.target.value)}>
+              {[1, 2, 3, 4].map((x) => (
+                <option
+                  key={x}
+                  disabled={x > remaining(cart, crew.variants[0])}
+                >
+                  {x}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            3. Car cable
+            <select value={cable} onChange={(e) => c(e.target.value)}>
+              {cables.map((p) => (
+                <option key={p.slug} value={p.slug} disabled={!stock(p, all)}>
+                  {p.name} · {money(activePrice(p))}
+                  {!stock(p, all) && " · Sold out"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="note">
+            One steering button and a helmet audio set are included in the kit
+            total. Additional headsets don’t include additional radios.
+          </p>
+          <a className="arrow" href="/guides/radio-connections">
+            Radio connection guide <ArrowRight size={17} />
+          </a>
+        </div>
+        <div className="box stack">
+          <h2>Kit contents</h2>
+          <div>
+            {parts.map((p, i) => {
+              const info = productContent(p);
+              return (
+                <a className="line" key={p.slug} href={pathFor(p)}>
+                  <img
+                    src={picture(p.photo)}
+                    alt={info.imageAlt}
+                    title={info.imageTitle}
+                  />
+                  <span>
+                    {lines[i].qty} × {p.name}
+                  </span>
+                  <b>{money(activePrice(p) * lines[i].qty)}</b>
+                </a>
+              );
+            })}
+          </div>
+          <div className="stack" aria-live="polite">
+            <h3 className="row spread">
+              Kit total <span>{money(total)}</span>
+            </h3>
+            {!compatible(crew) ? (
+              <p className="error">
+                Incompatible connection. Choose a headset with code {base.fit}.
+              </p>
+            ) : !fits ? (
+              <p className="error">
+                A matching helmet audio set or cable is unavailable. Try another
+                radio.
+              </p>
+            ) : shortage ? (
+              <p className="error">
+                {shortage.name} is unavailable in this quantity. Check your
+                selection and{" "}
+                <a className="under" href="/cart">
+                  your cart
+                </a>
+                .
+              </p>
+            ) : (
+              <span className="row available">
+                <Check size={17} /> Matching connection codes
+              </span>
+            )}
+          </div>
+          <button
+            className="primary"
+            disabled={!canAdd}
+            onClick={() => add(lines)}
+          >
+            <ShoppingCart size={18} /> Add kit to cart
+          </button>
+          <button
+            className="secondary"
+            disabled={!canAdd}
+            onClick={() => add(lines, true)}
+          >
+            Buy now <ArrowRight size={17} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

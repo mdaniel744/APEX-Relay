@@ -1,0 +1,45 @@
+{
+  "name": "apex-relay",
+  "version": "3.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "seed": "tsx scripts/seed.ts",
+    "dev": "next dev --webpack -H 127.0.0.1 -p 4547",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 4547",
+    "launch": "node scripts/start.mjs",
+    "lint": "eslint app lib scripts tests proxy.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "feed": "tsx scripts/feed.ts",
+    "integration": "node tests/integration.mjs",
+    "e2e": "node tests/browser.mjs",
+    "check:seo": "node tests/seo-crawl.mjs",
+    "catalog:review": "tsx scripts/review-catalog.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "lucide-react": "1.16.0",
+    "postgres": "3.4.9",
+    "stripe": "23.2.0",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "puppeteer-core": "25.8.0",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

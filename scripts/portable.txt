@@ -1,0 +1,11 @@
+APEX RELAY  /  WINDOWS  /  VERSION 3
+
+Extract the entire archive to a writable folder on Windows x64. Use a short location such as C:\Stores if your ZIP program reports long paths. Install Node.js 24 or later. The built app includes its runtime dependencies.
+
+Double-click Start-Racing-Store.cmd and leave the window open. It opens your browser when the store is ready. Use the displayed address. If ports 4547 and 4548 are busy, the new version will use 4549. At checkout you can choose credit card, bank transfer or cryptocurrency. Press Ctrl+C in this window to stop it.
+
+Try /products/lean?variant=LEAN-38 for product photos, sizing and the new shopping flow. The Windows package saves the chosen payment method. Orders placed here are saved locally as unpaid, with a 24-hour reservation. You can cancel an unpaid order from its order page. No live card transactions, email or shipping services run in this local package. Use invented contact information for testing.
+
+The local staff code appears in the launcher. Staff access is in the footer. You can edit product SEO fields in Products. Keep the staff code and the data folder private. This archive starts with a fresh database and never includes records from your other installation.
+
+The original product records and images are unverified examples. Use the Next.js source package to connect verified products, configure business details, review policies and enable a payment gateway before public launch.

@@ -1,0 +1,428 @@
+.pdp,
+.pdp-info {
+  --pdp-gap: clamp(28px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--pdp-gap);
+}
+.pdp > .pdp-photos {
+  min-width: 0;
+  top: 18px;
+}
+.pdp .gallery > .photo {
+  max-height: min(690px, max(390px, calc(100dvh - 148px)));
+  touch-action: pan-y pinch-zoom;
+}
+.pdp .gallery .photo img {
+  width: 86%;
+  height: 86%;
+}
+.pdp .gallery .photo svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: white;
+}
+.pdp .gallery {
+  position: relative;
+}
+.pdp .gallery .tag {
+  pointer-events: none;
+}
+.pdp .thumbs button {
+  width: clamp(56px, 12%, 84px);
+  flex-shrink: 0;
+  padding: 0;
+}
+.pdp .thumbs button:hover,
+.pdp .options button:not(:disabled):hover {
+  border-color: var(--ink);
+}
+.pdp .thumbs button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.pdp-zoom-nav {
+  margin-bottom: 12px;
+}
+.pdp .buy {
+  gap: 18px;
+}
+.pdp .eyebrow {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.pdp .eyebrow span {
+  color: var(--muted);
+}
+.pdp h1 {
+  font-size: clamp(30px, 2.68vw, 44px);
+  text-wrap: balance;
+  margin: 11px 0;
+  overflow-wrap: anywhere;
+}
+.pdp .buy .price {
+  font-size: clamp(24px, 2.1vw, 32px);
+}
+.pdp-identity {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 4px 12px;
+}
+.pdp-identity span:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.pdp-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.pdp-stock::before {
+  content: "";
+  background: currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.pdp-sizes,
+.pdp-parts {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.pdp-sizes .arrow,
+.pdp-parts .arrow {
+  font-size: 13px;
+  min-height: 34px;
+  gap: 6px;
+}
+.pdp .options {
+  margin-top: 8px;
+}
+.pdp .options button {
+  font-size: 14px;
+  padding: 9px 13px;
+  min-width: 48px;
+  min-height: 44px;
+  border-radius: 4px;
+}
+.pdp .options button:disabled {
+  position: relative;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--muted);
+  opacity: 1;
+  border-color: var(--line);
+}
+.pdp .options button:disabled:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.6px),
+    #a7aeb8 50%,
+    transparent calc(50% + 0.6px)
+  );
+}
+.pdp .options button:disabled[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+.pdp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pdp-parts {
+  display: grid;
+  gap: 12px;
+}
+.pdp-parts select {
+  margin-top: 3px;
+}
+.pdp .purchase {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: stretch;
+  position: static;
+  padding: 0;
+  box-shadow: none;
+}
+.pdp .purchase .primary,
+.pdp .purchase .secondary {
+  min-height: 50px;
+  padding: 12px 16px;
+  font-size: 15px;
+  gap: 8px;
+}
+.pdp .purchase .secondary {
+  padding-inline: clamp(16px, 2vw, 30px);
+}
+.pdp .purchase output {
+  font-variant-numeric: tabular-nums;
+  min-width: 18px;
+  text-align: center;
+}
+.pdp .purchase .qty {
+  gap: 0;
+}
+.pdp .purchase .qty button {
+  height: 100%;
+}
+.pdp-status p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.pdp-status p b {
+  float: right;
+  color: var(--ink);
+}
+.pdp-links {
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.pdp-links .arrow {
+  font-size: 13px;
+  min-height: 30px;
+}
+.pdp-links [aria-pressed="true"] {
+  color: var(--rust);
+}
+.pdp-interface select,
+.pdp-kit select {
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.pdp-interface label {
+  min-width: 0;
+}
+.pdp-interface p {
+  margin-top: 10px;
+}
+.pdp-delivery {
+  padding: 17px 19px;
+}
+.pdp-delivery label {
+  line-height: 1.25;
+}
+.pdp-delivery .row:first-child {
+  gap: 9px;
+}
+.pdp-delivery p,
+.pdp-delivery .pdp-links {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.pdp-info,
+.pdp-related {
+  margin-top: clamp(30px, 4vw, 58px);
+  padding-top: clamp(28px, 3vw, 42px);
+  border-top: 1px solid var(--line);
+}
+.pdp-info h2,
+.pdp-related h2 {
+  font-size: clamp(24px, 2vw, 32px);
+}
+.pdp-info h2 {
+  margin-bottom: 18px;
+}
+.pdp-info p {
+  line-height: 1.7;
+}
+.pdp-info ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pdp-info li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.pdp-info li svg {
+  color: var(--rust);
+  margin-top: 3px;
+  stroke-width: 2.4;
+}
+.pdp-contents {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+.pdp-contents h3 {
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+.pdp-contents a {
+  justify-self: start;
+}
+.pdp-tags {
+  margin-top: 24px;
+}
+.pdp-tags a {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.pdp-more details {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.pdp-more details:first-child summary {
+  padding-top: 4px;
+}
+.pdp-more .under {
+  display: inline-block;
+  margin: 10px 0 4px;
+}
+.pdp-more dl {
+  margin: 0;
+  font-size: 14px;
+}
+.pdp-more dl > div {
+  display: grid;
+  grid-template-columns: minmax(85px, 33%) 1fr;
+  gap: 12px;
+  padding: 8px 0;
+}
+.pdp-more dt {
+  color: var(--muted);
+}
+.pdp-more dd {
+  margin: 0;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.pdp-more > a {
+  margin-top: 18px;
+  width: max-content;
+  max-width: 100%;
+}
+.pdp-kit .split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 5vw, 78px);
+}
+.pdp-kit .line {
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+}
+.pdp-kit .line img {
+  height: 55px;
+}
+.pdp-kit .box {
+  gap: 14px;
+}
+.pdp-kit .box .stack {
+  gap: 10px;
+}
+.pdp-kit .box .secondary {
+  min-height: 48px;
+}
+.pdp-kit .line b {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 741px) and (max-width: 980px) {
+  .pdp,
+  .pdp-info {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .pdp .buy {
+    gap: 15px;
+  }
+  .pdp-kit .box {
+    padding: 18px;
+  }
+}
+@media (max-width: 980px) {
+  .pdp .purchase {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pdp .purchase .secondary {
+    grid-column: 1/-1;
+  }
+  .pdp .purchase .primary,
+  .pdp .purchase .secondary {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 12px 10px;
+  }
+  .pdp-kit .line {
+    font-size: 13px;
+    gap: 8px;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 740px) {
+  .pdp,
+  .pdp-info,
+  .pdp-kit .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pdp .gallery > .photo {
+    height: min(78vw, 400px);
+    max-height: none;
+  }
+  .pdp .gallery .photo svg {
+    bottom: 12px;
+    right: 12px;
+  }
+  .pdp .thumbs {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .pdp .buy {
+    gap: 14px;
+  }
+  .pdp .eyebrow {
+    font-size: 10px;
+    gap: 5px 7px;
+  }
+  .pdp h1 {
+    font-size: clamp(27px, 7.5vw, 34px);
+    margin: 9px 0;
+  }
+  .pdp .buy > p {
+    font-size: 14px;
+  }
+  .pdp .options {
+    gap: 7px;
+  }
+  .pdp .options button {
+    min-width: 44px;
+    padding: 9px 11px;
+  }
+  .pdp .purchase .qty button {
+    width: 38px;
+  }
+  .pdp-delivery {
+    padding: 14px;
+  }
+  .pdp-delivery input {
+    width: 94px;
+  }
+  .pdp-info p,
+  .pdp-info ul {
+    font-size: 14px;
+  }
+  .pdp-info .pdp-more {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .pdp-related .blockTitle {
+    gap: 13px;
+  }
+  .pdp-kit h1 {
+    margin-bottom: 16px;
+  }
+}

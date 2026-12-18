@@ -1,0 +1,211 @@
+.collection-heading .blockTitle {
+  margin-bottom: 10px;
+}
+.collection-heading h1,
+.crumbs span,
+.collection-chips button,
+.collection-filters .check {
+  overflow-wrap: anywhere;
+}
+.collection-heading p {
+  max-width: 80ch;
+  text-wrap: pretty;
+}
+.collection-heading .pills {
+  margin-top: 20px;
+}
+.collection-toolbar .collection-query {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: clamp(240px, 25vw, 335px);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 12px;
+  color: var(--muted);
+}
+.collection-query:focus-within {
+  border-color: var(--ink);
+}
+.collection-query input {
+  color: var(--ink);
+  padding-inline: 0;
+  border: none;
+  font-size: 14px;
+  background: transparent;
+}
+.collection-toolbar b {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.collection-filters .tag-search {
+  min-height: 38px;
+  margin: 0 0 10px;
+  padding-block: 6px;
+  font-size: 14px;
+}
+.collection-filters .facet-values {
+  max-height: 283px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b5bdc6 transparent;
+  padding-right: 8px;
+  padding-left: 5px;
+  margin-left: -5px;
+}
+.collection-filters .check {
+  padding: 5px 0;
+  line-height: 1.35;
+}
+.collection-filters .check small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.collection-filters .check:has(:checked) {
+  font-weight: 650;
+}
+.collection-filters .check:has(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+.collection-filters .check:has(:disabled) input {
+  opacity: 0.6;
+}
+.collection-chips {
+  margin-bottom: 16px;
+}
+.collection-chips button {
+  margin: 0;
+  max-width: 100%;
+  min-height: 34px;
+  font-size: 13px;
+}
+.collection-chips .under {
+  border: 0;
+  background: transparent;
+}
+.collection-next {
+  margin-top: 52px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.collection-next h2 {
+  font-size: 21px;
+}
+.collection-next a {
+  padding-block: 8px;
+}
+.collection-next svg {
+  color: var(--rust);
+}
+.collection-compare th:not(:first-child),
+.collection-compare td {
+  min-width: 185px;
+  max-width: 420px;
+}
+.collection-compare td .under {
+  display: block;
+  margin-bottom: 6px;
+}
+.collection-compare thead button {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.listing .pages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  min-width: 42px;
+  min-height: 42px;
+}
+.collection-apply {
+  padding: 16px 0 4px;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+@media (max-width: 980px) {
+  .collection-toolbar .collection-query {
+    flex: 1;
+  }
+  .collection-filters .check {
+    min-height: 40px;
+  }
+  .collection-toolbar button {
+    min-height: 44px;
+  }
+  .collection-query input,
+  .collection-filters .tag-search {
+    font-size: 16px;
+  }
+  .collection-toolbar b {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 700px) {
+  .inside .collection-toolbar.row {
+    flex-wrap: wrap;
+    margin-block: 17px;
+    gap: 6px;
+  }
+  .collection-toolbar .collection-query {
+    flex: 0 0 100%;
+  }
+  .collection-query input {
+    min-height: 41px;
+    padding-block: 7px;
+  }
+  .collection-heading p {
+    font-size: 14px;
+  }
+  .collection-heading .pills {
+    margin-top: 15px;
+  }
+  .collection-heading .blockTitle {
+    gap: 7px;
+  }
+  .collection-toolbar b {
+    font-size: 12px;
+  }
+  .collection-next {
+    gap: 3px 18px;
+    margin-top: 33px;
+    padding-top: 21px;
+  }
+  .collection-next h2 {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .listing .pages {
+    gap: 5px;
+  }
+  .listing .pages a {
+    min-width: 37px;
+  }
+}
+@media (max-width: 385px) {
+  .collection-toolbar select {
+    width: 112px;
+    padding-left: 5px;
+  }
+  .collection-toolbar .mobile {
+    gap: 4px;
+  }
+  .collection-toolbar .mobile svg {
+    width: 15px;
+  }
+  .listing .pages a {
+    min-width: 34px;
+  }
+}
