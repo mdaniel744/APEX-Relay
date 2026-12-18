@@ -1,0 +1,14 @@
+node_modules
+.next
+art/
+data/
+.env*
+!.env.example
+*.tsbuildinfo
+*.log
+test-output/
+next-env.d.ts
+
+.next-store/
+
+.next-payments/
