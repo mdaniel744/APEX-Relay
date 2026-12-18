@@ -1,0 +1,19 @@
+name: Validate Apex Relay brand assets
+on:
+  push:
+    branches: [catalog/brand-assets-check]
+permissions:
+  contents: read
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Collect vendor image references
+        run: node scripts/brand-sources.mjs
