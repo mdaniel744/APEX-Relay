@@ -1,11 +1,20 @@
 "use client";
 import { FormEvent, useState, useEffect } from "react";
 import type { State } from "../lib/storage";
+import type { SyncSummary } from "../lib/ecom-run";
 import { productContent } from "../lib/product-content";
 import { money, picture } from "../lib/catalog";
 import { ask, message } from "./request";
 import { policies } from "../lib/info";
 type Panel = State & {
+  liveInventory?: { sku: string; name: string; price: number; stock: number }[];
+  ecom?: {
+    last?: SyncSummary;
+    canSync: boolean;
+    source: "local" | "ecom" | "unavailable";
+    visible: number;
+    checkedAt?: number;
+  };
   role: string;
   failures: { sku: string; issues: string[] }[];
 };
@@ -29,6 +38,7 @@ export function Admin() {
     [ok, enable] = useState(false),
     [slug, pick] = useState(""),
     [policy, page] = useState("shipping");
+  const [syncing, setSyncing] = useState(false);
   async function load() {
     const d = await ask<Panel>("dashboard");
     set(d);
@@ -55,7 +65,13 @@ export function Admin() {
         return;
       }
       await load();
-      note(a === "login" ? "" : "Saved.");
+      note(
+        a === "login"
+          ? ""
+          : a === "ecom-sync"
+            ? "Catalog sync verified in ECOM."
+            : "Saved.",
+      );
       enable(false);
     } catch (e) {
       note(message(e));
@@ -119,7 +135,9 @@ export function Admin() {
           "Inventory",
           "Products",
           "Import",
+          ...(s.role === "admin" ? ["ECOM"] : []),
           "Homepage",
+          "Business details",
           "Policies",
           "Orders",
           "Support",
@@ -131,7 +149,13 @@ export function Admin() {
             (v) =>
               s.role === "admin" ||
               (s.role === "catalog" &&
-                !["Policies", "Orders", "Support", "Mailbox"].includes(v)) ||
+                ![
+                  "Business details",
+                  "Policies",
+                  "Orders",
+                  "Support",
+                  "Mailbox",
+                ].includes(v)) ||
               (s.role === "support" &&
                 ["Orders", "Support", "Mailbox"].includes(v)),
           )
@@ -153,6 +177,82 @@ export function Admin() {
           {msg}
         </b>
       )}
+      {tab === "ECOM" && s.ecom && s.role === "admin" && (
+        <section className="stack box">
+          <div className="eyebrow">
+            <i />
+            Apex Relay / ECOM
+          </div>
+          <h2>Product sync</h2>
+          <p role="status">
+            {s.ecom.source === "ecom"
+              ? "Reading from ECOM · " +
+                s.ecom.visible +
+                " visible SKUs · checked " +
+                new Date(s.ecom.checkedAt!).toLocaleTimeString("en-US")
+              : s.ecom.source === "unavailable"
+                ? "ECOM is unavailable. The storefront has paused product sales."
+                : "Using the local catalog."}
+          </p>
+          <p>
+            Set the USD price, stock quantity and publication status for each
+            SKU in ECOM. Active sizes appear in the shop. Zero stock displays as
+            sold out. Draft and archived sizes stay hidden.
+          </p>
+          <button
+            className="secondary"
+            onClick={() => load().catch((e) => note(message(e)))}
+          >
+            Refresh status
+          </button>
+          {s.ecom.last ? (
+            <>
+              <h3>Last verified sync</h3>
+              <p>{new Date(s.ecom.last.verifiedAt).toLocaleString("en-US")}</p>
+              <div className="row wrapitems">
+                <b>{s.ecom.last.brands} brands</b>
+                <b>{s.ecom.last.categories} categories</b>
+                <b>{s.ecom.last.families} families</b>
+                <b>{s.ecom.last.variants} SKUs</b>
+                <b>{s.ecom.last.media} images</b>
+              </div>
+              <p>
+                {s.ecom.last.created} new records, {s.ecom.last.updated}{" "}
+                updates, {s.ecom.last.preserved} protected records. Active
+                products and dashboard edits are preserved.
+              </p>
+            </>
+          ) : (
+            <p className="note">
+              No verified sync yet. Link this store with the ECOM sync command
+              on the computer running Apex Relay.
+            </p>
+          )}
+          {s.ecom.canSync && (
+            <button
+              className="secondary"
+              disabled={syncing}
+              onClick={async () => {
+                setSyncing(true);
+                try {
+                  await post("ecom-sync");
+                } finally {
+                  setSyncing(false);
+                }
+              }}
+            >
+              {syncing
+                ? "Checking products and images…"
+                : "Sync catalog to ECOM"}
+            </button>
+          )}
+          <p>
+            Use the sync button to import new models as drafts with zero stock.
+            Dashboard changes appear automatically. Orders and payments stay in
+            Apex Relay.
+          </p>
+        </section>
+      )}
       {tab === "Inventory" && (
         <>
           <input
@@ -161,52 +261,97 @@ export function Admin() {
             value={q}
             onChange={(e) => filter(e.target.value)}
           />
-          <p>
-            Price and listing state apply to a whole family. Stock applies to
-            the individual SKU. A new price ends its promotion.
-          </p>
-          {rows.slice(0, 30).map(({ p, v }) => (
-            <form
-              key={v.id + p.price + v.stock + p.status}
-              className="editor"
-              onSubmit={(e) => post("change", { rows: [fields(e)] })}
-            >
-              <b>{v.id}</b>
-              <input type="hidden" name="sku" value={v.id} />
-              <label>
-                USD
-                <input
-                  name="price"
-                  defaultValue={p.price / 100}
-                  step=".01"
-                  type="number"
-                  min="1"
-                  required
-                />
-              </label>
-              <label>
-                Units
-                <input
-                  name="stock"
-                  type="number"
-                  min="0"
-                  required
-                  defaultValue={v.stock}
-                />
-              </label>
-              <label>
-                Listing
-                <select name="status" defaultValue={p.status}>
-                  {["Draft", "Review", "Published", "Suspended"].map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </label>
-              <button className="secondary">Save</button>
-            </form>
-          ))}
-          <p>First 30 matches shown. Search a model to narrow the list.</p>
+          {s.liveInventory ? (
+            <>
+              <p role="status">
+                {s.ecom?.source === "unavailable"
+                  ? "Unable to load ECOM stock."
+                  : "Manage prices, stock and publication in ECOM. Available units exclude Apex Relay reservations."}
+              </p>
+              <button
+                className="secondary"
+                onClick={() => load().catch((e) => note(message(e)))}
+              >
+                Refresh inventory
+              </button>
+              {!s.liveInventory.length && s.ecom?.source !== "unavailable" && (
+                <p>No active SKUs are visible in the shop yet.</p>
+              )}
+              {s.liveInventory
+                .filter((item) =>
+                  (item.sku + " " + item.name)
+                    .toLowerCase()
+                    .includes(q.toLowerCase()),
+                )
+                .map((item) => (
+                  <div className="row spread wrapitems" key={item.sku}>
+                    <b>{item.sku}</b>
+                    <span>{item.name}</span>
+                    <span>{money(item.price)}</span>
+                    <span>
+                      {item.stock ? item.stock + " available" : "Sold out"}
+                    </span>
+                  </div>
+                ))}
+            </>
+          ) : (
+            <>
+              <p>
+                Price and listing state apply to a whole family. Stock applies
+                to the individual SKU. A new price ends its promotion.
+              </p>
+              {rows.slice(0, 30).map(({ p, v }) => (
+                <form
+                  key={v.id + p.price + v.stock + p.status}
+                  className="editor"
+                  onSubmit={(e) => post("change", { rows: [fields(e)] })}
+                >
+                  <b>{v.id}</b>
+                  <input type="hidden" name="sku" value={v.id} />
+                  <label>
+                    USD
+                    <input
+                      name="price"
+                      defaultValue={p.price / 100}
+                      step=".01"
+                      type="number"
+                      min="1"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Units
+                    <input
+                      name="stock"
+                      type="number"
+                      min="0"
+                      required
+                      defaultValue={v.stock}
+                    />
+                  </label>
+                  <label>
+                    Listing
+                    <select name="status" defaultValue={p.status}>
+                      {["Draft", "Review", "Published", "Suspended"].map(
+                        (t) => (
+                          <option key={t}>{t}</option>
+                        ),
+                      )}
+                    </select>
+                  </label>
+                  <button className="secondary">Save</button>
+                </form>
+              ))}
+              <p>First 30 matches shown. Search a model to narrow the list.</p>
+            </>
+          )}
         </>
+      )}
+      {s.liveInventory && ["Products", "Import"].includes(tab) && (
+        <p className="note">
+          These are local catalog records for preparing imports. Edit active
+          listings in ECOM.
+        </p>
       )}
       {tab === "Products" && p && (
         <>
@@ -443,6 +588,66 @@ export function Admin() {
             <button className="secondary">Save slide {i + 1}</button>
           </form>
         ))}
+      {tab === "Business details" && s.role === "admin" && (
+        <form
+          className="box stack"
+          onSubmit={(e) => post("business", fields(e))}
+        >
+          <h2>Public contact information</h2>
+          <p>
+            These details appear in the footer and on Contact us as soon as you
+            save. Leave a field empty to hide it. Share return addresses with
+            customers separately when you approve a return.
+          </p>
+          <label>
+            Business name
+            <input
+              name="company"
+              maxLength={140}
+              defaultValue={s.business?.company}
+            />
+          </label>
+          <label>
+            Customer service email
+            <input
+              type="email"
+              name="email"
+              maxLength={254}
+              defaultValue={s.business?.email}
+            />
+          </label>
+          <label>
+            Customer service phone
+            <input
+              type="tel"
+              name="phone"
+              maxLength={32}
+              defaultValue={s.business?.phone}
+            />
+          </label>
+          <label>
+            Service hours and time zone
+            <input
+              name="hours"
+              maxLength={180}
+              defaultValue={s.business?.hours}
+            />
+          </label>
+          <label>
+            Public business address
+            <input
+              name="address"
+              maxLength={240}
+              defaultValue={s.business?.address}
+            />
+          </label>
+          <p>
+            Saving an email address creates a contact link. Messages submitted
+            through the store form appear in Support.
+          </p>
+          <button className="secondary">Save business details</button>
+        </form>
+      )}
       {tab === "Policies" && (
         <form
           className="stack"
@@ -457,8 +662,18 @@ export function Admin() {
               <option key={k}>{k}</option>
             ))}
           </select>
+          <p>
+            Start with a short introduction. Leave a blank line before each new
+            section, then put the heading on a line above its text.
+            {policy === "shipping"
+              ? " The rate table uses checkout prices and delivery estimates automatically."
+              : ""}
+          </p>
           <textarea
             name="text"
+            minLength={10}
+            maxLength={5000}
+            required
             key={policy}
             rows={10}
             defaultValue={s.policies[policy] || policies[policy]}

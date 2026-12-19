@@ -1,0 +1,641 @@
+[
+  {
+    "slug": "alpinestars",
+    "name": "Alpinestars",
+    "description": "Compare Alpinestars driver suits, Tech-1 gloves and shoes, then explore the separate KMX range for karting.",
+    "logo": "/brands/alpinestars.webp",
+    "models": [
+      {
+        "name": "Supertech Ultra Racing Suit",
+        "category": "driver-gear/suits",
+        "detail": "The Supertech Ultra uses a single layer of Alpinestars' ULTRA textile."
+      },
+      {
+        "name": "Stella GP Pro V3 Women's Racing Suit",
+        "category": "driver-gear/suits",
+        "detail": "The three-layer Stella suit includes an open-knit aramid lining and stretch mesh panels."
+      },
+      {
+        "name": "Tech-1 ZX V4 Racing Gloves",
+        "category": "driver-gear/gloves",
+        "detail": "External seams follow the pre-curved fingers and silicone patterns cover the grip areas."
+      },
+      {
+        "name": "Tech-1 Start V3 Racing Gloves",
+        "category": "driver-gear/gloves",
+        "detail": "A single panel forms the upper and the extended cuff has an elastic wrist."
+      },
+      {
+        "name": "SP+ Racing Shoes",
+        "category": "driver-gear/shoes",
+        "detail": "The SP+ combines a suede and leather upper with an asymmetric rubber tread."
+      },
+      {
+        "name": "ZX Evo V3 Long Sleeve Base Layer Top",
+        "category": "driver-gear/base-layers",
+        "detail": "The ZX Evo V3 top uses a viscose fiber called LENZING FR."
+      },
+      {
+        "name": "KMX-9 V3 Karting Suit",
+        "category": "karting/suits",
+        "detail": "The two-layer KMX-9 has an angled front opening and a polyester toweling liner."
+      },
+      {
+        "name": "Tech-1 KX V3 Karting Shoes",
+        "category": "karting/shoes",
+        "detail": "The laces run off center and the upper has laser-cut openings along the toe and sides."
+      },
+      {
+        "name": "Youth KMX-9 V3 Graphic 3 Karting Suit",
+        "category": "karting/suits",
+        "detail": "The junior Graphic 3 suit has stretch panels across the shoulders, back and waist."
+      },
+      {
+        "name": "Tech-1 K Race V2 Pure Karting Gloves",
+        "category": "karting/gloves",
+        "detail": "The gloves combine a synthetic suede palm with internal seams and mesh finger panels."
+      },
+      {
+        "name": "Tech-1 Race V4 Gloves",
+        "category": "driver-gear/gloves",
+        "detail": "The gloves feature curved fingers and a silicone palm print."
+      }
+    ]
+  },
+  {
+    "slug": "arai",
+    "name": "Arai",
+    "description": "Explore Arai’s full-face and open-face car helmets alongside the SK karting range, replacement visors and cheek pads.",
+    "logo": "/brands/arai.webp",
+    "models": [
+      {
+        "name": "GPV-R Full-Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "The white GPV-R features a central visor lock that opens from either side."
+      },
+      {
+        "name": "GP-J3 Open-Face Helmet",
+        "category": "helmets/auto/open-face",
+        "detail": "Sculpted cheek pads follow the sides of the open-face shell."
+      },
+      {
+        "name": "SK-6 Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "Arai builds the SK-6 kart shell with its cLc laminate construction."
+      },
+      {
+        "name": "SKV-R Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "The white SKV-R uses Arai's GP-VAS visor system with a central lock."
+      },
+      {
+        "name": "GPV-R and SKV-R Replacement Visor",
+        "category": "helmets/visors",
+        "detail": "The replacement shield has a center latch shared by the GPV-R and SKV-R."
+      },
+      {
+        "name": "CK-6 Cheek Pads",
+        "category": "helmets/parts",
+        "detail": "The CK-6 replacement pads come in 5 mm steps from 15 to 40 mm."
+      }
+    ]
+  },
+  {
+    "slug": "bell-racing",
+    "name": "Bell Racing",
+    "description": "Compare Bell’s open-face MAG with the K1, M8 and RS7 full-face designs, or find a karting helmet and replacement parts.",
+    "logo": "/brands/bell-racing.webp",
+    "models": [
+      {
+        "name": "MAG SA2025",
+        "category": "helmets/auto/open-face",
+        "detail": "The open-face MAG pairs a composite shell with an anti-glare peak."
+      },
+      {
+        "name": "K1 Sport SA2025",
+        "category": "helmets/auto/full-face",
+        "detail": "The K1 Sport has chin, forehead and crown vents."
+      },
+      {
+        "name": "M8 Sport SA2025",
+        "category": "helmets/auto/full-face",
+        "detail": "The M8 has a wide eye opening and upper vents adjusted by levers."
+      },
+      {
+        "name": "XD7 Ultra SA2025",
+        "category": "helmets/auto/full-face",
+        "detail": "The XD7 Ultra combines a carbon shell and rear-facing chin vents."
+      },
+      {
+        "name": "RS7 Pro SA2025",
+        "category": "helmets/auto/full-face",
+        "detail": "Bell uses a composite shell for the circuit-focused RS7 Pro."
+      },
+      {
+        "name": "RS7-K Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "This RS7 model is designed exclusively for karting."
+      },
+      {
+        "name": "RS7-K Stamina Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "Bell lists four size options for the Stamina karting helmet."
+      },
+      {
+        "name": "RS7-K Ultra Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "The Ultra karting model has individual size choices from 54 to 61+."
+      },
+      {
+        "name": "KC7-CMR Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "The KC7-CMR uses an HP7-derived design in sizes 54 through 59."
+      },
+      {
+        "name": "SE07 3 mm Clear DSAF Shield",
+        "category": "helmets/visors",
+        "detail": "Bell identifies the clear regular DSAF shield as 2010041."
+      },
+      {
+        "name": "SE07 3 mm Blue Mirror DSAF Shield",
+        "category": "helmets/visors",
+        "detail": "The blue mirrored SE07 shield carries part code 2010047."
+      },
+      {
+        "name": "Air Intake Central Kit",
+        "category": "helmets/parts",
+        "detail": "Part 2060041 is the two-piece central air intake kit."
+      },
+      {
+        "name": "MAG and MAG Rally Pivot Kit",
+        "category": "helmets/parts",
+        "detail": "The black pivot kit is cataloged under part 2020213."
+      }
+    ]
+  },
+  {
+    "slug": "bison",
+    "name": "Bison",
+    "description": "Explore Bison Thor one-piece motorcycle racing suits and matching gauntlet gloves in Bright Future and Maverick colors.",
+    "logo": "/brands/bison.webp",
+    "models": [
+      {
+        "name": "Bright Future Thor.2 Motorcycle Racing Suit",
+        "category": "motorcycle/suits",
+        "detail": "The one-piece cowhide version has a mesh liner and stock US sizes 36 through 60."
+      },
+      {
+        "name": "Bright Future Thor.1 Motorcycle Racing Suit",
+        "category": "motorcycle/suits",
+        "detail": "Fluorescent yellow graphics run across a black one-piece cowhide suit."
+      },
+      {
+        "name": "Maverick Thor.1 Motorcycle Racing Suit",
+        "category": "motorcycle/suits",
+        "detail": "This cowhide suit pairs a pearly white base with brown leather and orange accents."
+      },
+      {
+        "name": "Maverick Thor.2 Motorcycle Racing Suit",
+        "category": "motorcycle/suits",
+        "detail": "The cowhide Maverick has seven flex zones and neoprene at the wrists and neck."
+      },
+      {
+        "name": "Bright Future Thor.1 Motorcycle Racing Gloves",
+        "category": "motorcycle/gloves",
+        "detail": "These gauntlets use vented knuckle pieces and foam-backed plastic palm sliders."
+      },
+      {
+        "name": "Bright Future Thor.2 Motorcycle Racing Gloves",
+        "category": "motorcycle/gloves",
+        "detail": "The kangaroo leather Thor.2 has crossover wrist closures and stingray palm sliders."
+      },
+      {
+        "name": "Bright Future Thor.3 Motorcycle Racing Gloves",
+        "category": "motorcycle/gloves",
+        "detail": "The Thor.3 pairs overlapping finger panels with a single cuff strap on a kangaroo leather gauntlet."
+      },
+      {
+        "name": "Bright Future Thor.4 Motorcycle Racing Gloves",
+        "category": "motorcycle/gloves",
+        "detail": "The extended cuff has a single fastening strap and padded carbon fiber sliders."
+      },
+      {
+        "name": "Maverick Thor.4 Motorcycle Racing Gloves",
+        "category": "motorcycle/gloves",
+        "detail": "The Maverick gauntlet has a wrist pull tab and a bridge between the two outer fingers."
+      }
+    ]
+  },
+  {
+    "slug": "chicane",
+    "name": "Chicane",
+    "description": "Compare the men’s and women’s Chicane GT3 racing shoes, from suede uppers to the tread and midsole.",
+    "logo": "/brands/chicane.webp",
+    "models": [
+      {
+        "name": "Men's GT3 Racing Shoes",
+        "category": "driver-gear/shoes",
+        "detail": "The GT3 pairs a cowhide suede upper with a Michelin rubber outsole."
+      },
+      {
+        "name": "Women's GT3 Racing Shoes",
+        "category": "driver-gear/shoes",
+        "detail": "The women's GT3 uses a polyurethane midsole and a Pilot Sport tread pattern."
+      }
+    ]
+  },
+  {
+    "slug": "cobra",
+    "name": "Cobra",
+    "description": "Explore Cobra’s Imola Pro-Fit seat and ask about shell width, cushion options and space in your cockpit.",
+    "logo": "/brands/cobra.webp",
+    "models": [
+      {
+        "name": "Imola Pro-Fit Fixed Back Seat",
+        "category": "vehicle-safety/seats",
+        "detail": "Cobra offers the low-sided Imola in standard and GT widths with Spacer fabric."
+      }
+    ]
+  },
+  {
+    "slug": "fly-racing",
+    "name": "FLY Racing",
+    "description": "Compare the Kinetic and Formula off-road motorcycle helmet ranges by shell material, liner and graphics.",
+    "logo": "/brands/fly-racing.webp",
+    "models": [
+      {
+        "name": "Kinetic Lite Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "An off-road helmet with a polymer shell and removable cheek pads."
+      },
+      {
+        "name": "Kinetic Verdict Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "This off-road model has an integrated nose guard and comes in three graphic color combinations."
+      },
+      {
+        "name": "Kinetic Verdict Kryptek Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "The black and gray Kryptek edition uses a dual-density EPS liner."
+      },
+      {
+        "name": "Formula CP Solid Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "The CP Solid combines a polycarbonate alloy shell with a multi-density foam liner."
+      },
+      {
+        "name": "Formula CC Glide Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "The Glide shell combines carbon fiber, fiberglass and Kevlar in four graphic options."
+      },
+      {
+        "name": "Formula S Carbon Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "The motocross helmet features a 12K carbon shell in black or white."
+      },
+      {
+        "name": "Formula S Carbon Protocol Helmet",
+        "category": "motorcycle/helmets",
+        "detail": "This Formula S edition includes a Quin sensor paired with the Fly Smart app."
+      }
+    ]
+  },
+  {
+    "slug": "g-force",
+    "name": "G-Force",
+    "description": "Explore the G-Force Rookie youth racing helmet, including its removable liner and sizing pad kit.",
+    "logo": "/brands/g-force.webp",
+    "models": [
+      {
+        "name": "Rookie Youth Full-Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "The youth helmet includes a removable liner pad system and a separate sizing pad kit."
+      }
+    ]
+  },
+  {
+    "slug": "hans",
+    "name": "HANS",
+    "description": "Review HANS III and IV head restraints, including Quick Click and post anchor options. Check your seat angle and helmet fittings before choosing.",
+    "logo": "/brands/hans.webp",
+    "models": [
+      {
+        "name": "HANS III Quick Click",
+        "category": "vehicle-safety/restraints",
+        "detail": "DK14237411SFI is the medium 20-degree Quick Click version."
+      },
+      {
+        "name": "HANS IV Post Anchor",
+        "category": "vehicle-safety/restraints",
+        "detail": "The H4M20PASFI is a medium 20-degree model with post anchors."
+      }
+    ]
+  },
+  {
+    "slug": "hjc",
+    "name": "HJC",
+    "description": "Get to know the HJC H10 full-face auto racing helmet, its fiberglass composite shell, visor and tear-off fittings.",
+    "logo": "/brands/hjc.webp",
+    "models": [
+      {
+        "name": "H10 Full-Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "The H10 pairs a fiberglass composite shell with a polycarbonate visor and tear-off posts."
+      }
+    ]
+  },
+  {
+    "slug": "hytera",
+    "name": "Hytera",
+    "description": "Compare Hytera UHF radios for car and crew use, including the analog TC-508 and dual-mode BD-502.",
+    "logo": "/brands/hytera.webp",
+    "models": [
+      {
+        "name": "BD-502 UHF Digital Radio",
+        "category": "communications/radios",
+        "detail": "The BD-502 has 48 channels and switches between analog and digital signals."
+      },
+      {
+        "name": "TC-508 UHF Analog Radio",
+        "category": "communications/radios",
+        "detail": "This 16-channel handheld offers channel scanning and a low-battery alert."
+      }
+    ]
+  },
+  {
+    "slug": "io-port",
+    "name": "I/O Port Racing Supplies",
+    "description": "Explore I/O Port seat hardware for shared race cars and ask about the mounting points on your seat and roll cage.",
+    "logo": "/brands/io-port.webp",
+    "models": [
+      {
+        "name": "Seat Back Brace",
+        "category": "vehicle-safety/seats",
+        "detail": "The aluminum brace has a quick-release adjustment pin for cars shared by multiple drivers."
+      }
+    ]
+  },
+  {
+    "slug": "motorola",
+    "name": "Motorola",
+    "description": "Review the Motorola CM200d mobile radio and ask about connecting it to your in-car communications system.",
+    "logo": "/brands/motorola.webp",
+    "models": [
+      {
+        "name": "CM200d Digital Radio",
+        "category": "communications/radios",
+        "detail": "The MOTOTRBO CM200d displays the selected channel on a numeric panel."
+      }
+    ]
+  },
+  {
+    "slug": "omp",
+    "name": "OMP",
+    "description": "Explore OMP racing suits, driving gloves, shoes and seats for the car, plus the KS line of karting footwear.",
+    "logo": "/brands/omp.webp",
+    "models": [
+      {
+        "name": "Tecnica Super Light Racing Suit",
+        "category": "driver-gear/suits",
+        "detail": "The suit combines flat seams with ventilation panels along the sides and underarms."
+      },
+      {
+        "name": "First Elle Women's Racing Suit",
+        "category": "driver-gear/suits",
+        "detail": "This two-tone suit pairs floating sleeves with a soft knit lining."
+      },
+      {
+        "name": "Tecnica Racing Gloves",
+        "category": "driver-gear/gloves",
+        "detail": "The Tecnica glove has a suede palm and an adjustable wrist strap."
+      },
+      {
+        "name": "First Racing Shoes",
+        "category": "driver-gear/shoes",
+        "detail": "The First shoe pairs a rounded heel with a suede upper, an ankle strap and a reinforced toe."
+      },
+      {
+        "name": "KS-3 Karting Shoes",
+        "category": "karting/shoes",
+        "detail": "Mesh panels interrupt the suede upper and a padded insert sits at the heel."
+      },
+      {
+        "name": "HRC-R Air Carbon Containment Seat",
+        "category": "vehicle-safety/seats",
+        "detail": "The carbon shell comes with an air cooling kit and a perforated back cushion."
+      }
+    ]
+  },
+  {
+    "slug": "racecom",
+    "name": "RaceCom",
+    "description": "Build a list of RaceCom crew headsets, in-car radio hardware and Trac-Com equipment for driver coaching.",
+    "logo": "/brands/racecom.webp",
+    "models": [
+      {
+        "name": "Single Radio Headset",
+        "category": "communications/crew",
+        "detail": "Choose an overhead or behind-the-head band for the single-radio headset."
+      },
+      {
+        "name": "Dual Radio Headset",
+        "category": "communications/crew",
+        "detail": "Each earcup has its own push-to-talk button for switching between radios."
+      },
+      {
+        "name": "Trac-Com Instructor Helmet Kit V2",
+        "category": "communications/helmet-kits",
+        "detail": "The instructor kit pairs two in-helmet speakers with an R7 digital microphone."
+      },
+      {
+        "name": "Integrated Radio Box",
+        "category": "communications/car",
+        "detail": "The removable box combines a radio mount and wiring harness, with Hytera and Motorola connector options."
+      },
+      {
+        "name": "Trac-Com V4 Intercom",
+        "category": "communications/car",
+        "detail": "Driver and instructor can set their volumes separately and check the battery level on the backlit display."
+      }
+    ]
+  },
+  {
+    "slug": "racequip",
+    "name": "RaceQuip",
+    "description": "Explore the RaceQuip PRO25 helmet and six-point Latch & Link harness, with part numbers for individual configurations.",
+    "logo": "/brands/racequip.webp",
+    "models": [
+      {
+        "name": "PRO25 Full Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "Part 277115RQP is the large PRO25 in gloss white."
+      },
+      {
+        "name": "Latch & Link 6 Point Harness Set",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The black 712002RQP harness uses three-inch lap and shoulder belts."
+      }
+    ]
+  },
+  {
+    "slug": "schroth",
+    "name": "Schroth",
+    "description": "Compare Schroth Enduro, Flexi and Formula harness layouts alongside the SHR range of head restraints.",
+    "logo": "/brands/schroth.webp",
+    "models": [
+      {
+        "name": "Enduro 2x2 Racing Harness",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The Enduro combines two-inch shoulder and lap webbing with an adjustable T-bar sub strap."
+      },
+      {
+        "name": "Flexi 2x2 Racing Harness",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The Flexi has reversible lap belts and two-inch shoulder straps."
+      },
+      {
+        "name": "Formula 2x2 Racing Harness",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The formula-car harness uses individual sub straps and fixed-length lap belts."
+      },
+      {
+        "name": "SHR Super Sport XLT Head Restraint",
+        "category": "vehicle-safety/restraints",
+        "detail": "The 20-degree model comes in medium and large with a sliding tether and helmet posts."
+      },
+      {
+        "name": "SHR Flex Head Restraint with Pads",
+        "category": "vehicle-safety/restraints",
+        "detail": "This padded version has a low articulating collar and comes with helmet posts."
+      }
+    ]
+  },
+  {
+    "slug": "schuberth",
+    "name": "Schuberth",
+    "description": "Compare Schuberth SP1 auto helmets and SK1 karting helmets, then check model-specific visors and cheek pads.",
+    "logo": "/brands/schuberth.webp",
+    "models": [
+      {
+        "name": "SP1 Carbon Evo Full-Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "The visor uses Schuberth's dual-locking SDL mechanism."
+      },
+      {
+        "name": "SP1 Hybrid Full-Face Helmet",
+        "category": "helmets/auto/full-face",
+        "detail": "The hybrid shell combines prepreg carbon with fiberglass."
+      },
+      {
+        "name": "SK1 Carbon Evo Karting Helmet",
+        "category": "helmets/karting",
+        "detail": "The matte carbon shell comes with a black liner and a dual-locking visor."
+      },
+      {
+        "name": "Evo SDL Visor for SP1 and SK1 Carbon Evo",
+        "category": "helmets/visors",
+        "detail": "Schuberth specifies the Carbon Evo models with SDL hardware for this two-stage visor."
+      },
+      {
+        "name": "SP1 and SF4 Cheek Pads",
+        "category": "helmets/parts",
+        "detail": "Removable cheek inserts for the SP1 and SF4 come in multiple thicknesses."
+      }
+    ]
+  },
+  {
+    "slug": "seraphina",
+    "name": "Seraphina",
+    "description": "Explore the cut, cuff and neckline of Seraphina’s women’s Active racing base layer for wearing under a driving suit.",
+    "logo": "/brands/seraphina.webp",
+    "models": [
+      {
+        "name": "Women's Active Base Layer Top",
+        "category": "driver-gear/base-layers",
+        "detail": "The mock neck and ribbed cuffs finish a double-knit long-sleeved top."
+      }
+    ]
+  },
+  {
+    "slug": "simpson",
+    "name": "Simpson Racing",
+    "description": "Find Simpson Viper replacement shields, helmet anchors and the Hybrid S restraint by model or part number.",
+    "logo": "/brands/simpson.webp",
+    "models": [
+      {
+        "name": "Viper Iridium Replacement Shield",
+        "category": "helmets/visors",
+        "detail": "The Viper replacement shield VPR03 comes in Iridium Red."
+      },
+      {
+        "name": "HANS M6 Anchor",
+        "category": "helmets/parts",
+        "detail": "The anchor is identified by part number M61HAKSAH."
+      },
+      {
+        "name": "Hybrid S Small Post Anchor",
+        "category": "vehicle-safety/restraints",
+        "detail": "The small Hybrid S HYSSML11PA uses sliding tethers and post anchors."
+      }
+    ]
+  },
+  {
+    "slug": "stand-21",
+    "name": "Stand 21",
+    "description": "Review the Stand 21 Club Series 3 head restraint, its sliding tether and the hardware supplied separately.",
+    "logo": "/brands/stand-21.webp",
+    "models": [
+      {
+        "name": "Club Series 3 Frontal Head Restraint",
+        "category": "vehicle-safety/restraints",
+        "detail": "The Club Series 3 comes with shoulder pads, a sliding tether and a bag, and excludes helmet anchors."
+      }
+    ]
+  },
+  {
+    "slug": "takata",
+    "name": "TAKATA Racing",
+    "description": "Compare TAKATA Race and DRIFT harnesses by attachment style, buckle and number of belt points.",
+    "logo": "/brands/takata.webp",
+    "models": [
+      {
+        "name": "Race 4 Snap",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The four-point Race 4 Snap has sewn-in lap belt clips and a central camlock buckle."
+      },
+      {
+        "name": "Race 4 Bolt",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The bolt-on model pairs stainless steel mounting brackets with three-inch shoulder straps."
+      },
+      {
+        "name": "DRIFT III Snap",
+        "category": "vehicle-safety/harnesses",
+        "detail": "This four-point harness combines snap-on fittings with a push-button buckle."
+      },
+      {
+        "name": "DRIFT III Bolt",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The DRIFT III Bolt uses padded lap belts with sewn-in mounting brackets."
+      },
+      {
+        "name": "Race 2x2",
+        "category": "vehicle-safety/harnesses",
+        "detail": "The six-point Race 2x2 uses two-inch webbing for both the shoulder and lap belts."
+      }
+    ]
+  },
+  {
+    "slug": "walero",
+    "name": "Walero",
+    "description": "Explore Walero’s long-sleeve racing base layer and its Outlast fabric for wearing beneath a driving suit.",
+    "logo": "/brands/walero.webp",
+    "models": [
+      {
+        "name": "Long Sleeve Racing Base Layer Top",
+        "category": "driver-gear/base-layers",
+        "detail": "Walero incorporates Outlast fabric technology in this long-sleeved driving layer."
+      }
+    ]
+  }
+]

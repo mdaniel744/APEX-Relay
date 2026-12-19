@@ -71,11 +71,28 @@
   color: var(--muted);
   gap: 4px 12px;
 }
-.pdp-identity span:first-child {
+.pdp-identity span:not(:last-child) {
   color: var(--ink);
   font-weight: 600;
   border-right: 1px solid var(--line);
   padding-right: 12px;
+}
+.pdp-identity,
+.pdp-sizes #size-label {
+  overflow-wrap: anywhere;
+}
+.pdp-local {
+  color: var(--rust);
+}
+.pdp .buy .pdp-preview {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: -10px;
+  color: var(--muted);
+}
+.pdp-sizes select {
+  margin-top: 8px;
+  text-overflow: ellipsis;
 }
 .pdp-stock {
   display: inline-flex;

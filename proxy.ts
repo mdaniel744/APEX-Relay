@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { publicStore } from "./lib/publication";
+import { searchEnabled } from "./lib/publication";
 import { privateRoutes } from "./lib/seo";
 export function proxy(req: NextRequest) {
   const res = NextResponse.next();
   const k = req.nextUrl.pathname.slice(1);
   if (
-    !publicStore() ||
+    !searchEnabled() ||
     privateRoutes.has(k) ||
     k.startsWith("api/") ||
     k.startsWith("feeds/")

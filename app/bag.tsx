@@ -5,10 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Line,
   Product,
-  activePrice,
+  isFreightItem,
+  skuPrice,
+  selectOffer,
+  offerImage,
   byId,
   pathFor,
-  picture,
   money,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
@@ -224,8 +226,9 @@ function CartItem({
   remove: () => void;
 }) {
   const { cart, all, save } = useStore(),
-    p = byId(all, line.id);
-  const v = p?.variants.find((x) => x.id === line.id);
+    model = byId(all, line.id);
+  const v = model?.variants.find((x) => x.id === line.id);
+  const p = model && v ? selectOffer(model, v) : model;
   const seo = p && productContent(p),
     cap = maxQty(cart, all, index);
   function edit(ch: Partial<Line>) {
@@ -270,7 +273,7 @@ function CartItem({
       {p && v && seo ? (
         <a className="photo" href={pathFor(p, line.id)}>
           <img
-            src={picture(p.photo)}
+            src={offerImage(p, line.id)}
             alt={seo.imageAlt}
             title={seo.imageTitle}
           />
@@ -291,8 +294,10 @@ function CartItem({
                 </a>
               </div>
               <div className="purchase-amount">
-                <b>{money(activePrice(p) * line.qty)}</b>
-                {line.qty > 1 && <small>{money(activePrice(p))} each</small>}
+                <b>{money(skuPrice(p, line.id) * line.qty)}</b>
+                {line.qty > 1 && (
+                  <small>{money(skuPrice(p, line.id))} each</small>
+                )}
               </div>
             </div>
             <small>
@@ -376,12 +381,12 @@ export function Bag({ close }: { close?: () => void }) {
     name: string;
   }>();
   const count = cart.reduce((n, l) => n + l.qty, 0);
-  const freight = cart.some((l) => byId(all, l.id)?.cat.endsWith("/seats"));
+  const freight = cart.some((l) => isFreightItem(byId(all, l.id)));
   const valid =
     cart.length <= 80 && cart.every((l, i) => l.qty <= maxQty(cart, all, i));
   const subtotal = cart.reduce((sum, l) => {
     const p = byId(all, l.id);
-    return sum + (p ? activePrice(p) * l.qty : 0);
+    return sum + (p ? skuPrice(p, l.id) * l.qty : 0);
   }, 0);
   const shipping = delivery(subtotal, freight, false);
   const items = (
@@ -524,10 +529,12 @@ export function CartPage() {
 }
 
 export function StoreProvider({
+  revision,
   all,
   children,
 }: {
   all: Product[];
+  revision: string;
   children: React.ReactNode;
 }) {
   const [cart, persist, ready] = useLocal<Line[]>("relay.bag", []),
@@ -536,6 +543,34 @@ export function StoreProvider({
     [warning, warn] = useState("");
   const route = usePathname(),
     router = useRouter();
+  useEffect(() => {
+    if (revision === "local" || route === "/admin" || route === "/checkout")
+      return;
+    const controller = new AbortController();
+    let pending = false;
+    async function refresh() {
+      if (document.hidden || pending) return;
+      pending = true;
+      try {
+        const res = await fetch("/api/health", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (res.ok && (await res.json()).revision !== revision)
+          router.refresh();
+      } catch {
+      } finally {
+        pending = false;
+      }
+    }
+    const timer = setInterval(refresh, 20000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [revision, route, router]);
   function save(lines: Line[]) {
     if (persist(lines)) {
       warn("");

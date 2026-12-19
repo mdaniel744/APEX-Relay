@@ -1,4 +1,11 @@
-import { Product, Line, byId, activePrice, matching } from "./catalog";
+import {
+  isFreightItem,
+  Product,
+  Line,
+  byId,
+  skuPrice,
+  matching,
+} from "./catalog";
 export const states =
   "AL AZ AR CA CO CT DE FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(
     " ",
@@ -30,6 +37,7 @@ export type BankInstructions = {
   note?: string;
 };
 export type Order = {
+  ecomStoreId?: string;
   method?: PaymentMethod;
   bankFingerprint?: string;
   bankReceipt?: { referenceHash: string; recordedAt: number; amount: number };
@@ -63,11 +71,18 @@ export type RecordLine = {
   color: string;
   price: number;
   photo: number;
+  image?: string;
   parts: string[];
   skus: string[];
 };
+export const deliveryDays = {
+  Ground: "3-7",
+  Express: "2-3",
+  Freight: "6-12",
+} as const;
+export const freeGroundMinimum = 30000;
 export function delivery(sub: number, freight: boolean, express: boolean) {
-  return freight ? 14900 : express ? 2995 : sub >= 30000 ? 0 : 1295;
+  return freight ? 14900 : express ? 2995 : sub >= freeGroundMinimum ? 0 : 1295;
 }
 export function quote(
   all: Product[],
@@ -107,7 +122,7 @@ export function quote(
     if (!Number.isInteger(qty) || qty < 1 || qty > 20)
       throw Error("Choose a quantity from 1 to 20.");
     const { p, v } = use(id, qty);
-    if (p.cat.endsWith("/seats")) freight = true;
+    if (isFreightItem(p)) freight = true;
     if ((p.components?.length || 0) !== parts.length)
       throw Error("Select each component of this set.");
     const labels = parts.map((part, i) => {
@@ -119,11 +134,12 @@ export function quote(
     return {
       id,
       qty,
-      name: p.name,
+      name: v.listing?.name ?? p.name,
       size: v.size,
-      color: p.color,
-      price: activePrice(p),
+      color: v.listing?.color ?? p.color,
+      price: skuPrice(p, id),
       photo: p.photo,
+      image: v.listing?.images[0],
       parts: labels,
       skus: parts,
     };
@@ -182,7 +198,7 @@ export function expire(products: Product[], orders: Order[]) {
       !o.checkoutSession &&
       o.expires <= Date.now()
     ) {
-      move(products, o.totals.usage, 1);
+      if (!o.ecomStoreId) move(products, o.totals.usage, 1);
       o.state = "Expired";
     }
 }
@@ -203,6 +219,6 @@ export function cancel(all: Product[], o: Order) {
     throw Error(
       "Only unpaid orders without a card session can be canceled here.",
     );
-  move(all, o.totals.usage, 1);
+  if (!o.ecomStoreId) move(all, o.totals.usage, 1);
   o.state = "Canceled";
 }

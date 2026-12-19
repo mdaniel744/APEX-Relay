@@ -38,7 +38,11 @@ try {
     descriptions = new Set(),
     images = new Set(),
     skus = new Set();
-  assert.equal(urls.filter((u) => u.includes("/products/")).length, 52);
+  const imported = JSON.parse(fs.readFileSync("lib/assortment.json", "utf8"));
+  const productUrls = urls.filter((url) => url.includes("/products/"));
+  assert.equal(productUrls.length, 52 + imported.length);
+  for (const item of imported)
+    assert(productUrls.includes(base + "/products/" + item.slug), item.slug);
   for (const url of urls) {
     const html = (await get(url)).split("<script>self.__next_f")[0];
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -126,7 +130,10 @@ try {
     assert(r.headers.get("content-type").includes("image/webp"));
     await r.arrayBuffer();
   }
-  assert.equal(skus.size, 206);
+  assert.equal(skus.size, 206 + imported.flatMap((p) => p.variants).length);
+  for (const item of imported)
+    for (const variant of item.variants)
+      assert(skus.has(variant.sku), variant.sku);
   fs.mkdirSync("test-output", { recursive: true });
   fs.writeFileSync(
     "test-output/seo-crawl.json",

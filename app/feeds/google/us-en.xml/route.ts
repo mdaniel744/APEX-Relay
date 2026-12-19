@@ -13,7 +13,12 @@ export async function GET() {
       status: 404,
       headers: { "Cache-Control": "no-store" },
     });
-  const { products } = await snapshot();
+  const { products, catalogSource } = await snapshot();
+  if (catalogSource === "unavailable")
+    return new Response(null, {
+      status: 503,
+      headers: { "Cache-Control": "no-store", "Retry-After": "60" },
+    });
   const xml = feed(products);
   if (!xml.includes("<item>"))
     return new Response(null, {

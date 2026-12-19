@@ -1,6 +1,6 @@
 import next from "eslint-config-next";
 const config = [
-  {ignores:[".next-store/**", ".next-payments/**"]},
+  {ignores:[".next-search/**", ".next-ecom/**", ".next-care/**", ".next-motion/**", ".next-products/**", ".next-store/**", ".next-payments/**"]},
   ...next,
   {
     rules: {

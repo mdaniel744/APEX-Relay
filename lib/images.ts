@@ -1,3 +1,4 @@
+import importedImages from "./assortment-images.json";
 export const photoNames: readonly string[] = [
   "",
   "white-orange-full-face-helmet-copper-visor",
@@ -43,5 +44,6 @@ export const photoNames: readonly string[] = [
   "white-orange-full-face-helmet-copper-visor-rear",
   "black-orange-racing-suit-rear",
   "carbon-race-helmet-blue-visor-rear",
-  "black-yellow-leather-motorcycle-suit-rear"
+  "black-yellow-leather-motorcycle-suit-rear",
+  ...importedImages,
 ];

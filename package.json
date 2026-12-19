@@ -16,9 +16,15 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "feed": "tsx scripts/feed.ts",
+    "ecom:plan": "tsx scripts/ecom.ts --plan",
+    "ecom:check": "tsx scripts/ecom.ts --check",
+    "ecom:sync": "tsx scripts/ecom.ts --apply",
     "integration": "node tests/integration.mjs",
+    "integration:ecom": "node --import tsx tests/ecom-store.mjs",
     "e2e": "node tests/browser.mjs",
     "check:seo": "node tests/seo-crawl.mjs",
+    "check:live": "node deploy/indexing.mjs",
+    "check:indexing": "node --import tsx tests/indexing.mjs",
     "catalog:review": "tsx scripts/review-catalog.ts"
   },
   "dependencies": {

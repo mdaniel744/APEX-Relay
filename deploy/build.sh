@@ -12,6 +12,7 @@ cd "$release"
 npm ci --include=dev --include=optional --no-audit --no-fund --loglevel=error
 npm test | tail -10
 APEX_PACKAGE=standalone npm run build
+npm run check:indexing
 test -f .next-payments/standalone/server.js
 cp -R public .next-payments/standalone/
 cp -R .next-payments/static .next-payments/standalone/.next-payments/

@@ -4,6 +4,9 @@ import "./styles.css";
 import "./collections.css";
 import "./product.css";
 import "./checkout.css";
+import "./brands.css";
+import "./shopfront.css";
+import "./care.css";
 const geist = localFont({
   src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
   weight: "100 900",

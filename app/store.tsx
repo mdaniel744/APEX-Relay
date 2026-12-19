@@ -1,11 +1,9 @@
 "use client";
-import { useState, useRef } from "react";
+import { useMemo, useState } from "react";
 import {
   Search,
   ArrowRight,
-  ChevronDown,
   ChevronRight,
-  ChevronLeft,
   ShoppingBag,
   Menu,
   UserRound,
@@ -18,9 +16,10 @@ import {
   X,
 } from "lucide-react";
 import {
-  nav,
-  leaves,
-  picture,
+  offerImage,
+  offerRange,
+  matchingOffer,
+  slides as originals,
   pathFor,
   activePrice,
   stock,
@@ -31,15 +30,120 @@ import {
   group,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
-import { Modal, useStore } from "./bag";
-const categories: [string, string, number][] = [
-  ["Helmets", "helmets", 1],
-  ["Racing suits", "driver-gear/suits", 2],
-  ["Gloves", "driver-gear/gloves", 3],
-  ["Shoes", "driver-gear/shoes", 4],
-  ["Communications", "communications", 5],
-  ["Safety gear", "vehicle-safety", 6],
+import { Navigation } from "./navigation";
+import { ContactDetails } from "./contact-details";
+import type { PublicContact } from "../lib/business";
+import { MessagesSquare } from "lucide-react";
+import { Highlights } from "./highlights";
+import { useStore } from "./bag";
+import { matchingBrands } from "../lib/brands";
+import { FeaturedBrands } from "./brand-guide";
+const categories: [string, string][] = [
+  ["Helmets", "helmets"],
+  ["Racing suits", "driver-gear/suits"],
+  ["Gloves", "driver-gear/gloves"],
+  ["Shoes", "driver-gear/shoes"],
+  ["Communications", "communications"],
+  ["Safety gear", "vehicle-safety"],
 ];
+
+const showcaseCategories: Record<string, string[]> = {
+  Featured: [
+    "helmets/auto/full-face",
+    "driver-gear/gloves",
+    "motorcycle/suits",
+    "communications/crew",
+    "driver-gear/suits",
+    "karting/shoes",
+    "vehicle-safety/harnesses",
+    "motorcycle/helmets",
+  ],
+  helmets: [
+    "helmets/auto/full-face",
+    "helmets/karting",
+    "helmets/auto/open-face",
+    "helmets/auto/full-face",
+  ],
+  communications: [
+    "communications/radios",
+    "communications/crew",
+    "communications/car",
+    "communications/helmet-kits",
+  ],
+  "vehicle-safety": [
+    "vehicle-safety/seats",
+    "vehicle-safety/restraints",
+    "vehicle-safety/harnesses",
+    "vehicle-safety/seats",
+  ],
+  Karting: [
+    "helmets/karting",
+    "karting/suits",
+    "karting/gloves",
+    "karting/shoes",
+  ],
+  Motorcycle: ["motorcycle/helmets", "motorcycle/suits", "motorcycle/gloves"],
+};
+const coverTypes: Record<string, string> = {
+  helmets: "helmets/auto/full-face",
+  "driver-gear": "driver-gear/suits",
+  motorcycle: "motorcycle/suits",
+  communications: "communications/crew",
+  "vehicle-safety": "vehicle-safety/seats",
+  karting: "karting/suits",
+};
+
+function useDisplayOrder(all: Product[]) {
+  return useMemo(() => {
+    const rank = (p: Product) =>
+      (p.sourceModel ? 0 : 2) + (stock(p, all) > 0 ? 0 : 1);
+    return [...all].sort((a, b) => rank(a) - rank(b));
+  }, [all]);
+}
+
+function Cover({ products, route }: { products: Product[]; route: string }) {
+  const p =
+    products.find(
+      (item) =>
+        item.sourceModel &&
+        item.cat === coverTypes[route] &&
+        stock(item, products) > 0,
+    ) ?? products.find((item) => group(item, route));
+  if (!p) return null;
+  const content = productContent(p);
+  return (
+    <img
+      src={offerImage(p)}
+      alt={content.imageAlt}
+      title={content.imageTitle}
+    />
+  );
+}
+
+function showcase(
+  products: Product[],
+  tab: string,
+  exclude: Product[] = [],
+  count = 8,
+) {
+  const route =
+    tab === "Featured"
+      ? "shop"
+      : tab === "On sale"
+        ? "sale"
+        : tab.toLowerCase();
+  const pool = products.filter((p) => group(p, route) && !exclude.includes(p));
+  const ready = pool.filter((p) => p.sourceModel && stock(p, products) > 0);
+  const picks = new Set<Product>();
+  for (const cat of showcaseCategories[tab] ?? []) {
+    const product = ready.find((p) => p.cat === cat && !picks.has(p));
+    if (product) picks.add(product);
+  }
+  const selection = [...new Set([...picks, ...pool])].slice(0, count);
+  return route === "sale"
+    ? selection.map((p) => matchingOffer(p, (v) => !!v.was)!)
+    : selection;
+}
 export function Logo() {
   return (
     <a href="/" className="brand" aria-label="Apex Relay home">
@@ -52,51 +156,20 @@ export function Logo() {
 }
 export function Header({ route }: { route: string }) {
   const { cart, open, all } = useStore(),
-    [menu, set] = useState(""),
     [mobile, toggle] = useState(false),
     [q, type] = useState(""),
     [focus, f] = useState(false);
-  const matches = all.filter((p) => search(p, q)).slice(0, 5);
-  const deps = Object.entries(nav).filter(([k]) =>
-    all.some((p) => group(p, k)),
-  );
-  const sub = (k: string) =>
-    Object.entries(leaves).filter(
-      ([key]) =>
-        (key.startsWith(k + "/") ||
-          (k === "karting" && key === "helmets/karting")) &&
-        all.some((p) => group(p, key)),
-    );
-  function links(k: string) {
-    return (
-      <>
-        <a href={"/" + k}>
-          All {nav[k].toLowerCase()} <ArrowUpRight size={15} />
-        </a>
-        {sub(k).map(([key, n]) => (
-          <a key={key} href={"/" + key}>
-            {n}
-          </a>
-        ))}
-        {k === "communications" && (
-          <a href="/communications/kit-builder">Build a radio kit</a>
-        )}
-        {k === "motorcycle" && <a href="/motorcycle/custom">Made to measure</a>}
-      </>
-    );
-  }
+  const brandMatches =
+    q.trim().length >= 2 ? matchingBrands(q).slice(0, 3) : [];
+  const products = useDisplayOrder(all);
+  const matches = q.trim()
+    ? products.filter((p) => search(p, q)).slice(0, 5)
+    : [];
   const count = cart.reduce((a, l) => a + l.qty, 0);
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          set("");
-          f(false);
-        }
-      }}
-      onMouseLeave={() => set("")}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) set("");
+        if (e.key === "Escape") f(false);
       }}
     >
       <a className="skip" href="#main">
@@ -105,7 +178,7 @@ export function Header({ route }: { route: string }) {
       <div className="utility">
         <div className="wrap row spread">
           <a href="/shipping">
-            <Truck size={15} /> Free US ground shipping on orders $300+*
+            <Truck size={15} /> Free ground shipping on eligible orders $300+
           </a>
           <div className="row">
             <span>United States · USD</span>
@@ -114,9 +187,11 @@ export function Header({ route }: { route: string }) {
           </div>
         </div>
       </div>
-      <div className="mast wrap" onMouseEnter={() => set("")}>
+      <div className="mast wrap">
         <button
           aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={mobile}
           className="mobile icon"
           onClick={() => toggle(true)}
         >
@@ -153,14 +228,36 @@ export function Header({ route }: { route: string }) {
           {q && focus && (
             <div className="suggest">
               {matches.map((p) => (
-                <a key={p.slug} href={pathFor(p)}>
+                <a key={p.slug} href={pathFor(p, p.selectedSku)}>
                   <img
-                    src={picture(p.photo)}
+                    src={offerImage(p)}
                     alt={productContent(p).imageAlt}
                     title={productContent(p).imageTitle}
                   />
-                  <span>{p.name}</span>
-                  <b>{money(activePrice(p))}</b>
+                  <span>
+                    {p.name
+                      .toLowerCase()
+                      .startsWith(p.brand.toLowerCase() + " ")
+                      ? p.name
+                      : p.brand + " " + p.name}
+                  </span>
+                  <b>
+                    {offerRange(p) && "From "}
+                    {money(activePrice(p))}
+                  </b>
+                </a>
+              ))}
+              {brandMatches.map((b) => (
+                <a key={b.slug} href={"/brands/" + b.slug}>
+                  {b.logo && (
+                    <img alt="" src={b.logo} className="suggestLogo" />
+                  )}
+                  <span>{b.name}</span>
+                  <small>
+                    {all.some((p) => group(p, "brands/" + b.slug))
+                      ? "Shop brand"
+                      : "Brand guide"}
+                  </small>
                 </a>
               ))}
               <button>
@@ -185,79 +282,14 @@ export function Header({ route }: { route: string }) {
           </button>
         </div>
       </div>
-      <div className="nav">
-        <nav className="wrap" aria-label="Main navigation">
-          {deps.map(([k, label]) => (
-            <div
-              key={k}
-              className={route.split("/")[0] === k ? "active" : ""}
-              onMouseEnter={() => set(k)}
-              onFocus={(e) => {
-                if (
-                  e.target.tagName === "A" &&
-                  e.target.parentElement === e.currentTarget
-                )
-                  set("");
-              }}
-            >
-              <a href={"/" + k}>{label}</a>
-              <button
-                aria-label={"Show " + label}
-                aria-expanded={menu === k}
-                onClick={() => set(k)}
-              >
-                <ChevronDown size={14} />
-              </button>
-              {menu === k && (
-                <div className="drop">
-                  <div>{links(k)}</div>
-                  <img
-                    src={picture(all.find((p) => group(p, k))!.photo)}
-                    alt={productContent(all.find((p) => group(p, k))!).imageAlt}
-                    title={
-                      productContent(all.find((p) => group(p, k))!).imageTitle
-                    }
-                  />
-                </div>
-              )}
-            </div>
-          ))}
-          {all.some((p) => group(p, "sale")) && (
-            <a className="accent" href="/sale" onMouseEnter={() => set("")}>
-              Sale
-            </a>
-          )}
-          <a
-            className="fitlink"
-            href="/fit-guides"
-            onMouseEnter={() => set("")}
-          >
-            <Ruler size={17} /> Fit guides
-          </a>
-        </nav>
-      </div>
-      {mobile && (
-        <Modal title="Shop equipment" close={() => toggle(false)} side>
-          <div className="mobilelist">
-            <a href="/shop">Shop all equipment</a>
-            {deps.map(([k, label]) => (
-              <details key={k}>
-                <summary>
-                  {label}
-                  <ChevronDown size={17} />
-                </summary>
-                {links(k)}
-              </details>
-            ))}
-            {all.some((p) => group(p, "sale")) && <a href="/sale">Sale</a>}
-            <a href="/cart">Shopping cart ({count})</a>
-            <a href="/account">My account</a>
-            <a href="/fit-guides">Fit guides</a>
-            <a href="/orders/track">Track order</a>
-            <a href="/support">Support</a>
-          </div>
-        </Modal>
-      )}
+      <Navigation
+        route={route}
+        products={products}
+        mobile={mobile}
+        toggle={toggle}
+        count={count}
+        onOpen={() => f(false)}
+      />
     </header>
   );
 }
@@ -274,25 +306,27 @@ export function Card({
     content = productContent(p);
   return (
     <article className="productcard">
-      <a href={pathFor(p)} title={content.title}>
+      <a href={pathFor(p, p.selectedSku)} title={content.title}>
         <div className="photo">
           {(!available || sale) && (
             <span className="tag">{available ? "Sale" : "Sold out"}</span>
           )}
           <img
             loading="lazy"
-            src={picture(p.photo)}
+            src={offerImage(p)}
             alt={content.imageAlt}
             title={content.imageTitle}
           />
         </div>
         <small>{p.brand}</small>
         <h3>{p.name}</h3>
-        <div className="muted">
-          {p.color}
-          {p.fit ? " · " + p.fit : ""}
-        </div>
+        {(p.color || p.fit) && (
+          <div className="muted">
+            {[p.color, p.fit].filter(Boolean).join(" · ")}
+          </div>
+        )}
         <div className="price">
+          {offerRange(p) && "From "}
           {money(activePrice(p))} {sale && <del>{money(p.was!)}</del>}
         </div>
       </a>
@@ -314,11 +348,13 @@ export function Card({
             Add to cart
           </button>
         ) : (
-          <a href={pathFor(p)}>
+          <a href={pathFor(p, p.selectedSku)}>
             {available
               ? p.components
                 ? "Build set"
-                : "Select size"
+                : p.sourceModel
+                  ? "Select options"
+                  : "Select size"
               : "View details"}{" "}
             <ChevronRight size={15} />
           </a>
@@ -327,109 +363,250 @@ export function Card({
     </article>
   );
 }
-export function Home({ slides }: { slides: Slide[] }) {
-  const { all } = useStore(),
-    [i, set] = useState(0),
-    touch = useRef([0, 0]),
-    s = slides[i],
-    [tab, change] = useState("Featured");
-  const featured = ["v2-carbon", "grip", "sprint", "shift"];
-  const list =
-    tab === "Featured"
-      ? [
-          ...featured
-            .map((id) => all.find((p) => p.slug === id))
-            .filter((p): p is Product => !!p),
-          ...all.filter((p) => !featured.includes(p.slug)),
-        ].slice(0, 4)
-      : all
-          .filter((p) =>
-            group(p, tab === "On sale" ? "sale" : tab.toLowerCase()),
-          )
-          .slice(0, 4);
-  const move = (n: number) => set((i + n + slides.length) % slides.length);
+function DepartmentShelf({
+  route,
+  title,
+  items,
+  description,
+}: {
+  route: string;
+  title: string;
+  items: Product[];
+  description: string;
+}) {
+  if (!items.length) return null;
   return (
-    <>
-      <section
-        className="hero"
-        aria-roledescription="carousel"
-        aria-label="Equipment highlights"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") move(-1);
-          if (e.key === "ArrowRight") move(1);
-        }}
-        onTouchStart={(e) =>
-          (touch.current = [e.touches[0].clientX, e.touches[0].clientY])
-        }
-        onTouchEnd={(e) => {
-          const t = e.changedTouches[0],
-            dx = touch.current[0] - t.clientX;
-          if (
-            Math.abs(dx) > 55 &&
-            Math.abs(dx) > Math.abs(t.clientY - touch.current[1])
-          )
-            move(Math.sign(dx));
-        }}
-      >
-        <img
-          className="backdrop"
-          key={s.image}
-          src={s.image}
-          alt={s.alt}
-          title={s.title}
-          fetchPriority="high"
-        />
-        <div className="wrap heroInner">
-          <div className="heroText" key={i} aria-live="polite">
-            <div className="eyebrow">
-              <i />
-              {s.tag}
-            </div>
-            <h1>
-              {i === 0 && s.title === "Find a race helmet" ? (
-                <>
-                  Find a race <br />
-                  helmet
-                </>
-              ) : (
-                s.title
-              )}
-            </h1>
-            <p>{s.copy}</p>
-            <a className="primary" href={s.href}>
-              {s.cta}
-              <ArrowRight size={20} />
-            </a>
-          </div>
-          <div className="heroControls row spread">
-            <div className="indicators">
-              {slides.map((sl, j) => (
-                <button
-                  key={j}
-                  aria-label={sl.title}
-                  aria-pressed={i === j}
-                  onClick={() => set(j)}
-                >
-                  <span />
-                </button>
-              ))}
-            </div>
-            <div className="row">
-              <span className="counter">
-                0{i + 1} <em>/</em> 0{slides.length}
+    <section className="wrap section departmentShelf">
+      <div className="row spread blockTitle">
+        <div>
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
+        <a href={"/" + route} className="arrow">
+          View collection <ArrowRight size={18} />
+        </a>
+      </div>
+      <div className="grid">
+        {items.map((p) => (
+          <Card key={p.slug} p={p} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ShoppingGuides() {
+  const topics = [
+    [
+      "Helmet fit",
+      "Measure around the widest part of your head, just above your eyebrows. Compare that number with the size chart for the exact model.",
+      "helmet-fit",
+    ],
+    [
+      "Driver sizing",
+      "Check more than chest and waist. Sit in your driving position and check your reach, sleeve length and cuff overlap.",
+      "driver-sizing",
+    ],
+    [
+      "Radio connections",
+      "List the radio, headset and helmet kit you own. Match their connector types and wiring before choosing a cable.",
+      "radio-connections",
+    ],
+    [
+      "Seat fit",
+      "Check the shell width against the space in your car. Review mounting points and belt paths with your installer.",
+      "seat-fit",
+    ],
+  ];
+  return (
+    <section className="guideRail">
+      <div className="wrap">
+        <div className="row spread blockTitle">
+          <h2>Before you buy</h2>
+          <a className="arrow" href="/fit-guides">
+            All fit guides <ArrowRight size={18} />
+          </a>
+        </div>
+        <div>
+          {topics.map(([title, desc, guide]) => (
+            <a href={"/guides/" + guide} key={guide}>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <span className="arrow">
+                Read guide <ArrowRight size={16} />
               </span>
-              <button aria-label="Previous slide" onClick={() => move(-1)}>
-                <ChevronLeft />
-              </button>
-              <button aria-label="Next slide" onClick={() => move(1)}>
-                <ChevronRight />
-              </button>
-            </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+export function CatalogNotice({
+  unavailable,
+  home = false,
+}: {
+  unavailable: boolean;
+  home?: boolean;
+}) {
+  const Title = home ? "h2" : "h1";
+  return (
+    <section className="wrap section stack" data-product-catalog="empty">
+      <Title>
+        {unavailable
+          ? "We couldn’t load the shop"
+          : "Equipment listings are coming soon"}
+      </Title>
+      <p>
+        {unavailable
+          ? "Please try again in a moment. You can still track an order or contact our team."
+          : "Looking for a particular model or size? Send us the details and we’ll help you check availability."}
+      </p>
+      <div className="row wrapitems">
+        {unavailable && (
+          <a className="secondary" href="/shop">
+            Try again
+          </a>
+        )}
+        <a className="primary" href="/contact">
+          Contact us
+        </a>
+        <a
+          className="arrow"
+          href={unavailable ? "/orders/track" : "/fit-guides"}
+        >
+          {unavailable ? "Track an order" : "Browse fit guides"}{" "}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </section>
+  );
+}
+export function Home({
+  slides,
+  unavailable = false,
+}: {
+  slides: Slide[];
+  unavailable?: boolean;
+}) {
+  const { all } = useStore(),
+    [tab, change] = useState("Featured");
+  const products = useDisplayOrder(all);
+  if (!all.length)
+    return (
+      <>
+        <Highlights
+          slides={[
+            {
+              ...originals[0],
+              title: "Find your helmet size",
+              tag: "Helmet fit",
+              copy: "Learn where to measure and what to check before choosing a helmet.",
+              cta: "Read the fit guide",
+              href: "/guides/helmet-fit",
+            },
+            {
+              ...originals[1],
+              title: "Connect driver and crew",
+              copy: "Check your radio, helmet and headset connections before race day.",
+              cta: "Check compatibility",
+              href: "/guides/radio-connections",
+            },
+            {
+              ...originals[2],
+              title: "A suit made to measure",
+              copy: "Tell us how you ride and what you need from a custom motorcycle suit.",
+              cta: "Ask about custom suits",
+              href: "/motorcycle/custom",
+            },
+          ]}
+        />
+        <div className="brandBand">
+          <div className="wrap">
+            <FeaturedBrands />
           </div>
         </div>
+        <CatalogNotice unavailable={unavailable} home />
+        <ShoppingGuides />
+      </>
+    );
+  if (!slides.length)
+    slides = [
+      {
+        ...originals[0],
+        title: "Racing equipment",
+        tag: "Apex Relay",
+        copy: "Explore gear for your next track day.",
+        cta: "Shop equipment",
+        href: "/shop",
+      },
+    ];
+  const current =
+    tab === "Featured" ||
+    products.some((p) =>
+      group(p, tab === "On sale" ? "sale" : tab.toLowerCase()),
+    )
+      ? tab
+      : "Featured";
+  const list = showcase(products, current);
+  const shopTab =
+    current === "Featured"
+      ? "shop"
+      : current === "On sale"
+        ? "sale"
+        : current.toLowerCase();
+  const shelf = (route: string) => showcase(products, route, list, 4);
+  return (
+    <>
+      <Highlights slides={slides} />
+      <div className="brandBand">
+        <div className="wrap">
+          <FeaturedBrands />
+        </div>
+      </div>
+      <section className="wrap section homeShowcase">
+        <div className="row spread blockTitle">
+          <h2>Track essentials</h2>
+          <div className="tabs">
+            {["Featured", "Karting", "Motorcycle", "On sale"]
+              .filter(
+                (t) =>
+                  t === "Featured" ||
+                  all.some((p) =>
+                    group(p, t === "On sale" ? "sale" : t.toLowerCase()),
+                  ),
+              )
+              .map((t) => (
+                <button
+                  key={t}
+                  aria-pressed={current === t}
+                  onClick={() => change(t)}
+                >
+                  {t}
+                </button>
+              ))}
+          </div>
+        </div>
+        <div className="grid" key={tab}>
+          {list.map((p) => (
+            <Card key={p.slug} p={p} />
+          ))}
+        </div>
+        <div className="shopMore">
+          <a className="secondary" href={"/" + shopTab}>
+            {current === "Featured"
+              ? "Shop all equipment"
+              : current === "On sale"
+                ? "Shop all sale items"
+                : "Shop all " + current.toLowerCase() + " gear"}
+            <ArrowRight size={17} />
+          </a>
+        </div>
       </section>
-      <section className="wrap categoryblock">
+      <section
+        className="wrap categoryblock"
+        data-product-catalog="racing-2026"
+      >
         <div className="row spread blockTitle">
           <h2>Shop by category</h2>
           <a className="arrow" href="/shop">
@@ -439,52 +616,29 @@ export function Home({ slides }: { slides: Slide[] }) {
         <div className="categories">
           {categories
             .filter(([, k]) => all.some((p) => group(p, k)))
-            .map(([label, k, n]) => (
+            .map(([label, k]) => (
               <a key={k} href={"/" + k}>
                 <div className="photo">
-                  <img
-                    src={picture(n)}
-                    alt={label}
-                    title={"Shop " + label.toLowerCase()}
-                  />
+                  <Cover products={products} route={k} />
                 </div>
                 <div>
-                  {label}
+                  <span>
+                    {label}
+                    <small>{all.filter((p) => group(p, k)).length} items</small>
+                  </span>
                   <ArrowUpRight size={17} />
                 </div>
               </a>
             ))}
         </div>
       </section>
-      <section className="wrap section">
-        <div className="row spread blockTitle">
-          <h2>Track essentials</h2>
-          <div className="tabs">
-            {["Featured", "Karting", "On sale"]
-              .filter(
-                (t) =>
-                  t === "Featured" ||
-                  all.some((p) =>
-                    group(p, t === "Karting" ? "karting" : "sale"),
-                  ),
-              )
-              .map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={tab === t}
-                  onClick={() => change(t)}
-                >
-                  {t}
-                </button>
-              ))}
-          </div>
-        </div>
-        <div className="grid">
-          {list.map((p) => (
-            <Card key={p.slug} p={p} />
-          ))}
-        </div>
-      </section>
+
+      <DepartmentShelf
+        route="helmets"
+        title="Racing helmets"
+        items={shelf("helmets")}
+        description="Compare full-face, open-face and karting helmets by model and size."
+      />
       <section className="wrap stories">
         {slides.slice(1).map((s) => (
           <a key={s.href} href={s.href}>
@@ -497,15 +651,23 @@ export function Home({ slides }: { slides: Slide[] }) {
           </a>
         ))}
       </section>
+      <DepartmentShelf
+        route="communications"
+        title="Pit to cockpit"
+        items={shelf("communications")}
+        description="Build your radio setup with headsets, in-car wiring and helmet audio."
+      />
+      <DepartmentShelf
+        route="vehicle-safety"
+        title="Inside the car"
+        items={shelf("vehicle-safety")}
+        description="Explore seats, harnesses and head and neck restraints for your cockpit."
+      />
+      <ShoppingGuides />
       <section className="wrap triptych">
         {[
           [Ruler, "Check your size", "Find a fit guide", "fit-guides"],
-          [
-            Layers,
-            "Complete your set",
-            "Shop driver bundles",
-            "driver-gear/bundles",
-          ],
+          [Layers, "Find your brand", "Browse the directory", "brands"],
           [Headphones, "Talk to the team", "Get equipment help", "support"],
         ].map(([Icon, t, u, k]) => (
           <a key={String(k)} href={"/" + k}>
@@ -520,14 +682,19 @@ export function Home({ slides }: { slides: Slide[] }) {
     </>
   );
 }
-export function Footer() {
+export function Footer({ details }: { details: PublicContact }) {
+  const { all } = useStore();
   return (
-    <footer>
+    <footer className="careFooter">
       <div className="wrap footergrid">
         <div>
           <Logo />
           <p>Motorsport equipment for drivers, riders and pit crews.</p>
-          <a href="/cart">View shopping cart</a>
+          <ContactDetails details={details} />
+          <a className="footerContact" href="/contact">
+            <MessagesSquare size={18} /> Contact customer care
+          </a>
+          <a href="/account">View orders & support requests</a>
         </div>
         {Object.entries({
           Equipment: {
@@ -540,33 +707,44 @@ export function Footer() {
           "Customer care": {
             "Contact us": "contact",
             "Track order": "orders/track",
-            Shipping: "shipping",
-            "Returns & exchanges": "returns",
+            "Shipping & delivery": "shipping",
+            "Returns & refunds": "returns",
+            "Start a return": "returns/start",
             Payments: "payments",
             Warranty: "warranty",
           },
           "Apex Relay": {
-            About: "about",
+            "About us": "about",
             Guides: "fit-guides",
-            Terms: "terms",
-            Privacy: "privacy",
-            Accessibility: "accessibility",
-            "Staff access": "admin",
+            "Help & support": "support",
+            "Shopping cart": "cart",
           },
         }).map(([key, items]) => (
           <div key={key}>
             <b>{key}</b>
-            {Object.entries(items).map(([title, href]) => (
-              <a key={href} href={"/" + href}>
-                {title}
-              </a>
-            ))}
+            {Object.entries(items)
+              .filter(([, href]) =>
+                href === "helmets"
+                  ? all.some((p) => group(p, "helmets"))
+                  : href === "communications/kit-builder"
+                    ? all.some((p) => group(p, "communications"))
+                    : true,
+              )
+              .map(([title, href]) => (
+                <a key={href} href={"/" + href}>
+                  {title}
+                </a>
+              ))}
           </div>
         ))}
       </div>
       <div className="wrap base">
-        © Apex Relay &nbsp; · &nbsp; US / USD{" "}
-        <span>*Contiguous US ground delivery, excluding freight.</span>
+        <span>© Apex Relay · US / USD</span>
+        <nav aria-label="Store policies" className="footerPolicies">
+          <a href="/terms">Terms of sale</a>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/accessibility">Accessibility</a>
+        </nav>
       </div>
     </footer>
   );

@@ -1,9 +1,13 @@
+import { hash } from "./ecom-catalog";
+import { catalogSource, projectOffers, type CatalogSource } from "./ecom-read";
+import { publicContact, type PublicContact } from "./business";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import postgres from "postgres";
 import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 import { seed, slides, type Product, type Slide } from "./catalog";
+import { migrateCatalog } from "./import-catalog";
 import {
   configuredOrigin,
   requiresVerifiedCatalog,
@@ -22,17 +26,19 @@ type Ticket = {
   owner: string;
 };
 export type State = {
+  importedCatalogVersion?: number;
   products: Product[];
   slides: Slide[];
   orders: Order[];
   tickets: Ticket[];
   policies: Record<string, string>;
+  business?: PublicContact;
   audit: string[];
   events: Record<string, number>;
   mail: { to: string; subject: string; created: number }[];
   backup?: Product[];
 };
-export function initial(): State {
+function baseState(): State {
   return {
     products: seed(),
     slides,
@@ -43,6 +49,11 @@ export function initial(): State {
     events: {},
     mail: [],
   };
+}
+export function initial(): State {
+  const state = baseState();
+  migrateCatalog(state);
+  return state;
 }
 const core = globalThis as unknown as {
   relayDb?: DatabaseSync;
@@ -82,6 +93,19 @@ export function staffRole(cookie = "") {
     ? role
     : "";
 }
+function applyTransaction<T>(
+  s: State,
+  fn: (state: State) => T,
+  write: boolean,
+) {
+  const migrated = migrateCatalog(s);
+  expire(s.products, s.orders);
+  // A first request may be a read. Persist the migration without saving any
+  // incidental changes made by a read-only callback.
+  const beforeRead = migrated && !write ? JSON.stringify(s) : undefined;
+  const result = fn(s);
+  return { result, payload: write ? JSON.stringify(s) : beforeRead };
+}
 export function transact<T>(fn: (s: State) => T, write = true): Promise<T> {
   if (process.env.DATABASE_URL) {
     const pg = (core.relayPg ??= postgres(process.env.DATABASE_URL, {
@@ -93,11 +117,13 @@ export function transact<T>(fn: (s: State) => T, write = true): Promise<T> {
       const [row] =
         await sql`select payload from apex_store.workspace where id=1 for update`;
       if (!row) throw Error("Run migration 001 and seed first.");
-      const s: State = row.payload || initial();
-      expire(s.products, s.orders);
-      const result = fn(s);
-      if (write || !row.payload)
-        await sql`update apex_store.workspace set payload=${JSON.stringify(s)}::jsonb, revision=revision+1 where id=1`;
+      const { result, payload } = applyTransaction(
+        row.payload || baseState(),
+        fn,
+        write,
+      );
+      if (payload)
+        await sql`update apex_store.workspace set payload=${payload}::jsonb, revision=revision+1 where id=1`;
       return result;
     }) as Promise<T>;
   }
@@ -112,12 +138,9 @@ export function transact<T>(fn: (s: State) => T, write = true): Promise<T> {
     const row = db.prepare("SELECT payload FROM workspace WHERE id=1").get();
     const s: State = row ? JSON.parse(String(row.payload)) : bootstrap();
 
-    expire(s.products, s.orders);
-    const result = fn(s);
-    if (write || !row)
-      db.prepare("INSERT OR REPLACE INTO workspace VALUES (1,?)").run(
-        JSON.stringify(s),
-      );
+    const { result, payload } = applyTransaction(s, fn, write);
+    if (payload)
+      db.prepare("INSERT OR REPLACE INTO workspace VALUES (1,?)").run(payload);
     db.exec("COMMIT");
     return Promise.resolve(result);
   } catch (e) {
@@ -127,7 +150,7 @@ export function transact<T>(fn: (s: State) => T, write = true): Promise<T> {
 }
 // Carry over editorial work only. Old simulated payments and guest data stay in the prior database.
 function bootstrap(): State {
-  const s = initial();
+  const s = baseState();
   const previous = path.join(dir, "preview.sqlite");
   if (!existsSync(previous) || requiresVerifiedCatalog()) return s;
   const old = new DatabaseSync(previous, { readOnly: true });
@@ -178,11 +201,34 @@ export const published = (s: State) =>
           ),
         )),
   );
-export const snapshot = () =>
-  transact(
-    (s) => ({ products: published(s), slides: s.slides, policies: s.policies }),
-    false,
-  );
+export function storefrontProducts(s: State, source: CatalogSource) {
+  if (source.mode === "local") return published(s);
+  if (source.mode === "unavailable") return [];
+  return projectOffers(s.products, s.orders, source.data);
+}
+export async function snapshot() {
+  const source = await catalogSource();
+  return transact((s) => {
+    const products = storefrontProducts(s, source);
+    const revision =
+      source.mode === "ecom"
+        ? hash(
+            JSON.stringify([
+              source.data.revision,
+              products.flatMap((p) => p.variants.map((v) => [v.id, v.stock])),
+            ]),
+          ).slice(0, 20)
+        : source.mode;
+    return {
+      catalogSource: source.mode,
+      revision,
+      products,
+      slides: s.slides,
+      policies: s.policies,
+      contact: publicContact(s.business),
+    };
+  }, false);
+}
 export function notice(s: State, to: string, subject: string) {
   s.mail.unshift({ to, subject, created: Date.now() });
 }

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { origin, publicStore } from "../lib/publication";
+import { origin, searchEnabled } from "../lib/publication";
 export const dynamic = "force-dynamic";
 export default function robots(): MetadataRoute.Robots {
-  return publicStore()
+  return searchEnabled()
     ? {
         rules: {
           userAgent: "*",

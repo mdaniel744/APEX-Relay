@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { useStore, Modal } from "./bag";
 import { Card } from "./store";
+import { BrandMark } from "./brand-guide";
+import { matchingBrands, brandFor } from "../lib/brands";
 import {
   type Product,
   leaves,
@@ -22,7 +24,8 @@ import {
   titleFor,
   money,
   pathFor,
-  picture,
+  offerImage,
+  matchingOffer,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
 import {
@@ -176,7 +179,13 @@ export function Listing({
       p.variants
         .filter((v) => v.size !== "One" && (!inStock || v.stock > 0))
         .map((v) => sizeLabel(p, v.size)),
-    Color: (p) => p.color.split(" / "),
+    Color: (p) => [
+      ...new Set(
+        p.variants.flatMap((v) =>
+          (v.listing?.color ?? p.color).split(" / ").filter(Boolean),
+        ),
+      ),
+    ],
     Interface: (p) => p.fit.split("+").filter(Boolean),
     tag: (p) => tags.get(p.slug) || [],
   };
@@ -184,11 +193,22 @@ export function Listing({
     selected(key).map((value) => ({ key, value })),
   );
   const activeFacets = facets.filter((key) => selected(key).length > 0);
-  const pool = matching.filter(
-    (p) =>
-      (!inStock || stock(p, all) > 0) &&
-      (max === undefined || activePrice(p) <= max),
-  );
+  const pool = matching
+    .flatMap((p) => {
+      const offer = matchingOffer(
+        p,
+        (v) =>
+          (route !== "sale" || !!v.was) &&
+          (!inStock || v.stock > 0) &&
+          (max === undefined || v.price! <= max),
+      );
+      return offer ? [offer] : [];
+    })
+    .filter(
+      (p) =>
+        (!inStock || stock(p, all) > 0) &&
+        (max === undefined || activePrice(p) <= max),
+    );
   const matches = (p: Product, skip?: Facet) =>
     activeFacets.every((key) => {
       if (key === skip || get[key](p).some((value) => checked(key, value)))
@@ -200,7 +220,20 @@ export function Listing({
         );
       return key === "Interface" && checked(key, p.fit);
     });
-  const filtered = pool.filter((p) => matches(p));
+  const filtered = pool.flatMap((p) => {
+    const offer = matchingOffer(
+      p,
+      (v) =>
+        (!selected("Size").length ||
+          checked("Size", v.size) ||
+          checked("Size", sizeLabel(p, v.size))) &&
+        (!selected("Color").length ||
+          (v.listing?.color ?? p.color)
+            .split(" / ")
+            .some((c) => checked("Color", c))),
+    );
+    return offer && matches(offer) ? [offer] : [];
+  });
   if (filters.order === "low" || filters.order === "high")
     filtered.sort(
       (a, b) =>
@@ -341,12 +374,27 @@ export function Listing({
         route.startsWith("brands/")) &&
       collection.some((p) => p.cat === key),
   );
+  const brand = brandFor(route);
   const heading = route === "search" && q ? "Results for “" + q + "”" : title;
+  const guides = route === "search" && q.length >= 2 ? matchingBrands(q) : [];
   return (
     <>
       <section className="collection-heading">
+        {guides.length > 0 && (
+          <div className="matchingGuides">
+            <span>Shop by brand</span>
+            {guides.map((b) => (
+              <a key={b.slug} href={"/brands/" + b.slug}>
+                {b.name}
+              </a>
+            ))}
+          </div>
+        )}
         <div className="row spread blockTitle">
-          <h1>{heading}</h1>
+          <div className="collectionTitle">
+            <h1>{heading}</h1>
+            {brand && <BrandMark brand={brand} />}
+          </div>
           {route === "communications" ? (
             <a className="primary" href="/communications/kit-builder">
               Build a radio kit <ArrowRight />
@@ -564,7 +612,7 @@ export function Compare() {
                       <a href={pathFor(p)}>
                         <img
                           width={122}
-                          src={picture(p.photo)}
+                          src={offerImage(p)}
                           alt={detail.imageAlt}
                           title={detail.imageTitle}
                         />

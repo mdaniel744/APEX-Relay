@@ -1,0 +1,35 @@
+import type { PublicContact } from "../lib/business";
+import { Mail, Phone, Clock3, MapPin } from "lucide-react";
+export function ContactDetails({ details }: { details: PublicContact }) {
+  const { company, email, phone, hours, address } = details;
+  if (!company && !phone && !email && !hours && !address) return null;
+  return (
+    <address className="contactDetails">
+      {company && <strong>{company}</strong>}
+      {email && (
+        <a href={"mailto:" + email}>
+          <Mail />
+          {email}
+        </a>
+      )}
+      {phone && (
+        <a href={"tel:" + phone.replace(/[^\d+]/g, "")}>
+          <Phone />
+          {phone}
+        </a>
+      )}
+      {hours && (
+        <span>
+          <Clock3 />
+          {hours}
+        </span>
+      )}
+      {address && (
+        <span>
+          <MapPin />
+          {address}
+        </span>
+      )}
+    </address>
+  );
+}

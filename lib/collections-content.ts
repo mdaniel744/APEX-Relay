@@ -1,3 +1,4 @@
+import { brandPath, brandFor } from "./brands";
 import { type Product, leaves, nav, titleFor } from "./catalog";
 
 export const PAGE_SIZE = 12;
@@ -8,6 +9,11 @@ type Collection = {
 };
 
 const copy: Record<string, Collection> = {
+  "motorcycle/helmets": {
+    title: "Off-road motorcycle helmets",
+    description:
+      "Compare FLY Racing Kinetic and Formula helmets by size, shell construction and finish for off-road riding.",
+  },
   shop: {
     title: "Motorsport equipment",
     description:
@@ -197,9 +203,9 @@ const copy: Record<string, Collection> = {
 
 export function collectionContent(route: string, all: Product[]): Collection {
   if (Object.hasOwn(copy, route)) return copy[route];
-  const brand = all.find(
-    (p) => route === "brands/" + p.brand.toLowerCase(),
-  )?.brand;
+  const profile = brandFor(route);
+  if (profile) return { title: profile.name, description: profile.description };
+  const brand = all.find((p) => route === brandPath(p.brand))?.brand;
   const title = brand ? brand + " racing gear" : titleFor(route);
   return {
     title,
@@ -259,9 +265,7 @@ export function relatedCollections(route: string, all: Product[]) {
 
 export function collectionGuide(route: string, all: Product[]) {
   const dept = route.startsWith("brands/")
-    ? all
-        .find((p) => "brands/" + p.brand.toLowerCase() === route)
-        ?.cat.split("/")[0]
+    ? all.find((p) => brandPath(p.brand) === route)?.cat.split("/")[0]
     : route.split("/")[0];
   if (dept === "helmets") return ["Helmet fit guide", "/guides/helmet-fit"];
   if (dept === "driver-gear" || dept === "karting")

@@ -397,35 +397,6 @@ footer a:hover {
 .fitlink {
   margin-left: auto;
 }
-.drop {
-  padding: 21px 23px;
-  width: 415px;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 14px;
-  align-items: center;
-}
-.drop a,
-.mobilelist a {
-  display: flex;
-  align-items: center;
-  color: var(--ink);
-  gap: 8px;
-  padding: 9px 0;
-  font-size: 14px;
-  font-weight: 530;
-}
-.drop a:hover,
-.mobilelist a:hover {
-  color: var(--rust);
-}
-.drop a:first-child {
-  font-weight: 750;
-}
-.nav nav > div:nth-child(n + 5) .drop {
-  right: 0;
-  left: auto;
-}
 .hero {
   height: clamp(408px, 32.8vw, 525px);
   position: relative;
@@ -463,13 +434,6 @@ footer a:hover {
 }
 .heroText {
   max-width: 52%;
-  animation: intro 0.32s ease-out;
-}
-@keyframes intro {
-  from {
-    opacity: 0.35;
-    transform: translateY(6px);
-  }
 }
 .eyebrow {
   text-transform: uppercase;
@@ -544,21 +508,6 @@ footer a:hover {
   bottom: 18px;
   left: 0;
   right: 0;
-}
-.indicators {
-  gap: 6px;
-}
-.indicators button {
-  height: 29px;
-  width: 34px;
-}
-.indicators button span {
-  height: 3px;
-  background: #ffffff5c;
-  width: 100%;
-}
-.indicators button[aria-pressed="true"] span {
-  background: var(--accent);
 }
 .heroControls .row {
   gap: 9px;
@@ -1502,9 +1451,6 @@ dialog::backdrop {
   }
   .heroControls .row svg {
     width: 18px;
-  }
-  .indicators button {
-    width: 27px;
   }
   .eyebrow {
     font-size: 10px;

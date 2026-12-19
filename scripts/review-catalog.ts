@@ -9,6 +9,7 @@ import {
 import { loadEnvFile } from "node:process";
 import sharp from "sharp";
 import { z } from "zod";
+import { importedProducts } from "../lib/imported-products";
 import { type Product, seed } from "../lib/catalog";
 import { merchantIssues, configuredOrigin } from "../lib/publication";
 import { productImages } from "../lib/seo";
@@ -72,7 +73,9 @@ const family = z.strictObject({
   sizesAndFitVerified: verified,
 });
 type Family = z.infer<typeof family>;
-const known = seed().filter((p) => p.slug !== "archived");
+const known = [...importedProducts(), ...seed()].filter(
+  (p) => p.slug !== "archived",
+);
 
 function template() {
   const rows = known.map((p) => ({
@@ -222,6 +225,9 @@ function prepare(
     desc,
     color,
     fit,
+    ...(p.sourceModel && brand === p.brand && name === p.name
+      ? { sourceModel: p.sourceModel }
+      : {}),
     photo: p.photo,
     cat: p.cat,
     system: p.system,

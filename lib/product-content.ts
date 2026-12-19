@@ -666,6 +666,465 @@ const copy: Record<string, Copy> = {
   },
 };
 
+// Indexed by catalog identity so reviewed notes survive URL and pricing changes.
+const modelNotes: Record<string, [string, string, string]> = {
+  "Alpinestars / Supertech Ultra Racing Suit": [
+    "ULTRA textile",
+    "Single layer",
+    "Compare the Supertech Ultra with the Stella GP Pro V3 if the number of layers matters to you. For a fitting, bring the base layer you normally wear in the car.",
+  ],
+  "Alpinestars / Stella GP Pro V3 Women's Racing Suit": [
+    "Stella GP Pro",
+    "Women’s racing suits",
+    "The open-knit lining sits underneath the outer layers. Check the Stella size chart for your torso length and try the suit seated to see where the stretch panels fall.",
+  ],
+  "Alpinestars / Tech-1 ZX V4 Racing Gloves": [
+    "Tech-1 ZX",
+    "External seams",
+    "The ZX has seams on the outside of the fingers. Compare this construction with the single-panel upper on the Tech-1 Start V3 when choosing your next pair.",
+  ],
+  "Alpinestars / Tech-1 Start V3 Racing Gloves": [
+    "Tech-1 Start",
+    "Extended cuffs",
+    "The extended cuff runs past the elastic wrist. Compare the length with the opening on your suit sleeve, particularly if you wear a bulky base layer.",
+  ],
+  "Alpinestars / SP+ Racing Shoes": [
+    "SP+",
+    "Suede uppers",
+    "Take a look at the asymmetric tread and the shape of the toe when comparing the SP+ with your current driving shoes. Check both feet against the Alpinestars chart.",
+  ],
+  "Alpinestars / ZX Evo V3 Long Sleeve Base Layer Top": [
+    "ZX Evo",
+    "Long sleeves",
+    "Check the length of the ZX Evo sleeves with your arms extended. Bring your suit and gloves to the fitting to compare the layers at the wrists.",
+  ],
+  "Alpinestars / KMX-9 V3 Karting Suit": [
+    "KMX-9",
+    "Two-layer suits",
+    "The angled opening distinguishes this KMX-9 from a straight-front suit. For a young driver, compare the separate Youth Graphic 3 version and its size chart.",
+  ],
+  "Alpinestars / Tech-1 KX V3 Karting Shoes": [
+    "Tech-1 KX",
+    "Offset lacing",
+    "The laces sit to one side of the foot. When comparing the Tech-1 KX with the OMP KS-3, look at the position of the laces and the shape of the heel.",
+  ],
+  "Alpinestars / Youth KMX-9 V3 Graphic 3 Karting Suit": [
+    "KMX-9",
+    "Youth karting",
+    "The Graphic 3 is the youth version of the KMX-9 V3. Use the junior measurements when comparing shoulder reach and waist position in the kart.",
+  ],
+  "Alpinestars / Tech-1 K Race V2 Pure Karting Gloves": [
+    "Tech-1 K Race",
+    "Synthetic suede",
+    "The seams sit inside the fingers of this karting glove. Check the finger lengths with your hand curled around the rim and the cuff in place.",
+  ],
+  "Alpinestars / Tech-1 Race V4 Gloves": [
+    "Tech-1 Race",
+    "Silicone palms",
+    "Look for the Race V4 designation when matching an existing pair. The Tech-1 ZX V4 and Start V3 are separate glove designs in the same range.",
+  ],
+  "Arai / GPV-R Full-Face Helmet": [
+    "GPV-R",
+    "Center latch",
+    "The GPV-R places the release in the middle of the visor. If you are also ordering a spare shield, compare the latch and model marking with the replacement part.",
+  ],
+  "Arai / GP-J3 Open-Face Helmet": [
+    "GP-J3",
+    "Open-face design",
+    "The GP-J3 has an open front and contoured padding on the sides. Bring any eyewear or communications equipment you use when checking the fit.",
+  ],
+  "Arai / SK-6 Karting Helmet": [
+    "SK-6",
+    "Kart racing",
+    "The SK-6 and SKV-R are separate karting models. Record the exact shell designation before choosing visors or liner parts for the SK-6.",
+  ],
+  "Arai / SKV-R Karting Helmet": [
+    "SKV-R",
+    "GP-VAS",
+    "Look for the GP-VAS designation when comparing shields. The SKV-R has a central release, a useful detail to record when selecting a spare visor.",
+  ],
+  "Arai / GPV-R and SKV-R Replacement Visor": [
+    "GPV-R",
+    "SKV-R",
+    "Check the model label on the shell and the central latch on the existing shield. Keep the complete GPV-R or SKV-R designation handy when comparing visor options.",
+  ],
+  "Arai / CK-6 Cheek Pads": [
+    "CK-6",
+    "Cheek pads",
+    "Look for the thickness printed on the liner insert you are replacing. A helmet size and a pad thickness describe two different measurements.",
+  ],
+  "Bell Racing / MAG SA2025": [
+    "MAG",
+    "Anti-glare peak",
+    "The MAG is the open-face member of this selection. Compare its peak with the full visor on the M8 Sport, then check the rules for your event.",
+  ],
+  "Bell Racing / K1 Sport SA2025": [
+    "K1 Sport",
+    "Helmet ventilation",
+    "Compare the K1 Sport’s vents around the chin, brow and crown with the lever-operated upper vents on the M8 Sport. Check the shell label before selecting accessories.",
+  ],
+  "Bell Racing / M8 Sport SA2025": [
+    "M8 Sport",
+    "Wide eye opening",
+    "The upper vent controls and wide opening are two details to compare with the K1 Sport. Bring your driving glasses to a fitting if you race with them.",
+  ],
+  "Bell Racing / XD7 Ultra SA2025": [
+    "XD7 Ultra",
+    "Carbon shell",
+    "The XD7 Ultra has a carbon shell, while the RS7 Pro uses a composite shell. Check the exact XD7 designation before choosing a spare shield or vent kit.",
+  ],
+  "Bell Racing / RS7 Pro SA2025": [
+    "RS7 Pro",
+    "Composite shell",
+    "This RS7 Pro is the car racing version. The similarly named RS7-K is a karting model with its own size choices and product references.",
+  ],
+  "Bell Racing / RS7-K Karting Helmet": [
+    "RS7-K",
+    "Kart racing",
+    "Look for the K suffix before comparing this helmet with the RS7 Pro. The RS7-K Stamina and Ultra are listed separately for a side-by-side comparison.",
+  ],
+  "Bell Racing / RS7-K Stamina Karting Helmet": [
+    "RS7-K Stamina",
+    "Kart racing",
+    "Check the Stamina size options before choosing. The RS7-K Ultra has a different spread of sizes, so compare the label for each version.",
+  ],
+  "Bell Racing / RS7-K Ultra Karting Helmet": [
+    "RS7-K Ultra",
+    "Kart racing",
+    "The Ultra lists individual sizes through 61+. Match the exact size label on your order to the Ultra chart, including the plus sign on the largest option.",
+  ],
+  "Bell Racing / KC7-CMR Karting Helmet": [
+    "KC7-CMR",
+    "Kart racing",
+    "The KC7-CMR has its own size range. Record the full CMR model code before comparing spare parts with those for other Bell kart helmets.",
+  ],
+  "Bell Racing / SE07 3 mm Clear DSAF Shield": [
+    "SE07",
+    "2010041",
+    "Choose the clear finish by checking the 2010041 reference as well as the 3 mm thickness. The blue mirror version has a different part number.",
+  ],
+  "Bell Racing / SE07 3 mm Blue Mirror DSAF Shield": [
+    "SE07",
+    "2010047",
+    "Look for 2010047 when replacing a blue mirror SE07. Confirm the shield thickness, pivot fittings and any tint restrictions for your event.",
+  ],
+  "Bell Racing / Air Intake Central Kit": [
+    "2060041",
+    "Helmet ventilation",
+    "This kit covers the central intake. Compare the two pieces with your existing inlet and check part 2060041 against the parts diagram for your helmet.",
+  ],
+  "Bell Racing / MAG and MAG Rally Pivot Kit": [
+    "2020213",
+    "Pivot hardware",
+    "The MAG and MAG Rally pivot kit uses the 2020213 reference. Have the shell model and the part you are replacing to hand when checking the order.",
+  ],
+  "Bison / Bright Future Thor.2 Motorcycle Racing Suit": [
+    "Bright Future",
+    "Thor.2",
+    "Use the Thor.2 chart for the one-piece suit. If you ride with additional layers, ask about the space they need before settling on a stock size.",
+  ],
+  "Bison / Bright Future Thor.1 Motorcycle Racing Suit": [
+    "Bright Future",
+    "Thor.1",
+    "The black and fluorescent yellow panels distinguish this edition from the Maverick Thor.1. Compare the color layout with the Bright Future gloves if you want a coordinated set.",
+  ],
+  "Bison / Maverick Thor.1 Motorcycle Racing Suit": [
+    "Maverick",
+    "Thor.1",
+    "The Maverick combines white, brown and orange on a one-piece suit. For a matching glove, compare the colors on the Maverick Thor.4 gauntlet.",
+  ],
+  "Bison / Maverick Thor.2 Motorcycle Racing Suit": [
+    "Maverick",
+    "Thor.2",
+    "The wrist and neck edges have a neoprene finish. When trying the Maverick, check where the flex panels sit with your elbows and knees bent.",
+  ],
+  "Bison / Bright Future Thor.1 Motorcycle Racing Gloves": [
+    "Bright Future",
+    "Thor.1",
+    "Compare the vented knuckle pieces and plastic palm sliders with the materials on the Thor.2. Check the wrist opening against the end of your suit sleeve.",
+  ],
+  "Bison / Bright Future Thor.2 Motorcycle Racing Gloves": [
+    "Bright Future",
+    "Thor.2",
+    "The straps cross over the wrist on the Thor.2. Compare that closure with the single cuff strap on the Thor.3 before choosing a gauntlet.",
+  ],
+  "Bison / Bright Future Thor.3 Motorcycle Racing Gloves": [
+    "Bright Future",
+    "Thor.3",
+    "Look at the overlapping panels on the fingers and the single strap at the cuff. Check fingertip room with your hand in a riding position.",
+  ],
+  "Bison / Bright Future Thor.4 Motorcycle Racing Gloves": [
+    "Bright Future",
+    "Thor.4",
+    "This Bright Future version uses an extended cuff. Check the length alongside your suit sleeve and compare the slider construction with the Thor.1.",
+  ],
+  "Bison / Maverick Thor.4 Motorcycle Racing Gloves": [
+    "Maverick",
+    "Thor.4",
+    "The Maverick has a pull tab at the wrist and linked outer fingers. If you already ride in a Maverick suit, compare the glove cuff with your sleeve opening.",
+  ],
+  "Chicane / Men's GT3 Racing Shoes": [
+    "GT3",
+    "Men’s driving shoes",
+    "For the men’s GT3, compare your foot length against the Chicane chart and check the width across the suede upper with your driving socks on.",
+  ],
+  "Chicane / Women's GT3 Racing Shoes": [
+    "GT3",
+    "Women’s driving shoes",
+    "The women’s GT3 has its own size choices. Compare the midsole and tread profile with your current driving shoe before selecting a size.",
+  ],
+  "Cobra / Imola Pro-Fit Fixed Back Seat": [
+    "Imola Pro-Fit",
+    "Fixed-back seats",
+    "Compare the standard and GT shell widths with your seated measurements and the space available in the car. Ask your installer to review the seat drawing and mounts.",
+  ],
+  "FLY Racing / Kinetic Lite Helmet": [
+    "Kinetic Lite",
+    "Off-road helmets",
+    "The Lite has removable cheek pads. For a replacement set, keep both the helmet size and the marking on the current pads available when asking about parts.",
+  ],
+  "FLY Racing / Kinetic Verdict Helmet": [
+    "Kinetic Verdict",
+    "Off-road helmets",
+    "The Verdict features a nose guard within the opening. Bring your goggles to a fitting and compare the frame shape with the helmet opening.",
+  ],
+  "FLY Racing / Kinetic Verdict Kryptek Helmet": [
+    "Kinetic Verdict",
+    "Kryptek",
+    "Kryptek identifies the black and gray graphic edition of the Verdict. Check the complete color name when coordinating your off-road gear.",
+  ],
+  "FLY Racing / Formula CP Solid Helmet": [
+    "Formula CP",
+    "Off-road helmets",
+    "Compare the CP Solid’s polycarbonate alloy shell with the mixed-fiber construction on the CC Glide. The two Formula versions have separate finishes.",
+  ],
+  "FLY Racing / Formula CC Glide Helmet": [
+    "Formula CC",
+    "Glide",
+    "The Glide version combines several fibers in the shell. Compare the available graphics with the solid finish of the Formula CP before choosing your helmet.",
+  ],
+  "FLY Racing / Formula S Carbon Helmet": [
+    "Formula S",
+    "12K carbon",
+    "The 12K shell is available in two finishes in the Formula S Carbon range. Check the selected finish and size together before adding it to your cart.",
+  ],
+  "FLY Racing / Formula S Carbon Protocol Helmet": [
+    "Formula S",
+    "Quin sensor",
+    "The Protocol version includes a sensor. Review current phone and app support with FLY Racing if you plan to use the connected features.",
+  ],
+  "G-Force / Rookie Youth Full-Face Helmet": [
+    "Rookie",
+    "Youth helmets",
+    "The Rookie comes with separate sizing pads. Ask a qualified fitter to check the young driver’s current measurements against the Rookie chart.",
+  ],
+  "HANS / HANS III Quick Click": [
+    "HANS III",
+    "Quick Click",
+    "Use the complete DK14237411SFI part number to distinguish the Quick Click version from a post-anchor restraint. Have your installer check the helmet hardware and seat angle.",
+  ],
+  "HANS / HANS IV Post Anchor": [
+    "HANS IV",
+    "Post anchors",
+    "The H4M20PASFI identifier refers to the medium post-anchor version. Confirm the anchor type on your helmet with your fitter before ordering.",
+  ],
+  "HJC / H10 Full-Face Helmet": [
+    "H10",
+    "Tear-off posts",
+    "For a spare shield or tear-offs, record the H10 model and the post layout on your visor. Verify each part number against the HJC parts list.",
+  ],
+  "Hytera / BD-502 UHF Digital Radio": [
+    "BD-502",
+    "Digital radios",
+    "The BD-502 supports both analog and digital operation. Compare your crew’s channel plan with the radio specification and confirm the headset connector with your supplier.",
+  ],
+  "Hytera / TC-508 UHF Analog Radio": [
+    "TC-508",
+    "Analog radios",
+    "This analog handheld has 16 channels. Check the channel plan and the connector on your current speaker or headset before ordering crew equipment.",
+  ],
+  "I/O Port Racing Supplies / Seat Back Brace": [
+    "Seat bracing",
+    "Mounting hardware",
+    "The quick-release pin is intended for adjustment between drivers. Ask your installer to compare the brace dimensions with the seat and mounting points in your car.",
+  ],
+  "Motorola / CM200d Digital Radio": [
+    "CM200d",
+    "MOTOTRBO",
+    "The CM200d indicates channels by number. List the channels your crew uses and confirm the radio configuration, microphone and loom references before ordering.",
+  ],
+  "OMP / Tecnica Super Light Racing Suit": [
+    "Tecnica",
+    "Flat seams",
+    "The ventilation panels run down the sides and under the arms. Check the position of those panels in the seat with your usual base layer on.",
+  ],
+  "OMP / First Elle Women's Racing Suit": [
+    "First Elle",
+    "Women’s racing suits",
+    "The sleeves attach with a floating construction. Check shoulder reach and sleeve length against the First Elle chart, especially when comparing suit cuts.",
+  ],
+  "OMP / Tecnica Racing Gloves": [
+    "Tecnica",
+    "Suede palms",
+    "The Tecnica combines a suede contact surface with an adjustable wrist strap. Check the strap position where your suit sleeve and glove meet.",
+  ],
+  "OMP / First Racing Shoes": [
+    "First",
+    "Rounded heel",
+    "The heel is rounded and the toe reinforced. Compare those two areas with your current driving shoes and check space around the ankle strap.",
+  ],
+  "OMP / KS-3 Karting Shoes": [
+    "KS-3",
+    "Kart racing",
+    "The KS-3 has mesh sections in the upper and padding at the heel. Compare the heel position and upper fit while wearing your usual karting socks.",
+  ],
+  "OMP / HRC-R Air Carbon Containment Seat": [
+    "HRC-R Air",
+    "Carbon seats",
+    "The cooling kit and perforated cushion are part of this Air version. Discuss space for the cooling equipment and seat mounts with your installer.",
+  ],
+  "RaceCom / Single Radio Headset": [
+    "Single radio",
+    "Crew communications",
+    "Compare the overhead and behind-the-head band layouts with any headwear you use on pit lane. Confirm the lead for your precise radio model.",
+  ],
+  "RaceCom / Dual Radio Headset": [
+    "Dual radio",
+    "Crew communications",
+    "The two earcups have separate push-to-talk controls. Write down both radio models before checking connector and lead options with your crew.",
+  ],
+  "RaceCom / Trac-Com Instructor Helmet Kit V2": [
+    "Trac-Com",
+    "Instructor audio",
+    "This V2 kit combines the instructor’s helmet speakers and R7 microphone. Ask about the connection to your existing intercom and what additional leads you may need.",
+  ],
+  "RaceCom / Integrated Radio Box": [
+    "Radio mounts",
+    "In-car communications",
+    "Choose the wiring configuration by checking the full radio model. Confirm the required plug and mounting space before you order the removable box.",
+  ],
+  "RaceCom / Trac-Com V4 Intercom": [
+    "Trac-Com",
+    "Driver coaching",
+    "Independent volume settings let the driver and instructor choose their own levels. Check which headset, helmet kit and connection leads you will use with the V4.",
+  ],
+  "RaceQuip / PRO25 Full Face Helmet": [
+    "PRO25",
+    "277115RQP",
+    "The reference 277115RQP identifies the large gloss white version. Verify the size against the PRO25 fit chart before choosing that part number.",
+  ],
+  "RaceQuip / Latch & Link 6 Point Harness Set": [
+    "Latch & Link",
+    "Six-point harnesses",
+    "The 712002RQP set has three-inch lap and shoulder belts. Ask your installer to check belt routing and anchor locations against the seat and vehicle drawings.",
+  ],
+  "Schroth / Enduro 2x2 Racing Harness": [
+    "Enduro",
+    "T-bar straps",
+    "Compare the Enduro’s adjustable T-bar with the individual straps on the Formula version. Ask an installer to review the arrangement for your seat.",
+  ],
+  "Schroth / Flexi 2x2 Racing Harness": [
+    "Flexi",
+    "Reversible lap belts",
+    "The reversible lap belts are a distinguishing feature of the Flexi. Check the specified attachment and adjuster configuration against your cockpit layout.",
+  ],
+  "Schroth / Formula 2x2 Racing Harness": [
+    "Formula",
+    "Fixed lap belts",
+    "The Formula version pairs fixed-length lap belts with separate sub straps. Have a qualified installer compare the belt lengths with your seating position.",
+  ],
+  "Schroth / SHR Super Sport XLT Head Restraint": [
+    "SHR Super Sport",
+    "Sliding tether",
+    "Compare the medium and large XLT choices with the manufacturer’s sizing information. Bring details of your seat angle and helmet fittings to the appointment.",
+  ],
+  "Schroth / SHR Flex Head Restraint with Pads": [
+    "SHR Flex",
+    "Helmet posts",
+    "The padded version includes helmet posts. Ask about the articulating collar and the hardware required for your particular helmet and belt arrangement.",
+  ],
+  "Schuberth / SP1 Carbon Evo Full-Face Helmet": [
+    "SP1 Carbon Evo",
+    "SDL",
+    "The SP1 Carbon Evo uses the SDL latch. Check the Evo designation as well as the latch before adding a replacement visor to the order.",
+  ],
+  "Schuberth / SP1 Hybrid Full-Face Helmet": [
+    "SP1 Hybrid",
+    "Hybrid shell",
+    "The Hybrid combines two shell materials. When looking for a replacement visor, identify the precise SP1 version and check the hardware on the shell.",
+  ],
+  "Schuberth / SK1 Carbon Evo Karting Helmet": [
+    "SK1 Carbon Evo",
+    "Kart racing",
+    "The SK1 is the karting model in the Carbon Evo range. Record the locking system and full model designation when checking the visor and spare parts.",
+  ],
+  "Schuberth / Evo SDL Visor for SP1 and SK1 Carbon Evo": [
+    "Evo SDL",
+    "Carbon Evo",
+    "This visor uses a two-stage mechanism. Match the Carbon Evo designation and SDL hardware on the helmet before selecting a finish.",
+  ],
+  "Schuberth / SP1 and SF4 Cheek Pads": [
+    "SP1",
+    "SF4",
+    "Check the number on the insert you are replacing. The thickness of the cheek pad is a separate measurement from the size printed on the shell.",
+  ],
+  "Seraphina / Women's Active Base Layer Top": [
+    "Active",
+    "Women’s base layers",
+    "The Active top has a mock neck and ribbed sleeves. Compare its collar height with the neck opening of your suit and check the cuff length with gloves.",
+  ],
+  "Simpson Racing / Viper Iridium Replacement Shield": [
+    "Viper",
+    "VPR03",
+    "The VPR03 reference distinguishes Iridium Red from the other Viper shield finishes. Check the pivot hardware and event tint requirements before ordering.",
+  ],
+  "Simpson Racing / HANS M6 Anchor": [
+    "HANS",
+    "M61HAKSAH",
+    "Record the M61HAKSAH reference when checking this anchor with your fitter. Bring the helmet marking and the restraint model to the same appointment.",
+  ],
+  "Simpson Racing / Hybrid S Small Post Anchor": [
+    "Hybrid S",
+    "HYSSML11PA",
+    "The HYSSML11PA reference identifies the small Hybrid S with post anchors. Confirm your size and helmet hardware with a qualified fitter.",
+  ],
+  "Stand 21 / Club Series 3 Frontal Head Restraint": [
+    "Club Series 3",
+    "Sliding tether",
+    "The helmet anchors are a separate purchase for this configuration. Check which anchors you need before ordering the Club Series 3 and its supplied accessories.",
+  ],
+  "TAKATA Racing / Race 4 Snap": [
+    "Race 4",
+    "Snap fittings",
+    "The Race 4 Snap combines a camlock with sewn-in lap clips. Compare these fittings with the Race 4 Bolt and have an installer review your mounting points.",
+  ],
+  "TAKATA Racing / Race 4 Bolt": [
+    "Race 4",
+    "Bolt-on fittings",
+    "The Race 4 Bolt has stainless steel brackets. Compare its attachment hardware with the clips on the Snap version before asking your installer to check the fit.",
+  ],
+  "TAKATA Racing / DRIFT III Snap": [
+    "DRIFT III",
+    "Snap fittings",
+    "Look for the Snap designation and push-button buckle when identifying an existing DRIFT III harness. Check the mounting hardware against the vehicle specification.",
+  ],
+  "TAKATA Racing / DRIFT III Bolt": [
+    "DRIFT III",
+    "Bolt-on fittings",
+    "The DRIFT III Bolt uses sewn-in mounting brackets. Compare the bracket layout with your intended mounting points and ask your installer to review the fit.",
+  ],
+  "TAKATA Racing / Race 2x2": [
+    "Race 2x2",
+    "Six-point harnesses",
+    "Compare the six-point layout and two-inch webbing with your seat drawing. Have your installer review the anchor points and any head restraint in the same setup.",
+  ],
+  "Walero / Long Sleeve Racing Base Layer Top": [
+    "Outlast",
+    "Long sleeves",
+    "Try the Walero top with your normal driving layers. Check how far the sleeves extend toward the gloves when your arms reach the steering wheel.",
+  ],
+};
+
 const guides: Record<string, string> = {
   helmets: "/guides/helmet-fit",
   "driver-gear": "/guides/driver-sizing",
@@ -689,7 +1148,62 @@ function excerpt(text: string) {
   );
 }
 
+function importedContent(p: Product): ProductContent {
+  const notes = modelNotes[p.brand + " / " + p.sourceModel];
+  const [family, feature, description] = notes ?? [p.sourceModel, "", p.desc];
+  const name = p.name.toLowerCase().startsWith(p.brand.toLowerCase() + " ")
+    ? p.name
+    : `${p.brand} ${p.name}`;
+  const types: Record<string, string> = {
+    "helmets/auto/full-face": "Full-Face Helmet",
+    "helmets/auto/open-face": "Open-Face Helmet",
+    "vehicle-safety/harnesses": "Racing Harness",
+    "vehicle-safety/restraints": "Head & Neck Restraint",
+  };
+  const kind = types[p.cat];
+  const title =
+    kind && !/helmet|harness|restraint/i.test(name) ? name + " " + kind : name;
+  const category =
+    p.cat === "motorcycle/helmets"
+      ? "Off-road helmets"
+      : p.cat === "communications/car"
+        ? "In-car communications"
+        : p.sourceModel === "Seat Back Brace"
+          ? "Seat hardware"
+          : leaves[p.cat];
+  const department = p.cat.split("/")[0];
+  const guide =
+    p.cat === "motorcycle/helmets"
+      ? guides.helmets
+      : (guides[department] ?? "/fit-guides");
+  const tags = Array.from(
+    new Set(
+      [p.brand, category, family, feature, p.color].filter(
+        (tag): tag is string => !!tag && tag.length <= 55 && !tag.includes("|"),
+      ),
+    ),
+  );
+  const imageTitle =
+    p.color && !title.toLowerCase().includes(p.color.toLowerCase())
+      ? title + " in " + p.color
+      : title;
+  return {
+    title,
+    metaTitle: title,
+    metaDescription: excerpt(`${title}. ${p.desc}`),
+    description,
+    highlights: [],
+    tags,
+    imageAlt: imageTitle,
+    imageTitle,
+    related: [],
+    guide,
+    ...p.editorial,
+  };
+}
+
 export function productContent(p: Product): ProductContent {
+  if (p.sourceModel) return importedContent(p);
   originals ??= new Map(seed().map((item) => [item.slug, item]));
   const original = originals.get(p.slug);
   const entry =

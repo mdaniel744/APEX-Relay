@@ -1,4 +1,6 @@
 "use client";
+import { deliveryDays } from "../lib/commerce";
+import { brandPath } from "../lib/brands";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -19,9 +21,13 @@ import {
   type Variant,
   type Line,
   activePrice,
+  selectOffer,
+  skuPrice,
+  offerImage,
   picture,
   pathFor,
   stock,
+  isFreightItem,
   money,
   matching,
   group,
@@ -33,10 +39,60 @@ import { Modal, useStore } from "./bag";
 import { Card } from "./store";
 
 function sizeLabel(p: Product, size: string) {
-  if (p.system === "cm") return size + " cm";
-  if (p.system === "US" || p.system === "EU") return p.system + " " + size;
-  if (p.cat === "helmets/parts") return size.replace("mm", " mm");
+  if (size === "One") return "One size";
+  if (p.system === "cm" && !/cm\b/i.test(size)) return size + " cm";
+  if ((p.system === "US" || p.system === "EU") && !/\b(US|EU)\b/.test(size))
+    return p.system + " " + size;
+  if (p.cat === "helmets/parts") return size.replace(/(\d)mm\b/, "$1 mm");
   return size;
+}
+
+function optionLabel(p: Product) {
+  if (p.cat === "helmets/parts")
+    return !p.sourceModel || /cheek pads/i.test(p.name)
+      ? "Pad thickness"
+      : "Option";
+  if (p.cat === "vehicle-safety/seats")
+    return p.sourceModel === "Seat Back Brace" ? "Option" : "Seat width";
+  if (
+    p.cat === "karting/suits" &&
+    (!p.sourceModel || /youth|junior/i.test(p.name))
+  )
+    return "Junior size";
+  if (
+    p.cat.startsWith("communications/") ||
+    p.cat === "vehicle-safety/harnesses" ||
+    p.cat === "helmets/visors"
+  )
+    return "Option";
+  if (
+    p.sourceModel &&
+    p.variants.some((v) => v.size.length > 14 || /[|·/]/.test(v.size))
+  )
+    return "Option";
+  return "Size";
+}
+
+function fittingNote(p: Product) {
+  if (/^helmets\/(auto\/|karting)|^motorcycle\/helmets$/.test(p.cat))
+    return "Compare your head circumference with the chart for this exact model. A qualified fitter can check the lining and retention system. Confirm the standard required by your event organizer.";
+  if (p.cat === "helmets/visors")
+    return "Check the shell marking and the latch and pivot details against the manufacturer’s parts list. Ask your organizer about restrictions on visor tint.";
+  if (p.cat === "helmets/parts")
+    return /cheek pads/i.test(p.name)
+      ? "Check the liner code and the thickness marked on the original insert. Ask a helmet fitter about changes to pad thickness."
+      : "Verify the part number and shell model with the manufacturer. Ask a qualified fitter to review the installation.";
+  if (p.cat.startsWith("communications/"))
+    return "Confirm radio models, connectors, cable lengths and wiring with your equipment supplier before selecting a configuration.";
+  if (p.cat.startsWith("vehicle-safety/"))
+    return "Bring your seating position, mounting details and component references to a qualified motorsport installer. Check event rules for the complete setup.";
+  if (p.cat.endsWith("/shoes"))
+    return "Measure both feet wearing your driving socks. Check the longer foot against the chart for this model and size system.";
+  if (p.cat.endsWith("/gloves"))
+    return "Check hand circumference and finger length against the manufacturer’s chart for this glove. Compare the cuff with the sleeves of your suit.";
+  if (p.cat.endsWith("/base-layers"))
+    return "Measure your chest and sleeve length, then compare the size chart with your usual driving layers.";
+  return "Compare your chest, waist, torso and inseam with the manufacturer’s chart for this suit. Check sleeve and leg length in your usual riding or driving position.";
 }
 
 // A SKU can be in the cart on its own and inside a set at the same time.
@@ -50,8 +106,10 @@ function remaining(cart: Line[], v: Variant) {
 }
 
 export function Chart({ p }: { p: Product }) {
-  const advice =
-    p.system === "cm"
+  const options = optionLabel(p) === "Option";
+  const advice = p.sourceModel
+    ? fittingNote(p)
+    : p.system === "cm"
       ? "Measure your head just above the eyebrows with the tape level. Compare the result in centimeters with the chart for this helmet."
       : p.system === "US"
         ? "Use the model’s US size chart. Check chest, waist, torso and inseam measurements in your riding layers."
@@ -70,7 +128,10 @@ export function Chart({ p }: { p: Product }) {
     <div className="stack">
       <h3>{p.name}</h3>
       <p>{advice}</p>
-      <div className="pills" aria-label="Listed sizes">
+      <div
+        className="pills"
+        aria-label={options ? "Listed options" : "Listed sizes"}
+      >
         {p.variants.map((v) => (
           <span key={v.id}>
             {sizeLabel(p, v.size)}
@@ -78,15 +139,21 @@ export function Chart({ p }: { p: Product }) {
           </span>
         ))}
       </div>
-      <p className="note">
-        These are the size labels for this model. Ask for the current
-        manufacturer’s chart if you’re between sizes.
-      </p>
+      {!options && (
+        <p className="note">
+          These are the size labels for this model. Ask for the current
+          manufacturer’s chart if you’re between sizes.
+        </p>
+      )}
       <a
         className="arrow"
-        href={"/support?topic=" + encodeURIComponent(p.name + " sizing")}
+        href={
+          "/support?topic=" +
+          encodeURIComponent(p.name + (options ? " options" : " sizing"))
+        }
       >
-        Ask about fit <ArrowRight size={17} />
+        {options ? "Ask about options" : "Ask about fit"}{" "}
+        <ArrowRight size={17} />
       </a>
     </div>
   );
@@ -119,7 +186,7 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
     alt: text.imageAlt + " · " + label,
     title: text.imageTitle + " · " + label,
   });
-  const album = components.length
+  const album = p.images?.length?p.images.map((_,i)=>({...full,label:i?"View "+(i+1):full.label})):components.length
     ? components.map((item) => {
         if (item.photo === p.photo) return { ...full, label: item.name };
         const content = productContent(item);
@@ -131,14 +198,16 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
           title: p.name + " · " + content.imageTitle,
         };
       })
-    : angle >= 0
-      ? [
-          full,
-          direction("Front view", 37 + angle),
-          direction("Rear view", 41 + angle),
-          detail(1, "Upper detail"),
-        ]
-      : [full, detail(1, "Upper detail"), detail(2, "Lower detail")];
+    : p.sourceModel
+      ? [full]
+      : angle >= 0
+        ? [
+            full,
+            direction("Front view", 37 + angle),
+            direction("Rear view", 41 + angle),
+            detail(1, "Upper detail"),
+          ]
+        : [full, detail(1, "Upper detail"), detail(2, "Lower detail")];
   const slide = album[pic] || album[0];
   const step = (by: number) =>
     view((current) => (current + by + album.length) % album.length);
@@ -182,7 +251,7 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
         >
           <img
             className={"zoom" + slide.crop}
-            src={picture(slide.photo)}
+            src={p.images?.[pic]||picture(slide.photo)}
             alt={slide.alt}
             title={slide.title}
             fetchPriority="high"
@@ -194,44 +263,48 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
           <span className="tag">{components.length} pieces</span>
         )}
       </div>
-      <div className="thumbs">
-        {album.map((item, i) => (
-          <button
-            key={item.label}
-            className="photo"
-            aria-pressed={pic === i}
-            onClick={() => view(i)}
-            aria-label={item.label}
-          >
-            <img
-              className={"zoom" + item.crop}
-              src={picture(item.photo)}
-              alt={item.alt}
-              title={item.title}
-              loading="lazy"
-            />
-          </button>
-        ))}
-      </div>
+      {album.length > 1 && (
+        <div className="thumbs">
+          {album.map((item, i) => (
+            <button
+              key={item.label}
+              className="photo"
+              aria-pressed={pic === i}
+              onClick={() => view(i)}
+              aria-label={item.label}
+            >
+              <img
+                className={"zoom" + item.crop}
+                src={p.images?.[i]||picture(item.photo)}
+                alt={item.alt}
+                title={item.title}
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      )}
       {zoom && (
         <Modal title={p.name} close={() => setZoom(false)}>
-          <div className="pdp-zoom-nav row spread">
-            <button
-              className="icon"
-              onClick={() => step(-1)}
-              aria-label="Previous photo"
-            >
-              <ChevronLeft />
-            </button>
-            <b aria-live="polite">{slide.label}</b>
-            <button
-              className="icon"
-              onClick={() => step(1)}
-              aria-label="Next photo"
-            >
-              <ChevronRight />
-            </button>
-          </div>
+          {album.length > 1 && (
+            <div className="pdp-zoom-nav row spread">
+              <button
+                className="icon"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft />
+              </button>
+              <b aria-live="polite">{slide.label}</b>
+              <button
+                className="icon"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          )}
           <div
             className="zoomwindow"
             key={pic}
@@ -242,7 +315,7 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
               className="zoomed"
               alt={slide.alt}
               title={slide.title}
-              src={picture(slide.photo)}
+              src={p.images?.[pic]||picture(slide.photo)}
               onLoad={(e) => {
                 const viewport = e.currentTarget.parentElement!;
                 viewport.scrollLeft =
@@ -264,7 +337,10 @@ function VisorCheck({ p }: { p: Product }) {
   const [code, model] = useState("");
   const shield = p.cat === "helmets/visors";
   const available = all.filter(
-    (x) => x.cat === (shield ? "helmets/auto/full-face" : "helmets/visors"),
+    (x) =>
+      !x.sourceModel &&
+      !!x.fit &&
+      x.cat === (shield ? "helmets/auto/full-face" : "helmets/visors"),
   );
   const item = available.find((x) => x.slug === code);
   if (!available.length) return null;
@@ -312,7 +388,7 @@ function VisorCheck({ p }: { p: Product }) {
 
 function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
   const [zip, enter] = useState("");
-  const freight = p.cat.endsWith("/seats");
+  const freight = isFreightItem(p);
   const price = delivery(subtotal, freight, false);
   const service = freight ? "Freight" : "Ground";
   const valid =
@@ -342,10 +418,7 @@ function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
               ? service + " shipping · " + money(price)
               : "Free ground shipping"}
             {zip ? " to " + zip : " within the contiguous US"}.{" "}
-            {zip &&
-              (freight
-                ? "Allow 6–12 business days. "
-                : "Allow 3–7 business days. ")}
+            {zip && "Allow " + deliveryDays[service] + " business days. "}
             Final delivery cost depends on your full cart.
           </>
         )}
@@ -355,21 +428,22 @@ function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
           Delivery details
         </a>
         <a href="/returns" className="under">
-          Returns & exchanges
+          Returns & refunds
         </a>
       </div>
     </div>
   );
 }
 
-export function Detail({ p, id }: { p: Product; id: string }) {
+export function Detail({ p:model, id }: { p: Product; id: string }) {
   const { add, all, pick, compare, cart, ready } = useStore();
   const [sel, choose] = useState(id);
   const [chart, setChart] = useState<Product | null>(null);
   const [requested, count] = useState(1);
   const [parts, change] = useState<string[]>([]);
-  const content = productContent(p);
-  const v = p.variants.find((o) => o.id === sel) ?? p.variants[0];
+  const v = model.variants.find((o)=>o.id===sel)?? model.variants.find(o=>o.id===id)??model.variants[0];
+  const p=selectOffer(model,v);
+  const content=productContent(p);
   const price = activePrice(p);
   const components = (p.components ?? [])
     .map((s) => all.find((x) => x.slug === s))
@@ -388,35 +462,45 @@ export function Detail({ p, id }: { p: Product; id: string }) {
   const qty = Math.min(requested, Math.max(1, available));
   const allowed = ready && inStock && fullSet && available >= qty;
   const hasVisor =
-    p.cat === "helmets/auto/full-face" || p.cat === "helmets/visors";
+    !p.sourceModel &&
+    !!p.fit &&
+    (p.cat === "helmets/auto/full-face" || p.cat === "helmets/visors");
   const radios = p.cat.startsWith("communications/");
   const fitCode = p.fit && (radios ? "Connection" : "Interface");
   const matches = all.filter(
     (x) =>
+      !p.sourceModel &&
+      !x.sourceModel &&
       p.fit &&
       x.fit === p.fit &&
       x.cat !== p.cat &&
       x.cat.split("/")[0] === p.cat.split("/")[0],
   );
+  const suggestions = p.sourceModel ? all.filter((x) => x.sourceModel) : all;
   const related = Array.from(
     new Set([
       ...content.related,
       ...matches.map((x) => x.slug),
-      ...all.filter((x) => x.cat === p.cat).map((x) => x.slug),
-      ...all.filter((x) => group(x, p.cat.split("/")[0])).map((x) => x.slug),
+      ...suggestions
+        .filter((x) => x.cat === p.cat && x.brand === p.brand)
+        .map((x) => x.slug),
+      ...suggestions.filter((x) => x.cat === p.cat).map((x) => x.slug),
+      ...suggestions
+        .filter((x) => x.brand === p.brand && group(x, p.cat.split("/")[0]))
+        .map((x) => x.slug),
+      ...suggestions
+        .filter((x) => group(x, p.cat.split("/")[0]))
+        .map((x) => x.slug),
     ]),
   )
     .map((s) => all.find((x) => x.slug === s && x.slug !== p.slug))
     .filter((x): x is Product => !!x)
     .slice(0, 4);
-  const sizeName =
-    p.cat === "helmets/parts"
-      ? "Pad thickness"
-      : p.cat === "vehicle-safety/seats"
-        ? "Seat width"
-        : p.cat === "karting/suits"
-          ? "Junior size"
-          : "Size";
+  const sizeName = optionLabel(p);
+  const compact =
+    p.sourceModel &&
+    (p.variants.length > 16 || p.variants.some((o) => o.size.length > 14));
+  const preview = !!p.sourceModel && p.demo && !p.selectedSku;
   const guideName =
     (
       {
@@ -454,18 +538,23 @@ export function Detail({ p, id }: { p: Product; id: string }) {
   return (
     <>
       <div className="detail pdp">
-        <Gallery p={p} components={components} />
+        <Gallery key={p.selectedSku} p={p} components={components} />
         <section className="buy stack" aria-labelledby="product-name">
           <div>
             <div className="eyebrow">
               <i />
-              <a href={"/brands/" + p.brand.toLowerCase()}>{p.brand}</a>
+              <a href={"/" + brandPath(p.brand)}>{p.brand}</a>
               <span>/</span>
               <a href={"/" + p.cat}>{leaves[p.cat]}</a>
             </div>
             <h1 id="product-name">{content.title}</h1>
             <div className="pdp-identity row wrapitems">
-              <span>{p.color}</span>
+              {p.color && <span>{p.color}</span>}
+              {p.sourceModel && p.variants.length === 1 && v.size !== "One" && (
+                <span>
+                  {sizeName} {sizeLabel(p, v.size)}
+                </span>
+              )}
               <span>SKU {v.id}</span>
             </div>
           </div>
@@ -475,51 +564,85 @@ export function Detail({ p, id }: { p: Product; id: string }) {
               {!!p.was && p.was > price && <del>{money(p.was)}</del>}
             </strong>
             <b
-              className={"pdp-stock " + (inStock ? "available" : "error")}
+              className={
+                "pdp-stock " +
+                (preview ? "pdp-local" : inStock ? "available" : "error")
+              }
               aria-live="polite"
             >
-              {inStock
-                ? "In stock"
-                : p.date && Date.parse(p.date) > Date.now()
-                  ? "Restock expected " + p.date.slice(0, 10)
-                  : "Out of stock"}
+              {preview
+                ? "Local preview"
+                : inStock
+                  ? "In stock"
+                  : p.date && Date.parse(p.date) > Date.now()
+                    ? "Restock expected " + p.date.slice(0, 10)
+                    : "Out of stock"}
             </b>
           </div>
+          {preview && (
+            <p className="pdp-preview">
+              Prices and stock are for testing. Confirm availability before
+              ordering.
+            </p>
+          )}
           <p>{p.desc}</p>
           {p.variants.length > 1 && (
             <div className="pdp-sizes">
-              <div className="row spread">
+              <div className="row spread wrapitems">
                 <b id="size-label">
-                  {sizeName} · {sizeLabel(p, v.size)}
+                  {compact
+                    ? "Choose " +
+                      (sizeName === "Option"
+                        ? "an option"
+                        : "a " + sizeName.toLowerCase())
+                    : sizeName + " · " + sizeLabel(p, v.size)}
                 </b>
                 <button
                   className="arrow"
                   aria-haspopup="dialog"
                   onClick={() => setChart(p)}
                 >
-                  <Ruler size={16} /> Size guide
+                  <Ruler size={16} />{" "}
+                  {sizeName === "Option" ? "Option guide" : "Size guide"}
                 </button>
               </div>
-              <div
-                className="options"
-                role="group"
-                aria-labelledby="size-label"
-              >
-                {p.variants.map((o) => (
-                  <button
-                    key={o.id}
-                    aria-pressed={v.id === o.id}
-                    disabled={!o.stock}
-                    onClick={() => select(o.id)}
-                    title={
-                      sizeLabel(p, o.size) + (!o.stock ? " · Sold out" : "")
-                    }
-                  >
-                    {o.size}
-                    {!o.stock && <span className="pdp-sr-only"> Sold out</span>}
-                  </button>
-                ))}
-              </div>
+              {compact ? (
+                <select
+                  aria-labelledby="size-label"
+                  value={v.id}
+                  onChange={(e) => select(e.target.value)}
+                >
+                  {p.variants.map((o) => (
+                    <option key={o.id} value={o.id} disabled={!o.stock}>
+                      {sizeLabel(p, o.size)}
+                      {!o.stock && " · Sold out"}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div
+                  className="options"
+                  role="group"
+                  aria-labelledby="size-label"
+                >
+                  {p.variants.map((o) => (
+                    <button
+                      key={o.id}
+                      aria-pressed={v.id === o.id}
+                      disabled={!o.stock}
+                      onClick={() => select(o.id)}
+                      title={
+                        sizeLabel(p, o.size) + (!o.stock ? " · Sold out" : "")
+                      }
+                    >
+                      {o.size}
+                      {!o.stock && (
+                        <span className="pdp-sr-only"> Sold out</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
           {components.length > 0 && (
@@ -637,7 +760,7 @@ export function Detail({ p, id }: { p: Product; id: string }) {
                 Need a custom fit? <ArrowRight size={16} />
               </a>
             )}
-            {radios && (
+            {radios && !p.sourceModel && (
               <a className="arrow" href="/communications/kit-builder">
                 Build a radio kit <ArrowRight size={16} />
               </a>
@@ -692,19 +815,22 @@ export function Detail({ p, id }: { p: Product; id: string }) {
               </div>
               <div>
                 <dt>Product</dt>
-                <dd>{p.name}</dd>
+                <dd>{p.sourceModel || p.name}</dd>
               </div>
-              <div>
-                <dt>Color</dt>
-                <dd>{p.color}</dd>
-              </div>
-              {p.variants.length > 1 && (
+              {p.color && (
+                <div>
+                  <dt>Color</dt>
+                  <dd>{p.color}</dd>
+                </div>
+              )}
+              {(p.variants.length > 1 ||
+                (p.sourceModel && v.size !== "One")) && (
                 <div>
                   <dt>{sizeName}</dt>
                   <dd>{sizeLabel(p, v.size)}</dd>
                 </div>
               )}
-              {p.fit && (
+              {!p.sourceModel && p.fit && (
                 <div>
                   <dt>{fitCode}</dt>
                   <dd>{p.fit}</dd>
@@ -714,17 +840,29 @@ export function Detail({ p, id }: { p: Product; id: string }) {
                 <dt>SKU</dt>
                 <dd>{v.id}</dd>
               </div>
+              {v.mpn && (
+                <div>
+                  <dt>Part number</dt>
+                  <dd>{v.mpn}</dd>
+                </div>
+              )}
             </dl>
           </details>
           <details>
             <summary>
-              {radios ? "Connections & setup" : "Fit & care"}{" "}
+              {radios
+                ? "Connections & setup"
+                : p.sourceModel
+                  ? "Fit & selection"
+                  : "Fit & care"}{" "}
               <ChevronDown size={18} />
             </summary>
             <p>
-              {radios
-                ? "Confirm plug types, cable lengths and radio compatibility against the manufacturer’s wiring diagrams. Check the operating rules at your circuit."
-                : "Check the manufacturer’s fitting and care instructions for the exact model. Confirm event requirements and any required approvals with your organizer before ordering."}
+              {p.sourceModel
+                ? fittingNote(p)
+                : radios
+                  ? "Confirm plug types, cable lengths and radio compatibility against the manufacturer’s wiring diagrams. Check the operating rules at your circuit."
+                  : "Check the manufacturer’s fitting and care instructions for the exact model. Confirm event requirements and any required approvals with your organizer before ordering."}
             </p>
             <a
               href={"/support?topic=" + encodeURIComponent(p.name)}
@@ -739,7 +877,12 @@ export function Detail({ p, id }: { p: Product; id: string }) {
         </div>
       </section>
       {chart && (
-        <Modal title="Size guide" close={() => setChart(null)}>
+        <Modal
+          title={
+            optionLabel(chart) === "Option" ? "Option guide" : "Size guide"
+          }
+          close={() => setChart(null)}
+        >
           <Chart p={chart} />
         </Modal>
       )}
@@ -765,7 +908,9 @@ export function Detail({ p, id }: { p: Product; id: string }) {
 export function Kit() {
   const { all, add, cart, ready } = useStore();
   const group = (key: string) =>
-    all.filter((item) => item.cat === "communications/" + key);
+    all.filter(
+      (item) => !item.sourceModel && item.cat === "communications/" + key,
+    );
   const radios = group("radios"),
     headsets = group("crew"),
     cables = group("car").filter(
@@ -784,11 +929,12 @@ export function Kit() {
     ptt = find("push");
   const compatible = (p: Product) =>
     matching(base?.fit || "", p.fit) === "Documented match";
+  const variant=(p:Product)=>p.variants.find(v=>v.id===p.selectedSku)??p.variants[0];
   const headsetMatch = headsets.find(
-    (p) => compatible(p) && remaining(cart, p.variants[0]) >= n,
+    (p) => compatible(p) && remaining(cart, variant(p)) >= n,
   );
   const audio = group("helmet-kits").filter(compatible);
-  const mic = audio.find((p) => remaining(cart, p.variants[0])) ?? audio[0];
+  const mic = audio.find((p) => remaining(cart, variant(p))) ?? audio[0];
   if (!base || !crew || !wire || !ptt) {
     return (
       <section className="narrow stack">
@@ -802,15 +948,15 @@ export function Kit() {
   }
   const parts = [base, crew, wire, ...(mic ? [mic] : []), ptt];
   const lines = parts.map((p, i) => ({
-    id: p.variants[0].id,
+    id: variant(p).id,
     qty: i === 1 ? n : 1,
   }));
   const total = parts.reduce(
-    (sum, p, i) => sum + activePrice(p) * lines[i].qty,
+    (sum, p, i) => sum + skuPrice(p,lines[i].id) * lines[i].qty,
     0,
   );
   const shortage = parts.find(
-    (p, i) => remaining(cart, p.variants[0]) < lines[i].qty,
+    (p, i) => remaining(cart, variant(p)) < lines[i].qty,
   );
   const fits = !!mic && parts.every(compatible);
   const canAdd = ready && fits && !shortage;
@@ -887,14 +1033,14 @@ export function Kit() {
               return (
                 <a className="line" key={p.slug} href={pathFor(p)}>
                   <img
-                    src={picture(p.photo)}
+                    src={offerImage(p)}
                     alt={info.imageAlt}
                     title={info.imageTitle}
                   />
                   <span>
                     {lines[i].qty} × {p.name}
                   </span>
-                  <b>{money(activePrice(p) * lines[i].qty)}</b>
+                  <b>{money(skuPrice(p,lines[i].id) * lines[i].qty)}</b>
                 </a>
               );
             })}

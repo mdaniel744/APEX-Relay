@@ -1,3 +1,5 @@
+import { skuPrice, offerImage, selectOffer } from "./catalog";
+import { brandPath, brandFor, brands } from "./brands";
 import type { Metadata } from "next";
 import {
   type Product,
@@ -14,7 +16,7 @@ import {
 import { productContent } from "./product-content";
 import { collectionContent, PAGE_SIZE } from "./collections-content";
 import { guides, policies } from "./info";
-import { publicStore } from "./publication";
+import { searchEnabled } from "./publication";
 
 export const privateRoutes = new Set([
   "cart",
@@ -26,11 +28,11 @@ export const privateRoutes = new Set([
   "search",
   "compare",
   "returns/start",
-  "support",
 ]);
 export const pageName = (k: string) =>
   k.startsWith("guides/") ? titleFor(k.slice(7)) : titleFor(k);
 export function productImages(p: Product, all: Product[]) {
+  if (p.images?.length) return p.images;
   const i = [1, 2, 7, 19].indexOf(p.photo);
   if (p.components)
     return [
@@ -62,17 +64,28 @@ export function productSchema(p: Product, all: Product[], base: string) {
     category: leaves[p.cat],
     brand: { "@type": "Brand", name: p.brand },
     color: p.color,
-    image: productImages(p, all).map((src) => base + src),
+    image: productImages(p, all).map((src) => new URL(src, base).href),
     keywords: content.tags.join(", "),
   };
   const variants = p.variants.map((v) => {
     const url = base + pathFor(p, v.id);
+    const item = selectOffer(p, v);
     const inStock = v.stock > 0 && (!p.components || stock(p, all) > 0);
     return {
       "@type": "Product",
       "@id": url + "#product",
       ...common,
       name: [content.title, sizeText(p, v.size)].filter(Boolean).join(", "),
+      ...(v.listing
+        ? {
+            name: v.listing.name,
+            description: summary(item),
+            color: item.color,
+            image: productImages(item, all).map(
+              (src) => new URL(src, base).href,
+            ),
+          }
+        : {}),
       sku: v.id,
       url,
       ...(v.size !== "One" ? { size: sizeText(p, v.size) } : {}),
@@ -81,7 +94,7 @@ export function productSchema(p: Product, all: Product[], base: string) {
       offers: {
         "@type": "Offer",
         url,
-        price: (activePrice(p) / 100).toFixed(2),
+        price: (skuPrice(p, v.id) / 100).toFixed(2),
         priceCurrency: "USD",
         itemCondition: "https://schema.org/NewCondition",
         availability:
@@ -169,6 +182,8 @@ const staticDescriptions: Record<string, string> = {
     "Describe your motorcycle suit requirements and request help with sizing, fit and customization.",
   "communications/kit-builder":
     "Match a driver radio, crew headset, in-car cable, helmet audio and steering wheel switch. Review the parts and total cost together.",
+  support:
+    "Find answers about delivery, returns, product fit and warranties, or ask Apex Relay for help with an order or a piece of racing equipment.",
   contact:
     "Get help choosing equipment or send a question about sizes, compatibility and order status.",
 };
@@ -189,10 +204,14 @@ export function routeMeta(
         !key.startsWith("utm_") && !["gclid", "fbclid", "page"].includes(key),
     );
   const url = base + "/" + k + (!facets && page > 1 ? "?page=" + page : "");
-  const listing = collection ? collectionContent(k, all) : null;
+  const brand = brandFor(k);
+  const listing = collection && !brand ? collectionContent(k, all) : null;
+  const selected = p?.variants.find((v) => v.id === q.variant);
+  if (p && selected) p = selectOffer(p, selected);
   const content = p ? productContent(p) : null;
   const title =
     (content?.metaTitle ||
+      (brand && brand.name + " Equipment & Model Guide") ||
       listing?.title ||
       (k
         ? pageName(k)
@@ -200,35 +219,41 @@ export function routeMeta(
     (page > 1 && !facets ? " | Page " + page : "");
   const raw =
     content?.metaDescription ||
+    brand?.description ||
     listing?.description ||
     staticDescriptions[k] ||
-    overrides[k] ||
-    policies[k] ||
+    overrides[k]?.split?.("\n\n")[0] ||
+    policies[k]?.split?.("\n\n")[0] ||
     (k.startsWith("guides/") ? guides[k.slice(7)] : null) ||
     title + " at Apex Relay.";
-  const description = (typeof raw === "string" ? raw : title)
+  const plainText = (typeof raw === "string" ? raw : title)
     .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^(.{80,157})\s.+$/, "$1…");
+    .trim();
+  const description =
+    plainText.length <= 158
+      ? plainText
+      : plainText.replace(/^(.{80,157})\s.+$/, "$1…");
   const visible =
-    publicStore() &&
+    searchEnabled() &&
     !privateRoutes.has(k) &&
     !facets &&
     (!k.startsWith("products/") || !!p);
   const first = p || (collection ? cleanList(k, all, page)[0] : undefined);
-  const images = first
-    ? [
-        {
-          url: base + picture(first.photo),
-          alt: productContent(first).imageAlt,
-        },
-      ]
-    : [
-        {
-          url: base + "/hero.webp",
-          alt: "Driver in a white race helmet with a copper visor",
-        },
-      ];
+  const images = brand?.logo
+    ? [{ url: base + brand.logo, alt: brand.name + " logo" }]
+    : first
+      ? [
+          {
+            url: new URL(offerImage(first), base).href,
+            alt: productContent(first).imageAlt,
+          },
+        ]
+      : [
+          {
+            url: base + "/hero.webp",
+            alt: "Driver in a white race helmet with a copper visor",
+          },
+        ];
   return {
     title,
     description,
@@ -243,7 +268,7 @@ export function routeMeta(
             "max-image-preview": "large",
           },
         }
-      : { index: false, follow: publicStore() && facets },
+      : { index: false, follow: searchEnabled() && facets },
     openGraph: {
       title,
       description,
@@ -270,22 +295,24 @@ export function sitemapPaths(all: Product[]) {
   const paths = new Set([
     "",
     "brands",
+    ...brands.map((b) => "brands/" + b.slug),
     "fit-guides",
     "special-orders",
     "contact",
+    "support",
+    "shop",
+    "motorcycle/custom",
     ...Object.keys(policies),
     ...Object.keys(guides).map((k) => "guides/" + k),
   ]);
   if (all.some((p) => p.cat.startsWith("communications/")))
     paths.add("communications/kit-builder");
-  if (all.some((p) => p.cat.startsWith("motorcycle/")))
-    paths.add("motorcycle/custom");
   for (const k of [
     "shop",
     "sale",
     ...Object.keys(nav),
     ...Object.keys(leaves),
-    ...new Set(all.map((p) => "brands/" + p.brand.toLowerCase())),
+    ...new Set(all.map((p) => brandPath(p.brand))),
   ]) {
     const count = all.filter((p) => group(p, k)).length;
     for (let page = 1; page <= Math.ceil(count / PAGE_SIZE); page++)

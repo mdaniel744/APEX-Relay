@@ -17,7 +17,26 @@ export function configuredOrigin() {
   } catch {}
   return "";
 }
+const storefrontUrl = "https://www.apexrelaysports.com";
+
+// Search visibility is independent of accepting live payments or exporting a merchant feed.
+// Only the linked loopback preview mirrors the production URLs for SEO checks.
+function searchPreview() {
+  return (
+    process.env.APEX_LOCAL_PREVIEW === "1" &&
+    process.env.APEX_SEARCH_PREVIEW === "1"
+  );
+}
+export function searchEnabled() {
+  return (
+    publicStore() ||
+    searchPreview() ||
+    (configuredOrigin() === storefrontUrl &&
+      !!process.env.APEX_ECOM_STORE_ID?.trim())
+  );
+}
 export function origin(host?: string | null) {
+  if (searchPreview()) return storefrontUrl;
   const local =
     host && /^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(host)
       ? host

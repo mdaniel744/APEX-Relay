@@ -13,8 +13,12 @@ where.exe node.exe >nul 2>&1
 if errorlevel 1 goto node
 node.exe -e "process.exit(Number(process.versions.node.split('.')[0]) >= 24 ? 0 : 1)"
 if errorlevel 1 goto node
-echo Starting the Apex Relay store. Keep this window open.
-node.exe scripts\start.mjs
+set "MODE="
+if /I "%~1"=="--background" set "MODE=--background"
+if /I "%~1"=="--stop" set "MODE=--stop"
+if /I "%~1"=="--restart" set "MODE=--restart"
+if not defined MODE echo Starting the Apex Relay store. Keep this window open.
+node.exe scripts\start.mjs %MODE%
 if errorlevel 1 goto failed
 exit /b 0
 

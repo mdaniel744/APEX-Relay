@@ -77,6 +77,7 @@ try {
     step = url;
     const r = await page.goto(base + url, { waitUntil: "networkidle2" });
     assert.equal(r.status(), 200, url);
+    await page.waitForSelector("main");
     await noOverflow();
   };
   const visible = (selector) =>
@@ -98,6 +99,15 @@ try {
       scope,
     );
   };
+  const finishTransitions = () =>
+    page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect.getTiming().duration <= 900)
+          .map((a) => a.finished.catch(() => {})),
+      ),
+    );
   const snap = async (name) => {
     step = "Capture " + name;
     await noOverflow();
@@ -109,11 +119,201 @@ try {
 
   await page.setViewport({ width: 1440, height: 960 });
   await go("/");
+  await visible(".brandStrip");
   await snap("home");
-  await click('button[aria-label="Next slide"]');
+  await page.mouse.move(12, 12);
+  await page.waitForSelector('.hero[data-playing="true"]');
   await heading("connect");
+  assert.equal(
+    await page.$('.motionToggle, button[aria-label*="Pause"]'),
+    null,
+  );
+  await page.hover(".hero .primary");
+  await page.waitForSelector('.hero[data-playing="false"]');
+  await finishTransitions();
+  await snap("pit-slide");
   await click('button[aria-label="Next slide"]');
   await heading("track suit");
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".heroCopy p").getBoundingClientRect().bottom <
+      document.querySelector(".heroControls").getBoundingClientRect().top,
+  );
+  await finishTransitions();
+  await snap("suit-slide");
+  await page.mouse.move(12, 12);
+  await page.waitForSelector('.hero[data-playing="true"]');
+  await click('button[aria-label="Next slide"]');
+  await heading("Find a race");
+  await page.hover('.nav a[href="/helmets"]');
+  await visible('#nav-helmets .deptLinks a[href="/helmets/auto/full-face"]');
+  await page.hover("#nav-helmets .menuFeature");
+  await finishTransitions();
+  await snap("desktop-menu");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector(".drop", { hidden: true });
+  await page.focus('.nav a[href="/driver-gear"]');
+  await page.keyboard.press("ArrowDown");
+  await page.waitForSelector("#nav-driver-gear a:focus");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector('button[aria-label="Show Driver Gear"]:focus');
+  await page.keyboard.press("Enter");
+  await visible("#nav-driver-gear");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".drop", { hidden: true });
+  await page.hover('.nav a[href="/brands"]');
+  await visible(".brandIndex");
+  assert.equal(
+    await page.$$eval(".brandIndex .deptLinks a", (a) => a.length),
+    23,
+  );
+  await page.mouse.move(1, 1);
+  await page.waitForSelector(".drop", { hidden: true });
+
+  await page.setViewport({ width: 1366, height: 840 });
+  await go("/");
+  const names = await page.$$eval(".brandRun:first-child a", (els) =>
+    els.map((el) => el.pathname),
+  );
+  assert.equal(new Set(names).size, 23);
+  assert.deepEqual(
+    await page.$$eval(".brandRun:last-child a", (els) =>
+      els.map((el) => el.pathname),
+    ),
+    names,
+  );
+  await page.waitForFunction(
+    () => document.querySelector(".brandStrip").scrollLeft > 10,
+  );
+  assert.equal(
+    await page.$('footer [href="/admin"], footer .motionSetting'),
+    null,
+  );
+  assert.deepEqual(
+    await page.$$eval(".footerPolicies a", (links) =>
+      links.map((a) => a.pathname),
+    ),
+    ["/terms", "/privacy", "/accessibility"],
+  );
+  assert.doesNotMatch(
+    await page.$eval("footer", (f) => f.innerText),
+    /staff access|reduce motion|contiguous US ground delivery/i,
+  );
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.mouse.move(12, 12);
+  await page.waitForSelector('.brandStrip[data-playing="true"]');
+  await page.$eval(".brandStrip", (el) => {
+    el.scrollLeft = el.firstElementChild.offsetWidth - 4;
+  });
+  await page.waitForFunction(
+    () => document.querySelector(".brandStrip").scrollLeft < 100,
+  );
+  await page.hover(".brandStrip");
+  await page.waitForSelector('.brandStrip[data-playing="false"]');
+  await page.$eval(".featuredBrands", (el) =>
+    el.scrollIntoView({ block: "center" }),
+  );
+  await page.$$eval(".brandStrip img", (imgs) =>
+    Promise.all(
+      imgs.map((i) => {
+        i.loading = "eager";
+        return i.decode();
+      }),
+    ),
+  );
+  await snap("featured-brands");
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
+  await page.mouse.move(1, 1);
+  await page.waitForSelector('.hero[data-playing="false"]');
+  await page.waitForSelector('.brandStrip[data-playing="false"]');
+  await page.waitForSelector(".motionToggle", { hidden: true });
+  await click('button[aria-label="Next slide"]');
+  await heading("connect");
+  await page.emulateMediaFeatures([]);
+  const featured = await page.$$eval("main .productcard > a", (links) =>
+    links.map((a) => a.pathname),
+  );
+  assert.equal(featured.length, 20);
+  assert.equal(new Set(featured).size, 20);
+  await go("/shipping");
+  await see("$12.95");
+  await see("$29.95");
+  await see("$149.00");
+  await snap("shipping");
+  await go("/returns");
+  await see("30 days");
+  await snap("returns");
+  await go("/returns/start");
+  await visible('a[href*="topic=Return"]');
+  await go("/contact?topic=Delivery");
+  assert.equal(
+    await page.$eval('input[name="topic"]', (el) => el.value),
+    "Delivery",
+  );
+  await snap("contact");
+  await page.type('main input[name="email"]', "test@example.com");
+  await page.type('main input[name="reference"]', "Size M");
+  await page.type("main textarea", "Can you confirm delivery times?");
+  await click("main form button.primary");
+  await see("Request saved");
+  await go("/about");
+  await heading("About Apex Relay");
+  await snap("about");
+  await go("/brands");
+  await heading("Racing brands");
+  const brandCount = await page.$$eval(".brandGrid a", (links) => links.length);
+  assert(brandCount >= 23);
+  await page.$$eval(".brandGrid img", (imgs) =>
+    Promise.all(
+      imgs.map((i) => {
+        i.loading = "eager";
+        return i.decode();
+      }),
+    ),
+  );
+  await snap("brand-directory");
+  await click(".guideFilters button:nth-child(6)");
+  await page.waitForFunction(
+    () => document.querySelectorAll(".brandGrid a").length === 2,
+  );
+  await page.type(".brandSearch input", "Kinetic Verdict");
+  await page.waitForFunction(
+    () => document.querySelectorAll(".brandGrid a").length === 1,
+  );
+  await click(".brandGrid a");
+  await heading("FLY Racing");
+  await visible(
+    '.productcard a[href="/products/fly-racing-kinetic-verdict-helmet"]',
+  );
+  assert.equal(await page.$(".modelAsk"), null);
+  await click(
+    '.productcard a[href="/products/fly-racing-kinetic-verdict-helmet"]',
+  );
+  await heading("Kinetic Verdict");
+  await see("$169.95");
+  await snap("fly-product");
+  await click(".purchase button.primary");
+  await visible(drawer);
+  await see("Kinetic Verdict", drawer);
+  await click(drawer + ' a[href="/cart"]');
+  await visible("main .purchase-remove");
+  await click('main a[href="/checkout"]');
+  await visible("#guest-checkout");
+  await see("Kinetic Verdict");
+  await snap("new-gear-checkout");
+  await go("/cart");
+  await click("main .purchase-remove");
+  await page.waitForSelector("main .purchase-remove", { hidden: true });
+  await go("/shop");
+  await visible('.productcard a[href="/products/bell-racing-k1-sport-sa2025"]');
+  await snap("imported-shop");
+  await go("/search?q=RS7-K");
+  await see("Bell Racing", ".matchingGuides");
+  await go("/brands/bell-racing");
+  await snap("bell-guide");
+  await page.setViewport({ width: 1440, height: 960 });
 
   await go("/helmets");
   await snap("collection");
@@ -419,6 +619,18 @@ try {
   await click("form .primary");
   await visible(".admin");
   await snap("staff");
+  await click("::-p-text(ECOM)");
+  await see("Product sync");
+  await see("No verified sync yet");
+  await snap("ecom");
+  await click("::-p-text(Business details)");
+  await page.type('main input[name="email"]', "orders@example.com");
+  await page.type('main input[name="phone"]', "+1 (202) 555-0176");
+  await click("main form button.secondary");
+  await see("Saved.");
+  await go("/contact");
+  await visible('main a[href="mailto:orders@example.com"]');
+  await visible('footer a[href="tel:+12025550176"]');
 
   await page.setViewport({
     width: 390,
@@ -428,6 +640,43 @@ try {
   });
   await go("/");
   await snap("mobile");
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".slideMeter").getBoundingClientRect().width > 10,
+  );
+  assert.equal(await page.$(".motionToggle"), null);
+  // Use a continuous drag. Chromium can consume the next tap to stop a
+  // synthetic fling when touchStart and touchEnd are a single frame apart.
+  const finger = await page.touchscreen.touchStart(302, 233);
+  for (let step = 1; step <= 12; step++)
+    await finger.move(302 - 11 * step, 233);
+  await finger.end();
+  await heading("connect");
+  // Wait until the swipe transition settles before synthesizing a separate tap.
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector('.backdrop[data-current="true"]'))
+        .opacity === "1",
+  );
+  await snap("mobile-pit");
+  await page.tap('[aria-label="Previous slide"]');
+  await heading("Find a race");
+  await page.tap('button[aria-label="Open menu"]');
+  await visible(".mobileShop");
+  await finishTransitions();
+  await snap("mobile-navigation");
+  await page.tap('[data-dept="motorcycle"]');
+  await visible('.mobileSub a[href="/motorcycle/helmets"]');
+  await finishTransitions();
+  await snap("mobile-department");
+  await page.tap(".deptBack");
+  await visible('[data-dept="motorcycle"]');
+  await page.tap('[data-dept="communications"]');
+  await visible('.mobileSub a[href="/communications/kit-builder"]');
+  await page.tap('dialog[open] [aria-label="Close dialog"]');
+  await page.waitForSelector(".mobileShop", { hidden: true });
+  await page.tap('button[aria-label="Next slide"]');
+  await heading("connect");
   await go("/driver-gear");
   await snap("collectionPhone");
   await click(".toolbar button.mobile");
@@ -487,6 +736,8 @@ try {
     await page.setViewport({ width, height });
     await go("/");
     await snap("home-" + width);
+    await go("/brands");
+    await go("/brands/io-port");
     await go("/shop");
     await go("/products/v1-sol");
   }

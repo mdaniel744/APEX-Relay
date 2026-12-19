@@ -16,11 +16,15 @@ commit=$(git rev-parse HEAD)
 git diff --quiet HEAD -- || { echo 'Tracked changes found. Use a clean checkout.'; exit 1; }
 work=$(mktemp -d /run/apex-relay.XXXXXXXX)
 chmod 755 "$work"
-trap 'rm -f "$work"/{source.tar,old.conf,old.service,body,headers}; rmdir "$work" || true' EXIT
+trap 'rm -f "$work"/{source.tar,old.conf,old.service,body,headers,connected.env,previous.env}; rmdir "$work" || true' EXIT
 
 ready() {
-  curl --fail --silent --max-time 4 -H "Host: www.$site" http://127.0.0.1:4549/api/health |
-    grep -q '"ready":true,"service":"apex-relay"'
+  curl --fail --silent --max-time 12 -H "Host: www.$site" http://127.0.0.1:4549/api/health -o "$work/body" || return 1
+  grep -q '"ready":true,"service":"apex-relay"' "$work/body" || return 1
+  if [[ -f "$work/connected.env" ]]; then
+    grep -q '"catalogSource":"ecom"' "$work/body" && grep -Eq '"visibleProducts":[1-9]' "$work/body" || return 1
+  fi
+  return 0
 }
 
 build() {
@@ -66,13 +70,25 @@ build() {
   chmod 600 "$envfile"
   old=$(readlink "$base/current" || true)
   if [[ -f "$unit" ]]; then cp "$unit" "$work/old.service"; fi
+  if [[ -f "$work/connected.env" ]]; then
+    cmp -s "$work/previous.env" "$envfile" || { echo "The configuration changed during build."; exit 1; }
+    node deploy/prepare-release.mjs --backup
+  fi
   install -m 644 deploy/apex-relay.service "$unit"
   ln -s "$dst" "$base/next-$$"
   mv -Tf "$base/next-$$" "$base/current"
+  if [[ -f "$work/connected.env" ]]; then
+    install -m 600 "$work/connected.env" "$envfile.new-$$"
+    mv -Tf "$envfile.new-$$" "$envfile"
+  fi
   systemctl daemon-reload
   if systemctl restart apex-relay; then
     for i in {1..45}; do
       if ready && curl -fsS --max-time 15 http://127.0.0.1:4549/ -o "$work/body" && grep -q 'Shop by category' "$work/body"; then
+        if [[ -f "$work/connected.env" ]] && ! grep -q 'name="robots" content="index, follow"' "$work/body"; then
+          echo "Indexing is disabled on the new release."
+          break
+        fi
         systemctl enable apex-relay
         echo "Release $commit ready on loopback."
         return 0
@@ -82,6 +98,7 @@ build() {
   fi
   echo "Startup failed. Restoring previous release if present."
   if [[ -n "$old" && -f "$work/old.service" ]]; then
+    if [[ -f "$work/previous.env" ]]; then install -m 600 "$work/previous.env" "$envfile"; fi
     ln -sfnT "$old" "$base/current"
     cp "$work/old.service" "$unit"
     systemctl daemon-reload
@@ -134,13 +151,13 @@ verify() {
   for url in "http://$site" "https://$site" "http://www.$site"; do
     [[ "$(curl -sS --max-time 15 -o /dev/null -w '%{redirect_url}' "$url/shop?check=1")" == "$www/shop?check=1" ]]
   done
-  for route in / /shop /products/vector /cart /checkout /api/health /hero.webp /robots.txt; do
+  node deploy/indexing.mjs
+  for route in / /shop /cart /checkout /api/health /hero.webp /robots.txt; do
     curl -fsS --max-time 25 -D "$work/headers" "$www$route" -o "$work/body"
     grep -Eq '^HTTP/[^ ]+ 200' "$work/headers"
     case "$route" in
       /) grep -q 'Shop by category' "$work/body" ;;
       /api/health) grep -q '"ready":true,"service":"apex-relay"' "$work/body" ;;
-      /products/vector) grep -q 'Vector Gold' "$work/body" ;;
     esac
     echo "HTTPS 200 $route"
   done
@@ -149,6 +166,13 @@ verify() {
 }
 
 case "$1" in
+  release)
+    test -f "$envfile" && test -f "$unit" && test -L "$base/current" || { echo "No existing Apex Relay service."; exit 1; }
+    install -m 600 "$envfile" "$work/previous.env"
+    node deploy/prepare-release.mjs "$work"
+    build
+    verify
+    ;;
   build) build ;;
   https) https ;;
   verify) verify ;;

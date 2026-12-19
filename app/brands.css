@@ -1,0 +1,372 @@
+.suggest {
+  max-height: min(70vh, 550px);
+  overflow: auto;
+}
+.suggest .suggestLogo {
+  height: 35px;
+}
+.homeShowcase .tabs {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.brandMark {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  height: 84px;
+  padding: 9px 12%;
+}
+.brandMark img {
+  width: 100%;
+  height: 100%;
+  max-height: 66px;
+  max-width: 142px;
+  object-fit: contain;
+  transition: transform 0.22s;
+  min-width: 0;
+  min-height: 0;
+}
+.brandMark[data-mark="chicane"] img {
+  scale: 1.95;
+}
+.brandMark[data-mark="stand-21"] img {
+  scale: 1.36;
+}
+.brandMark:is([data-mark="walero"], [data-mark="schroth"]) {
+  background: var(--dark);
+}
+a:is(:hover, :focus-visible) .brandMark img {
+  transform: scale(1.055);
+}
+.directoryIntro,
+.guideTools,
+.modelGroup li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.directoryIntro {
+  padding-block: 10px 32px;
+}
+.directoryIntro h1,
+.brandIntro :is(h1, h2) {
+  margin: 10px 0 12px;
+}
+.directoryIntro p,
+.brandIntro p {
+  font-size: 16px;
+  max-width: 650px;
+  line-height: 1.6;
+}
+.brandSearch {
+  position: relative;
+  width: min(340px, 34%);
+  flex-shrink: 0;
+}
+.brandSearch svg,
+.brandSearch button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.brandSearch > svg {
+  left: 14px;
+}
+.brandSearch button {
+  right: 1px;
+  width: 44px;
+  height: 44px;
+}
+.brandSearch input {
+  padding-inline: 45px;
+  border-color: var(--line);
+  background: var(--soft);
+}
+.guideTools {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.guideTools > span {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.guideFilters,
+.matchingGuides {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.guideFilters :is(a, button),
+.matchingGuides a {
+  font-size: 14px;
+  font-weight: 550;
+  padding: 9px 15px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.guideFilters :is(button, a):hover,
+.matchingGuides a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.guideFilters button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.matchingGuides {
+  padding-block: 22px;
+}
+.matchingGuides span {
+  margin-right: 8px;
+  font-weight: 650;
+}
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.brandGrid a {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.brandGrid a:hover {
+  border-color: var(--ink);
+}
+.brandGrid .brandMark {
+  height: 143px;
+  padding-block: 26px;
+}
+.brandGrid .brandMark img {
+  max-height: 72px;
+  max-width: 164px;
+}
+.brandGrid a > div {
+  background: var(--soft);
+  padding: 16px 19px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.brandGrid h2 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+.brandGrid h2 svg {
+  flex-shrink: 0;
+}
+.brandGrid p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+.brandOffers {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: auto;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.brandOffers strong {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.brandOffers span {
+  color: var(--rust);
+  font-weight: 580;
+}
+.noBrands {
+  padding: 50px 18px;
+  background: var(--soft);
+  text-align: center;
+}
+.noBrands p {
+  margin: 10px 0;
+}
+.brandIntro {
+  display: grid;
+  grid-template-columns: minmax(235px, 30%) auto;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.brandIntro > div {
+  padding: clamp(24px, 3.2vw, 52px);
+}
+.brandIntro .brandMark {
+  height: 100%;
+  min-height: 170px;
+}
+.brandIntro .brandMark img {
+  max-height: 105px;
+  max-width: 215px;
+}
+.guideHeadline {
+  margin: 40px 0 24px;
+}
+.guideHeadline p {
+  margin-top: 10px;
+}
+.modelGroup {
+  display: grid;
+  grid-template-columns: 25% auto;
+  gap: 5%;
+  padding-block: 30px;
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  scroll-margin-top: 20px;
+}
+.modelGroup + .modelGroup {
+  margin-top: 0;
+}
+.groupCaption .arrow {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.modelGroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.modelGroup li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 22px;
+}
+.modelGroup h4 {
+  font-size: 18px;
+  line-height: 1.26;
+  letter-spacing: -0.022em;
+  margin: 0 0 5px;
+}
+.modelGroup p {
+  font-size: 14px;
+  max-width: 60ch;
+}
+.modelAsk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rust);
+  min-height: 40px;
+}
+.modelAsk:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1050px) {
+  .brandGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guideTools {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modelGroup {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+@media (max-width: 740px) {
+  .directoryIntro,
+  .modelGroup li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .directoryIntro {
+    padding-bottom: 10px;
+  }
+  .brandSearch {
+    width: 100%;
+  }
+  .guideTools {
+    border: 0;
+    padding-block: 10px;
+  }
+  .guideFilters :is(button, a) {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .brandGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .brandGrid .brandMark {
+    height: 105px;
+    padding-block: 20px;
+  }
+  .brandGrid .brandMark img {
+    max-height: 50px;
+    max-width: min(112px, 31vw);
+  }
+  .brandGrid h2 {
+    font-size: 16px;
+  }
+  .brandGrid a > div {
+    padding: 12px;
+  }
+  .brandGrid p {
+    font-size: 12px;
+  }
+  .brandOffers {
+    font-size: 12px;
+    align-items: start;
+    flex-direction: column;
+  }
+  .brandIntro {
+    grid-template-columns: 1fr;
+  }
+  .brandIntro .brandMark {
+    min-height: 135px;
+  }
+  .brandIntro .brandMark img {
+    max-height: 78px;
+  }
+  .brandIntro > div {
+    padding: 20px;
+  }
+  .directoryIntro p,
+  .brandIntro p {
+    font-size: 15px;
+  }
+  .guideHeadline {
+    margin: 28px 0 16px;
+  }
+  .groupCaption .arrow {
+    margin-top: 6px;
+  }
+  .modelGroup {
+    padding-block: 20px;
+    gap: 16px;
+  }
+  .modelGroup li {
+    gap: 4px;
+  }
+  .modelGroup li + li {
+    margin-top: 13px;
+    padding-top: 18px;
+  }
+}

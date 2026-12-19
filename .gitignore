@@ -12,3 +12,10 @@ next-env.d.ts
 .next-store/
 
 .next-payments/
+.next-products/
+.next-motion/
+
+.next-local/
+.next-care/
+.next-ecom/
+.next-search/

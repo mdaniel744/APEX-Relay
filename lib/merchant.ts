@@ -1,3 +1,4 @@
+import { selectOffer } from "./catalog";
 import {
   type Product,
   activePrice,
@@ -41,12 +42,13 @@ export function feed(items: Product[], preview = false) {
         ? p.status === "Published"
         : isVerified(p) && merchantIssues(p).length === 0,
     )
-    .flatMap((p) => {
-      const content = productContent(p);
-      const productTitle = content.title.includes(p.name)
-        ? content.title
-        : p.brand + " " + p.name;
-      return p.variants.map((v) => {
+    .flatMap((model) => {
+      return model.variants.map((v) => {
+        const p = selectOffer(model, v);
+        const content = productContent(p);
+        const productTitle = content.title.includes(p.name)
+          ? content.title
+          : p.brand + " " + p.name;
         if (seen.has(v.id)) throw Error("Duplicate offer " + v.id);
         seen.add(v.id);
         const price = activePrice(p),
@@ -73,7 +75,7 @@ export function feed(items: Product[], preview = false) {
           tag("image_link", host + picture(p.photo)) +
           productImages(p, items)
             .slice(1, 11)
-            .map((src) => tag("additional_image_link", host + src))
+            .map((src) => tag("additional_image_link", new URL(src, host).href))
             .join("") +
           tag(
             "product_type",

@@ -9,6 +9,7 @@ import {
   Coins,
   CreditCard,
   Landmark,
+  Ruler,
   Link2,
   LockKeyhole,
   Printer,
@@ -16,7 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { CartEmpty, useStore } from "./bag";
-import { byId, money, picture, pathFor } from "../lib/catalog";
+import { isFreightItem, byId, money, picture, pathFor } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
 import {
   Address,
@@ -29,7 +30,10 @@ import {
   type PaymentMethod,
   type PaymentOptions,
   delivery,
+  deliveryDays,
 } from "../lib/commerce";
+import type { PublicContact } from "../lib/business";
+import { ContactDetails } from "./contact-details";
 import { ask, message } from "./request";
 
 type Totals = Omit<ReturnType<typeof quote>, "usage">;
@@ -159,7 +163,7 @@ function OrderLines({
             <div className="purchase-product" key={i}>
               <div className="photo">
                 <img
-                  src={picture(l.photo)}
+                  src={l.image || picture(l.photo)}
                   alt={content?.imageAlt || [l.name, l.color].join(", ")}
                   title={content?.imageTitle || l.name}
                 />
@@ -502,7 +506,7 @@ export function Checkout({
   }, [cartSignature]);
   if (!ready) return <p role="status">Loading cart…</p>;
   if (!cart.length) return <CartEmpty />;
-  const isFreight = cart.some((l) => byId(all, l.id)?.cat.endsWith("/seats"));
+  const isFreight = cart.some((l) => isFreightItem(byId(all, l.id)));
   const expedited = !isFreight && express;
   let totals: Totals | undefined,
     reason = "";
@@ -793,6 +797,24 @@ export function Checkout({
               {totals && (
                 <section>
                   <h2>Delivery method</h2>
+                  <div className="orderPolicies row wrapitems">
+                    <a
+                      className="under"
+                      href="/shipping"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Shipping & delivery
+                    </a>
+                    <a
+                      className="under"
+                      href="/returns"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Returns & refunds
+                    </a>
+                  </div>
                   <MethodOption
                     selected={!expedited}
                     select={() => fast(false)}
@@ -1366,10 +1388,23 @@ export function Orders({
     </section>
   );
 }
-export function Contact({ mode, topic }: { mode: string; topic?: string }) {
+export function Contact({
+  supportPage = false,
+  mode,
+  topic,
+  details,
+}: {
+  mode: string;
+  supportPage?: boolean;
+  topic?: string;
+  details: PublicContact;
+}) {
   const custom = mode === "Custom",
     returns = mode === "Return",
     [orders, list] = useState<Summary[]>([]),
+    [loading, load] = useState(returns),
+    [pending, send] = useState(false),
+    [subject, write] = useState(topic?.slice(0, 180) || ""),
     [id, set] = useState(""),
     [answer, done] = useState(""),
     [err, fail] = useState(""),
@@ -1389,12 +1424,16 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
             ),
           ),
         )
-        .catch((e) => fail(message(e)));
+        .catch((e) => fail(message(e)))
+        .finally(() => load(false));
   }, [returns]);
   const config = [material, style, vest].join(" / ");
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending) return;
     const fields = Object.fromEntries(new FormData(e.currentTarget));
+    fail("");
+    send(true);
     try {
       const t = await ask("ticket", {
         ...fields,
@@ -1402,30 +1441,58 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
         topic: custom ? config : fields.topic,
         body: custom
           ? "Fitting appointment requested. " + fields.body
-          : fields.body,
+          : fields.reference
+            ? "Order or product reference " +
+              fields.reference +
+              "\n\n" +
+              fields.body
+            : fields.body,
       });
       done(t.id);
     } catch (e) {
       fail(message(e));
+    } finally {
+      send(false);
     }
   }
   return (
-    <div className="split">
+    <div className="split contactPage">
       <div className="stack">
+        <div className="eyebrow">
+          <i />
+          Apex Relay / {custom ? "Custom equipment" : "Customer care"}
+        </div>
         <h1>
           {custom
             ? "Made to measure"
             : returns
               ? "Start a return"
-              : "Contact the team"}
+              : supportPage
+                ? "Help & support"
+                : "Contact us"}
         </h1>
         <p>
           {custom
             ? "Pick your preferred construction and request a fitting. A quote covers your individual configuration. No deposit or purchase is required."
             : returns
               ? "Select a paid order placed from this browser and describe the item’s condition."
-              : "Ask about a size, a connection, a delivery or a product. Include a model number if you have one."}
+              : supportPage
+                ? "Check delivery times, track an order or start a return below. For equipment questions, include the model and size so we can check compatibility."
+                : "Need help choosing a helmet, matching a headset to your radio or checking a delivery? Tell us what you’re looking for and include the model or order number if you have it."}
         </p>
+        {supportPage && (
+          <p>
+            For a problem with your equipment, review the{" "}
+            <a className="under" href="/warranty">
+              warranty information
+            </a>{" "}
+            before contacting us. For an exchange, check the{" "}
+            <a className="under" href="/returns">
+              return conditions and deadlines
+            </a>
+            .
+          </p>
+        )}
         {custom && (
           <>
             <img
@@ -1442,13 +1509,51 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
             </p>
           </>
         )}
+        {!custom && (
+          <>
+            <ContactDetails details={details} />
+            <div className="contactShortcuts">
+              <a href="/orders/track">
+                <Truck />
+                Track an order
+                <ArrowRight />
+              </a>
+              {returns ? (
+                <a href="/returns">
+                  <ArrowLeft />
+                  Read the return policy
+                  <ArrowRight />
+                </a>
+              ) : (
+                <a href="/returns/start">
+                  <ArrowLeft />
+                  Start a return
+                  <ArrowRight />
+                </a>
+              )}
+              <a href="/shipping">
+                <Clock3 />
+                Delivery times & rates
+                <ArrowRight />
+              </a>
+              <a href="/fit-guides">
+                <Ruler />
+                Sizing & fit guides
+                <ArrowRight />
+              </a>
+            </div>
+          </>
+        )}
         <p className="note">
-          Follow your request under Your orders. Please leave out payment
-          details and private measurements.
+          Follow the status of your request in{" "}
+          <a className="under" href="/account">
+            Your orders
+          </a>{" "}
+          on this browser. Leave out payment details and private measurements.
         </p>
       </div>
       {answer ? (
-        <div className="box stack">
+        <div className="box stack" role="status">
           <CheckCircle2 />
           <h2>Request saved</h2>
           <p>Reference {answer}</p>
@@ -1456,8 +1561,47 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
             View requests
           </a>
         </div>
+      ) : returns && !orders.length ? (
+        <div className="box stack" role="status">
+          {loading ? (
+            <p>Checking orders in this browser…</p>
+          ) : (
+            <>
+              <h2>Can’t find your order?</h2>
+              <p>
+                {err || "There are no eligible orders in this browser."} You can
+                still request a return. Include the checkout email, order
+                number, item and condition so we can look it up.
+              </p>
+              <a href="/contact?topic=Return%20request" className="primary">
+                Contact us about a return <ArrowRight size={18} />
+              </a>
+            </>
+          )}
+        </div>
       ) : (
         <form className="box stack" onSubmit={submit}>
+          {!custom && <h2>{returns ? "Return details" : "Send a message"}</h2>}
+          {!custom && !returns && (
+            <div className="suggestions" aria-label="Suggested subjects">
+              {[
+                "Product fit",
+                "Order status",
+                "Delivery",
+                "Return request",
+                "Product fault",
+              ].map((name) => (
+                <button
+                  type="button"
+                  aria-pressed={name === subject}
+                  key={name}
+                  onClick={() => write(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
           {custom && (
             <>
               <h3>
@@ -1537,14 +1681,6 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
                       ))}
                     </select>
                   </label>
-                  {!orders.length && (
-                    <p>
-                      No eligible order in this browser.{" "}
-                      <a className="under" href="/support">
-                        Contact support
-                      </a>
-                    </p>
-                  )}
                   <label>
                     Item
                     <select name="sku" required>
@@ -1561,8 +1697,19 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
               )}
               <label>
                 Email
-                <input type="email" name="email" required />
+                <input
+                  type="email"
+                  autoComplete="email"
+                  name="email"
+                  required
+                />
               </label>
+              {!custom && !returns && (
+                <label>
+                  Order number or product model (optional)
+                  <input name="reference" maxLength={125} />
+                </label>
+              )}
               {!custom && (
                 <label>
                   {returns ? "Reason and condition" : "Subject"}
@@ -1570,7 +1717,9 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
                     name="topic"
                     required
                     minLength={2}
-                    defaultValue={topic}
+                    maxLength={180}
+                    value={subject}
+                    onChange={(e) => write(e.target.value)}
                   />
                 </label>
               )}
@@ -1588,17 +1737,23 @@ export function Contact({ mode, topic }: { mode: string; topic?: string }) {
                   maxLength={2600}
                 />
               </label>
-              <button className="primary">
-                {custom
-                  ? "Request a quote"
-                  : returns
-                    ? "Request return"
-                    : "Send request"}{" "}
+              <button className="primary" disabled={pending}>
+                {pending
+                  ? "Sending…"
+                  : custom
+                    ? "Request a quote"
+                    : returns
+                      ? "Request return"
+                      : "Send request"}{" "}
                 <ArrowRight />
               </button>
             </>
           )}
-          {err && <p className="error">{err}</p>}
+          {err && (
+            <p role="alert" className="error">
+              {err}
+            </p>
+          )}
         </form>
       )}
     </div>

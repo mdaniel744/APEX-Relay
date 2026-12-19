@@ -1,0 +1,531 @@
+/* The first shelf shows items a shopper can buy directly from the landing page. */
+.homeShowcase {
+  padding-top: 36px;
+}
+.homeShowcase .tabs {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.shopMore {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.shopMore .secondary {
+  padding-inline: 26px;
+}
+.homeShowcase + .categoryblock,
+.departmentShelf + .departmentShelf {
+  border-top: 1px solid var(--line);
+}
+.categoryblock .categories small {
+  font-weight: 450;
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+.departmentShelf .blockTitle p {
+  margin: 9px 0 0;
+  font-size: 15px;
+}
+.departmentShelf .blockTitle {
+  align-items: flex-start;
+}
+.departmentShelf .blockTitle > .arrow {
+  min-height: 34px;
+}
+.guideRail {
+  padding-block: 44px;
+  background: var(--soft);
+}
+.guideRail .blockTitle + div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.guideRail .blockTitle + div > a {
+  border-top: 2px solid var(--ink);
+  padding: 22px 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.guideRail .blockTitle + div > a:hover {
+  border-color: var(--accent);
+}
+.guideRail p {
+  margin: 10px 0 18px;
+  font-size: 14px;
+}
+.guideRail span,
+.careHelp a {
+  color: var(--rust);
+  margin-top: auto;
+}
+.guideRail a:hover span,
+.careHelp a:hover {
+  text-decoration: underline;
+}
+.careFooter .footergrid {
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+}
+.careFooter .base {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.careFooter .base a:hover {
+  text-decoration: underline;
+}
+.careFooter .footergrid .footerContact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 640;
+  border-bottom: 1px solid #ffffff4d;
+  padding-block: 8px;
+}
+.footerContact svg {
+  color: var(--accent);
+}
+.careFooter .footergrid .footerContact:hover {
+  border-color: var(--accent);
+}
+.careFooter .footerPolicies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(16px, 2vw, 32px);
+  align-items: center;
+}
+.careFooter .footerPolicies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: #e2e7ee;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+.careFooter .footerPolicies a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.contactDetails,
+.contactDetails a,
+.contactDetails span {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.contactDetails {
+  flex-direction: column;
+  font-style: normal;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.contactDetails svg {
+  margin-top: 2px;
+  width: 17px;
+  height: 17px;
+}
+.careFooter .contactDetails {
+  color: #c1c9d2;
+}
+.careFooter .contactDetails strong {
+  color: white;
+}
+.careFooter .contactDetails svg {
+  color: #ff885e;
+}
+.contactPage .contactDetails a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+}
+.contactPage {
+  max-width: 1140px;
+  margin: 14px auto;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.contactPage h2 {
+  font-size: 26px;
+}
+.contactPage .stack > p {
+  margin: 0;
+}
+.contactPage .stack > h1 + p {
+  font-size: 17px;
+  max-width: 49ch;
+}
+.contactPage .box {
+  padding: clamp(22px, 3vw, 40px);
+  border: 1px solid var(--line);
+  box-shadow: 0 7px 32px #0d192008;
+  gap: 17px;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.suggestions button {
+  padding: 7px 11px;
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 4px;
+}
+.suggestions button:is([aria-pressed="true"], :hover) {
+  color: #fff;
+  background: var(--ink);
+}
+.contactShortcuts {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.contactShortcuts a {
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 610;
+  border-bottom: 1px solid var(--line);
+}
+.contactShortcuts svg {
+  width: 20px;
+  height: 20px;
+}
+.contactShortcuts a :last-child {
+  margin-left: auto;
+  width: 17px;
+}
+.contactShortcuts a:hover {
+  color: var(--rust);
+}
+.orderPolicies {
+  font-size: 13px;
+  gap: 16px;
+}
+
+.carePage {
+  max-width: 1230px;
+  margin: 0 auto;
+}
+.careIntro {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  overflow: hidden;
+  padding-block: 20px 38px;
+  margin-bottom: 38px;
+}
+.careIntro h1 {
+  margin: 14px 0 16px;
+}
+.careIntro p {
+  font-size: clamp(17px, 1.5vw, 20px);
+  max-width: 64ch;
+  margin: 0 0 20px;
+  white-space: pre-line;
+}
+.careIntro .row {
+  gap: 26px;
+}
+.aboutBanner {
+  background: var(--ink);
+  color: white;
+  border-radius: 6px;
+  padding: clamp(28px, 5vw, 74px);
+}
+.aboutBanner img,
+.aboutBanner:before {
+  z-index: -2;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+.aboutBanner:before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 16, 27, 0.97),
+    rgba(8, 16, 27, 0.8) 45%,
+    rgba(8, 16, 27, 0.12)
+  );
+}
+.aboutBanner p {
+  color: #f2f4f6;
+  max-width: 46ch;
+}
+.aboutBanner .under {
+  color: white;
+}
+.careLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 26%);
+  gap: clamp(38px, 6vw, 98px);
+  align-items: start;
+}
+.careLayout nav {
+  border-top: 3px solid var(--ink);
+  margin: 0 0 38px;
+}
+.careLayout nav h2 {
+  font-size: 21px;
+  margin: 20px 0 16px;
+}
+.careLayout nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 540;
+  padding-block: 13px;
+}
+.careLayout nav a[aria-current],
+.careLayout nav a:hover {
+  color: var(--rust);
+}
+.careLayout nav a[aria-current] {
+  font-weight: 750;
+}
+.careLayout nav svg {
+  width: 16px;
+  height: 16px;
+}
+.careBody {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 3px solid var(--accent);
+  background: var(--soft);
+  margin-bottom: 36px;
+}
+.rates > div {
+  padding: 21px clamp(12px, 1.6vw, 23px);
+}
+.rates > div + div {
+  border-left: 1px solid var(--line);
+}
+.rates h2 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+}
+.rates strong {
+  display: block;
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  font-size: clamp(26px, 2.2vw, 34px);
+}
+.rates b {
+  font-size: 14px;
+  font-weight: 610;
+}
+.rates p {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.careText {
+  margin-bottom: 30px;
+  max-width: 78ch;
+}
+.careText h2,
+.careHelp h2 {
+  font-size: clamp(22px, 1.9vw, 27px);
+  letter-spacing: -0.036em;
+  line-height: 1.2;
+  margin: 0;
+}
+.careText p,
+.careHelp p {
+  font-size: 16px;
+  line-height: 1.72;
+  margin: 12px 0 0;
+}
+.careHelp {
+  margin-top: 38px;
+  background: var(--soft);
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 4px;
+}
+.careHelp p {
+  margin-bottom: 15px;
+}
+@media (max-width: 1020px) {
+  .careLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .careLayout aside {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .careLayout nav {
+    margin: 0;
+  }
+  .careLayout nav a {
+    padding-block: 14px;
+  }
+  .careFooter .footergrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .careFooter .footergrid > div:first-child {
+    grid-column: 1/-1;
+  }
+  .guideRail .blockTitle + div {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .careIntro {
+    padding-block: 10px 26px;
+    margin-bottom: 26px;
+  }
+  .careIntro .row {
+    gap: 18px;
+  }
+  .careIntro .row a {
+    font-size: 14px;
+  }
+  .careIntro h1 {
+    font-size: clamp(31px, 8.4vw, 38px);
+  }
+  .aboutBanner {
+    padding: 26px 22px;
+  }
+  .aboutBanner:before {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 16, 27, 0.96),
+      rgba(8, 16, 27, 0.67)
+    );
+  }
+  .rates {
+    grid-template-columns: 1fr;
+    margin-bottom: 30px;
+  }
+  .rates > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1px 6px;
+    padding: 16px 18px;
+  }
+  .rates h2 {
+    margin: 0;
+  }
+  .rates p,
+  .rates b {
+    grid-column: 1/-1;
+  }
+  .rates p {
+    margin-top: 5px;
+  }
+  .rates > div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .contactPage {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 4px;
+  }
+  .contactPage > div:first-child {
+    display: contents;
+  }
+  .contactPage .box {
+    order: 1;
+  }
+  .contactPage .contactShortcuts {
+    order: 2;
+  }
+  .contactPage .note {
+    order: 3;
+  }
+  .contactPage {
+    gap: 16px;
+  }
+  .contactPage .box {
+    padding: 20px 16px;
+  }
+  .careFooter .footergrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .careFooter .base {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .homeShowcase .tabs {
+    gap: 6px 16px;
+  }
+  .homeShowcase .tabs button {
+    font-size: 13px;
+  }
+  .departmentShelf .blockTitle {
+    display: block;
+  }
+  .departmentShelf .blockTitle p {
+    margin: 9px 0 4px;
+    font-size: 14px;
+  }
+  .departmentShelf .blockTitle a {
+    color: var(--rust);
+  }
+  .guideRail {
+    padding-block: 32px;
+  }
+  .guideRail .blockTitle + div {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .guideRail .blockTitle + div > a {
+    padding-top: 16px;
+    border-width: 1px;
+    border-color: #c9d0d9;
+  }
+  .guideRail h3 {
+    font-size: 19px;
+  }
+  .guideRail p {
+    margin: 6px 0 9px;
+  }
+}
+@media print {
+  .careIntro {
+    display: block;
+  }
+  .careLayout aside,
+  .careHelp,
+  .careIntro .row {
+    display: none;
+  }
+  .careLayout {
+    display: block;
+  }
+  .careText {
+    break-inside: avoid;
+  }
+}
+@media (max-width: 740px) {
+  .careFooter .footergrid > div:last-child {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .careFooter .footergrid > div:last-child > b {
+    grid-column: 1/-1;
+  }
+}

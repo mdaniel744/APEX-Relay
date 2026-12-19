@@ -209,3 +209,34 @@
     min-width: 34px;
   }
 }
+
+.collectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.collectionTitle .brandMark {
+  width: 130px;
+  height: 62px;
+  padding: 7px 12px;
+  border-radius: 4px;
+}
+.collectionTitle .brandMark img {
+  max-width: 106px;
+  max-height: 48px;
+}
+@media (max-width: 620px) {
+  .collectionTitle {
+    gap: 12px;
+  }
+  .collectionTitle .brandMark {
+    width: 98px;
+    height: 48px;
+    padding: 6px;
+  }
+  .collectionTitle .brandMark img {
+    max-width: 86px;
+    max-height: 36px;
+  }
+}

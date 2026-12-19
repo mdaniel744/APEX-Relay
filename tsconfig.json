@@ -26,6 +26,8 @@
     "lib/**/*.ts",
     "scripts/**/*.ts",
     "tests/**/*.ts",
+    ".next-search/types/**/*.ts",
+    ".next-search/dev/types/**/*.ts",
     ".next-payments/types/**/*.ts",
     ".next-payments/dev/types/**/*.ts"
   ],

@@ -304,7 +304,7 @@ export function reconcileEvent(s: State, event: Stripe.Event) {
         : data.status !== "complete" || !intent)
     )
       throw Error("Invalid expiration or payment failure.");
-    move(s.products, o.totals.usage, 1);
+    if (!o.ecomStoreId) move(s.products, o.totals.usage, 1);
     delete s.backup;
     delete o.pendingIntent;
     o.state = expired ? "Expired" : "Failed";

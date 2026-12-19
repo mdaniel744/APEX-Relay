@@ -78,16 +78,67 @@ try {
         [...store.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map((m) => m[1]),
       ),
     ];
-  for (const href of links)
-    assert((await fetch(base + href)).ok, "Broken " + href);
+  for (const href of links) {
+    const response = await fetch(base + href);
+    assert(response.ok, "Broken " + href);
+    await response.arrayBuffer();
+  }
   console.log(
     "Home links, SSR variant, JSON-LD, sitemap and private feed protection passed.",
     links.length,
     "links",
   );
   await stranger("dashboard", {}, 403);
+  await stranger("ecom-sync", {}, 403);
+  const mapped = await fetch(
+    base + "/products/bell-racing-k1-sport-sa2025-ar-019-02",
+    { redirect: "manual" },
+  );
+  assert.equal(mapped.status, 308);
+  assert.equal(
+    new URL(mapped.headers.get("location"), base).pathname +
+      new URL(mapped.headers.get("location"), base).search,
+    "/products/bell-racing-k1-sport-sa2025?variant=AR-019-02",
+  );
   await staff("login", { code: process.env.APEX_ADMIN_KEY });
+  const details = {
+    company: "Sample store",
+    phone: "+1 (202) 555-0176",
+    email: "contact@example.com",
+    hours: "Weekdays 9 to 5 ET",
+    address: "Test address",
+  };
+  await stranger("business", details, 403);
+  await staff("business", { ...details, email: "bad email" }, 400);
+  await staff("business", details);
+  assert.deepEqual((await staff("dashboard")).business, details);
+  for (const path of ["/", "/contact"]) {
+    const html = await (await fetch(base + path)).text();
+    assert(html.includes('href="tel:+12025550176"'));
+    assert(html.includes('href="mailto:contact@example.com"'));
+    assert(html.includes(details.address) && html.includes(details.hours));
+  }
+  await staff("business", { ...details, email: "", phone: "" });
+  const updated = await (await fetch(base + "/contact")).text();
+  assert(
+    !updated.includes('href="mailto:contact@example.com"') &&
+      !updated.includes('href="tel:+12025550176"'),
+  );
+  await staff("policy", {
+    page: "shipping",
+    text: "Updated delivery terms.\n\nTracking details\nTrack your order.",
+  });
+  const edited = await (await fetch(base + "/shipping")).text();
+  assert(
+    edited.includes("Updated delivery terms.") &&
+      edited.includes("<h2>Tracking details</h2>") &&
+      edited.includes("$12.95"),
+  );
+  console.log("Contact updates, hidden fields and editable policies passed.");
   const catalog = (await staff("dashboard")).products;
+  const imported = catalog.filter((p) => p.sourceModel);
+  assert.equal(imported.length, 91);
+  assert.equal(new Set(imported.map((p) => p.brand)).size, 23);
   const stock = async () =>
     (await staff("dashboard")).products
       .find((p) => p.slug === "lean")
@@ -204,6 +255,20 @@ try {
     await customer("resume", { id: result.id }, 400);
     await customer("cancel", { id: result.id });
   }
+  const buyer = client();
+  await buyer("session");
+  const gear = imported.find((p) => p.slug === "bell-racing-k1-sport-sa2025");
+  const option = gear.variants.find((v) => v.stock);
+  const testOrder = await buyer("checkout", {
+    ...order,
+    lines: [{ id: option.id, qty: 1 }],
+    key: randomUUID(),
+    total: gear.price,
+  });
+  assert.equal(testOrder.state, "Pending");
+  assert.equal(testOrder.total, 59995);
+  console.log("Imported Bell Racing K1 Sport checkout passed.");
+  await buyer("cancel", { id: testOrder.id });
   const slugs = new Set(),
     ids = new Set();
   for (const p of catalog.filter((p) => p.status === "Published")) {
@@ -213,7 +278,10 @@ try {
     assert(page.ok, p.slug);
     const html = await page.text();
     const image = html.match(/<img[^>]+src="(\/[^"]+\.webp)[^"]*"/i)?.[1];
-    assert(image && (await fetch(base + image)).ok, p.slug + " image");
+    assert(image, p.slug + " image");
+    const response = await fetch(base + image);
+    assert(response.ok, p.slug + " image");
+    await response.arrayBuffer();
     for (const v of p.variants) {
       assert(!ids.has(v.id));
       ids.add(v.id);
@@ -230,7 +298,6 @@ try {
   console.error(e);
   process.exitCode = 1;
 } finally {
-  server.closeAllConnections();
   server.close();
   await app.close();
 }

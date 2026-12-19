@@ -1,0 +1,3177 @@
+[
+  {
+    "slug": "alpinestars-supertech-ultra-racing-suit",
+    "brand": "Alpinestars",
+    "model": "Supertech Ultra Racing Suit",
+    "color": "Afterglow / Black",
+    "price": 299995,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-001-01",
+        "size": "56",
+        "sourceSku": "AS 3350227-8091-56"
+      }
+    ],
+    "photo": 45,
+    "source": "https://www.hmsmotorsport.com/products/alpinestars-supertech-ultra-suit-fia-8856-2018-sfi-3-4a",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/8091_6508ff66-3603-4841-afa6-b40448310b30.png?v=1796420416"
+  },
+  {
+    "slug": "alpinestars-stella-gp-pro-v3-womens-racing-suit",
+    "brand": "Alpinestars",
+    "model": "Stella GP Pro V3 Women's Racing Suit",
+    "color": "Black / Asphalt",
+    "price": 129995,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-002-01",
+        "size": "38",
+        "sourceSku": "AS 3360227-1120-38"
+      },
+      {
+        "sku": "AR-002-02",
+        "size": "40",
+        "sourceSku": "AS 3360227-1120-40"
+      },
+      {
+        "sku": "AR-002-03",
+        "size": "42",
+        "sourceSku": "AS 3360227-1120-42"
+      },
+      {
+        "sku": "AR-002-04",
+        "size": "44",
+        "sourceSku": "AS 3360227-1120-44"
+      },
+      {
+        "sku": "AR-002-05",
+        "size": "46",
+        "sourceSku": "AS 3360227-1120-46"
+      },
+      {
+        "sku": "AR-002-06",
+        "size": "48",
+        "sourceSku": "AS 3360227-1120-48"
+      }
+    ],
+    "photo": 46,
+    "source": "https://www.hmsmotorsport.com/products/alpinestars-stella-gp-pro-comp-v3-suit-fia-sfi",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1120.png?v=1796418951"
+  },
+  {
+    "slug": "alpinestars-tech-1-zx-v4-racing-gloves",
+    "brand": "Alpinestars",
+    "model": "Tech-1 ZX V4 Racing Gloves",
+    "color": "Black / Blue",
+    "price": 27995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-003-01",
+        "size": "S",
+        "sourceSku": "AS 3550224-17-SM"
+      },
+      {
+        "sku": "AR-003-02",
+        "size": "M",
+        "sourceSku": "AS 3550224-17-MD"
+      },
+      {
+        "sku": "AR-003-03",
+        "size": "L",
+        "sourceSku": "AS 3550224-17-LG"
+      },
+      {
+        "sku": "AR-003-04",
+        "size": "XL",
+        "sourceSku": "AS 3550224-17-XL"
+      },
+      {
+        "sku": "AR-003-05",
+        "size": "2XL",
+        "sourceSku": "AS 3550224-17-2XL"
+      }
+    ],
+    "photo": 47,
+    "source": "https://www.hmsmotorsport.com/products/astars-tech-1-zx-v4-gloves-sfi-3-3-5-fia-8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-Tech1-ZX4-Glove-Black-Blue.jpg?v=1755736259"
+  },
+  {
+    "slug": "alpinestars-tech-1-start-v3-racing-gloves",
+    "brand": "Alpinestars",
+    "model": "Tech-1 Start V3 Racing Gloves",
+    "color": "Red / Black",
+    "price": 11995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-004-01",
+        "size": "M",
+        "sourceSku": "AS 3551623-30-M"
+      },
+      {
+        "sku": "AR-004-02",
+        "size": "XL",
+        "sourceSku": "AS 3551623-30-XL"
+      }
+    ],
+    "photo": 48,
+    "source": "https://www.hmsmotorsport.com/products/astars-tech-1-start-v3-gloves-sfi-3-3-5-fia-8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-Glove-Start-V4-Black-Red.jpg?v=1760976106"
+  },
+  {
+    "slug": "alpinestars-sp-plus-racing-shoes",
+    "brand": "Alpinestars",
+    "model": "SP+ Racing Shoes",
+    "color": "Black / Yellow",
+    "price": 28995,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-005-01",
+        "size": "5",
+        "sourceSku": "AS 2710823-155-5"
+      },
+      {
+        "sku": "AR-005-02",
+        "size": "6",
+        "sourceSku": "AS 2710823-155-6"
+      },
+      {
+        "sku": "AR-005-03",
+        "size": "7",
+        "sourceSku": "AS 2710823-155-7"
+      },
+      {
+        "sku": "AR-005-04",
+        "size": "7.5",
+        "sourceSku": "AS 2710823-155-7.5"
+      },
+      {
+        "sku": "AR-005-05",
+        "size": "8",
+        "sourceSku": "AS 2710823-155-8"
+      },
+      {
+        "sku": "AR-005-06",
+        "size": "8.5",
+        "sourceSku": "AS 2710823-155-8.5"
+      },
+      {
+        "sku": "AR-005-07",
+        "size": "9",
+        "sourceSku": "AS 2710823-155-9"
+      },
+      {
+        "sku": "AR-005-08",
+        "size": "9.5",
+        "sourceSku": "AS 2710823-155-9.5"
+      },
+      {
+        "sku": "AR-005-09",
+        "size": "10",
+        "sourceSku": "AS 2710823-155-10"
+      },
+      {
+        "sku": "AR-005-10",
+        "size": "10.5",
+        "sourceSku": "AS 2710823-155-10.5"
+      },
+      {
+        "sku": "AR-005-11",
+        "size": "11",
+        "sourceSku": "AS 2710823-155-11"
+      },
+      {
+        "sku": "AR-005-12",
+        "size": "12",
+        "sourceSku": "AS 2710823-155-12"
+      },
+      {
+        "sku": "AR-005-13",
+        "size": "13",
+        "sourceSku": "AS 2710823-155-13"
+      }
+    ],
+    "photo": 49,
+    "source": "https://www.hmsmotorsport.com/products/astars-sp-shoes-sfi-3-3-5-fia-8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-SP-Plus-Shoe-SFI-Black-Yellow.jpg?v=1757337963"
+  },
+  {
+    "slug": "alpinestars-zx-evo-v3-long-sleeve-base-layer-top",
+    "brand": "Alpinestars",
+    "model": "ZX Evo V3 Long Sleeve Base Layer Top",
+    "color": "White",
+    "price": 24995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-006-01",
+        "size": "XS/S",
+        "sourceSku": "AS 4750325-20-XS/S"
+      },
+      {
+        "sku": "AR-006-02",
+        "size": "M/L",
+        "sourceSku": "AS 4750325-20-M/L"
+      },
+      {
+        "sku": "AR-006-03",
+        "size": "XL/2XL",
+        "sourceSku": "AS 4750325-20-2XL"
+      }
+    ],
+    "photo": 50,
+    "source": "https://www.hmsmotorsport.com/products/astars-zx-top-evo-v3-long-sleeve-sfi-3-3-fia-8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1543_AS-ZX-EVO-TOP-WHITE-FRONT_2600.jpg?v=1757616567"
+  },
+  {
+    "slug": "alpinestars-kmx-9-v3-karting-suit",
+    "brand": "Alpinestars",
+    "model": "KMX-9 V3 Karting Suit",
+    "color": "Black / Red / White",
+    "price": 34495,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-007-01",
+        "size": "40",
+        "sourceSku": "AS 3356024-132-40"
+      },
+      {
+        "sku": "AR-007-02",
+        "size": "42",
+        "sourceSku": "AS 3356024-132-42"
+      },
+      {
+        "sku": "AR-007-03",
+        "size": "44",
+        "sourceSku": "AS 3356024-132-44"
+      },
+      {
+        "sku": "AR-007-04",
+        "size": "46",
+        "sourceSku": "AS 3356024-132-46"
+      },
+      {
+        "sku": "AR-007-05",
+        "size": "48",
+        "sourceSku": "AS 3356024-132-48"
+      },
+      {
+        "sku": "AR-007-06",
+        "size": "50",
+        "sourceSku": "AS 3356024-132-50"
+      },
+      {
+        "sku": "AR-007-07",
+        "size": "52",
+        "sourceSku": "AS 3356024-132-52"
+      },
+      {
+        "sku": "AR-007-08",
+        "size": "54",
+        "sourceSku": "AS 3356024-132-54"
+      },
+      {
+        "sku": "AR-007-09",
+        "size": "56",
+        "sourceSku": "AS 3356024-132-56"
+      },
+      {
+        "sku": "AR-007-10",
+        "size": "58",
+        "sourceSku": "AS 3356024-132-58"
+      },
+      {
+        "sku": "AR-007-11",
+        "size": "60",
+        "sourceSku": "AS 3356024-132-60"
+      }
+    ],
+    "photo": 51,
+    "source": "https://www.hmsmotorsport.com/products/astars-kmx-9-v3-kart-suit-fia-8877-2022",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-KMX-9-V3-V6-Black-White-Red.jpg?v=1755552854"
+  },
+  {
+    "slug": "alpinestars-tech-1-kx-v3-karting-shoes",
+    "brand": "Alpinestars",
+    "model": "Tech-1 KX V3 Karting Shoes",
+    "color": "Black / White / Red",
+    "price": 21995,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-008-01",
+        "size": "5",
+        "sourceSku": "AS 2712124-123-5"
+      },
+      {
+        "sku": "AR-008-02",
+        "size": "6",
+        "sourceSku": "AS 2712124-123-6"
+      },
+      {
+        "sku": "AR-008-03",
+        "size": "7",
+        "sourceSku": "AS 2712124-123-7"
+      },
+      {
+        "sku": "AR-008-04",
+        "size": "7.5",
+        "sourceSku": "AS 2712124-123-7.5"
+      },
+      {
+        "sku": "AR-008-05",
+        "size": "8",
+        "sourceSku": "AS 2712124-123-8"
+      },
+      {
+        "sku": "AR-008-06",
+        "size": "8.5",
+        "sourceSku": "AS 2712124-123-8.5"
+      },
+      {
+        "sku": "AR-008-07",
+        "size": "9",
+        "sourceSku": "AS 2712124-123-9"
+      },
+      {
+        "sku": "AR-008-08",
+        "size": "9.5",
+        "sourceSku": "AS 2712124-123-9.5"
+      },
+      {
+        "sku": "AR-008-09",
+        "size": "10",
+        "sourceSku": "AS 2712124-123-10"
+      },
+      {
+        "sku": "AR-008-10",
+        "size": "10.5",
+        "sourceSku": "AS 2712124-123-10.5"
+      },
+      {
+        "sku": "AR-008-11",
+        "size": "11",
+        "sourceSku": "AS 2712124-123-11"
+      },
+      {
+        "sku": "AR-008-12",
+        "size": "12",
+        "sourceSku": "AS 2712124-123-12"
+      },
+      {
+        "sku": "AR-008-13",
+        "size": "13",
+        "sourceSku": "AS 2712124-123-13"
+      }
+    ],
+    "photo": 52,
+    "source": "https://www.hmsmotorsport.com/products/astars-tech-1-kx-v3-karting-shoe-fia",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-Tech-1-KX-V3-BlackRed.jpg?v=1760733916"
+  },
+  {
+    "slug": "alpinestars-youth-kmx-9-v3-graphic-3-karting-suit",
+    "brand": "Alpinestars",
+    "model": "Youth KMX-9 V3 Graphic 3 Karting Suit",
+    "color": "Black / Red",
+    "price": 32995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-009-01",
+        "size": "EU 120 / US 6",
+        "sourceSku": "AS 3356524-1030-120"
+      },
+      {
+        "sku": "AR-009-02",
+        "size": "EU 130 / US 7-8",
+        "sourceSku": "AS 3356524-1030-130"
+      },
+      {
+        "sku": "AR-009-03",
+        "size": "EU 140 / US 9-10",
+        "sourceSku": "AS 3356524-1030-140"
+      },
+      {
+        "sku": "AR-009-04",
+        "size": "EU 150 / US 11-12",
+        "sourceSku": "AS 3356524-1030-150"
+      }
+    ],
+    "photo": 53,
+    "source": "https://www.hmsmotorsport.com/products/astars-kmx-9-v3-youth-karting-suite-graphic-3-fia-8877-2022-grade-1",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-KMX-9-V3-Youth-Black-Red.jpg?v=1755723646"
+  },
+  {
+    "slug": "alpinestars-tech-1-k-race-v2-pure-karting-gloves",
+    "brand": "Alpinestars",
+    "model": "Tech-1 K Race V2 Pure Karting Gloves",
+    "color": "Gray / Red",
+    "price": 5995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-010-01",
+        "size": "2XL",
+        "sourceSku": "AS 3550625-9152-2XL"
+      }
+    ],
+    "photo": 54,
+    "source": "https://www.hmsmotorsport.com/products/tech-1k-race-v2-pure-karting-gloves",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Alpinestars-Tech-1-K-Race-V2-Pure-Gray.jpg?v=1761143226"
+  },
+  {
+    "slug": "alpinestars-tech-1-race-v4-gloves",
+    "brand": "Alpinestars",
+    "model": "Tech-1 Race V4 Gloves",
+    "color": "Black Tar Gray",
+    "price": 18495,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-011-01",
+        "size": "S"
+      },
+      {
+        "sku": "AR-011-02",
+        "size": "M"
+      },
+      {
+        "sku": "AR-011-03",
+        "size": "L"
+      },
+      {
+        "sku": "AR-011-04",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-011-05",
+        "size": "2XL"
+      }
+    ],
+    "photo": 55,
+    "source": "https://www.alpinestars.com/collections/auto/products/tech-1-race-v4-gloves",
+    "photoSource": "https://www.alpinestars.com/cdn/shop/files/3552024-1169-fr_tech-1-race--v4-gloves-fia_sfi_b38096d6-1908-400e-ab1a-d2a4b854a0e1.png?v=1783759241"
+  },
+  {
+    "slug": "arai-gpv-r-full-face-helmet",
+    "brand": "Arai",
+    "model": "GPV-R Full-Face Helmet",
+    "color": "White",
+    "price": 119995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-012-01",
+        "size": "54",
+        "sourceSku": "AR GPV XS"
+      },
+      {
+        "sku": "AR-012-02",
+        "size": "55",
+        "sourceSku": "AR GPV S"
+      },
+      {
+        "sku": "AR-012-03",
+        "size": "57",
+        "sourceSku": "AR GPV M"
+      },
+      {
+        "sku": "AR-012-04",
+        "size": "59",
+        "sourceSku": "AR GPV L"
+      },
+      {
+        "sku": "AR-012-05",
+        "size": "61",
+        "sourceSku": "AR GPV XL"
+      }
+    ],
+    "photo": 56,
+    "source": "https://www.hmsmotorsport.com/products/arai-gpv-r-helmet-white-sa-2025",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Arai-GPV-R.jpg?v=1785270234"
+  },
+  {
+    "slug": "arai-gp-j3-open-face-helmet",
+    "brand": "Arai",
+    "model": "GP-J3 Open-Face Helmet",
+    "color": "White",
+    "price": 68995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-013-01",
+        "size": "63",
+        "sourceSku": "AR GPJ WHT XXL"
+      }
+    ],
+    "photo": 57,
+    "source": "https://www.hmsmotorsport.com/products/arai-gp-j3-helmet",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/394_gp_j3_white_b.jpg?v=1761157581"
+  },
+  {
+    "slug": "arai-sk-6-karting-helmet",
+    "brand": "Arai",
+    "model": "SK-6 Karting Helmet",
+    "color": "White",
+    "price": 67995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-014-01",
+        "size": "55",
+        "sourceSku": "AR SK6 S"
+      }
+    ],
+    "photo": 58,
+    "source": "https://www.hmsmotorsport.com/products/arai-sk-6-kart-helmet",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/401_sk_6_white_p.jpg?v=1761154306"
+  },
+  {
+    "slug": "arai-skv-r-karting-helmet",
+    "brand": "Arai",
+    "model": "SKV-R Karting Helmet",
+    "color": "White",
+    "price": 84995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-015-01",
+        "size": "54",
+        "sourceSku": "AR SKV XS"
+      },
+      {
+        "sku": "AR-015-02",
+        "size": "55",
+        "sourceSku": "AR SKV S"
+      },
+      {
+        "sku": "AR-015-03",
+        "size": "57",
+        "sourceSku": "AR SKV M"
+      },
+      {
+        "sku": "AR-015-04",
+        "size": "59",
+        "sourceSku": "AR SKV L"
+      },
+      {
+        "sku": "AR-015-05",
+        "size": "61",
+        "sourceSku": "AR SKV XL"
+      }
+    ],
+    "photo": 59,
+    "source": "https://www.hmsmotorsport.com/products/arai-skv-r-helmet-white-k-2025",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Arai-SKV-R.jpg?v=1785427877"
+  },
+  {
+    "slug": "arai-gpv-r-and-skv-r-replacement-visor",
+    "brand": "Arai",
+    "model": "GPV-R and SKV-R Replacement Visor",
+    "color": "Clear",
+    "price": 9895,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-016-01",
+        "size": "One",
+        "sourceSku": "AR 01-1641"
+      }
+    ],
+    "photo": 60,
+    "source": "https://www.hmsmotorsport.com/products/arai-gpv-r-visor",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Arai-GPV-R-Clear.jpg?v=1785424540"
+  },
+  {
+    "slug": "arai-ck-6-cheek-pads",
+    "brand": "Arai",
+    "model": "CK-6 Cheek Pads",
+    "color": "Navy",
+    "price": 3795,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-017-01",
+        "size": "15mm",
+        "sourceSku": "AR 05-4192"
+      },
+      {
+        "sku": "AR-017-02",
+        "size": "20mm",
+        "sourceSku": "AR 05-4193"
+      },
+      {
+        "sku": "AR-017-03",
+        "size": "25mm",
+        "sourceSku": "AR 05-4194"
+      },
+      {
+        "sku": "AR-017-04",
+        "size": "30mm",
+        "sourceSku": "AR 05-4195"
+      },
+      {
+        "sku": "AR-017-05",
+        "size": "35mm",
+        "sourceSku": "AR 05-4196"
+      },
+      {
+        "sku": "AR-017-06",
+        "size": "40mm",
+        "sourceSku": "AR 05-4197"
+      }
+    ],
+    "photo": 61,
+    "source": "https://www.hmsmotorsport.com/products/arai-ck-6-cheekpads",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/367_CK-6-Cheekpads.jpg?v=1761156902"
+  },
+  {
+    "slug": "bell-racing-mag-sa2025",
+    "brand": "Bell Racing",
+    "model": "MAG SA2025",
+    "color": "Matte Black",
+    "price": 39995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-018-01",
+        "size": "57-58"
+      },
+      {
+        "sku": "AR-018-02",
+        "size": "58-59"
+      },
+      {
+        "sku": "AR-018-03",
+        "size": "60-61"
+      },
+      {
+        "sku": "AR-018-04",
+        "size": "61-61+"
+      },
+      {
+        "sku": "AR-018-05",
+        "size": "63-64"
+      },
+      {
+        "sku": "AR-018-06",
+        "size": "65-66"
+      },
+      {
+        "sku": "AR-018-07",
+        "size": "67-68"
+      }
+    ],
+    "photo": 62,
+    "source": "https://www.us.bellracing.com/p/mag-sa2025/",
+    "photoSource": "https://competitionmotorsport.com/cdn/shop/files/bell-mag-sport-matte-black-left-side-profile-image_1280x.jpg?v=1769109822"
+  },
+  {
+    "slug": "bell-racing-k1-sport-sa2025",
+    "brand": "Bell Racing",
+    "model": "K1 Sport SA2025",
+    "color": "White",
+    "price": 59995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-019-01",
+        "size": "54-55"
+      },
+      {
+        "sku": "AR-019-02",
+        "size": "55-56"
+      },
+      {
+        "sku": "AR-019-03",
+        "size": "57-58"
+      },
+      {
+        "sku": "AR-019-04",
+        "size": "58-59"
+      },
+      {
+        "sku": "AR-019-05",
+        "size": "60-61"
+      },
+      {
+        "sku": "AR-019-06",
+        "size": "61-61+"
+      }
+    ],
+    "photo": 63,
+    "source": "https://www.us.bellracing.com/p/k1-sport/",
+    "photoSource": "https://competitionmotorsport.com/cdn/shop/files/bell-k1-sport-white-front-right-angle-image_1280x.jpg?v=1769105025"
+  },
+  {
+    "slug": "bell-racing-m8-sport-sa2025",
+    "brand": "Bell Racing",
+    "model": "M8 Sport SA2025",
+    "color": "White",
+    "price": 49995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-020-01",
+        "size": "54-55"
+      },
+      {
+        "sku": "AR-020-02",
+        "size": "55-56"
+      },
+      {
+        "sku": "AR-020-03",
+        "size": "57-58"
+      },
+      {
+        "sku": "AR-020-04",
+        "size": "58-59"
+      },
+      {
+        "sku": "AR-020-05",
+        "size": "60-61"
+      },
+      {
+        "sku": "AR-020-06",
+        "size": "61-61+"
+      },
+      {
+        "sku": "AR-020-07",
+        "size": "63-64"
+      },
+      {
+        "sku": "AR-020-08",
+        "size": "65-66"
+      },
+      {
+        "sku": "AR-020-09",
+        "size": "67-68"
+      }
+    ],
+    "photo": 64,
+    "source": "https://www.us.bellracing.com/p/m8-sport/",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0647/9242/8763/files/bell-m8-sport-white-front-angle-image.jpg?v=1769106694"
+  },
+  {
+    "slug": "bell-racing-xd7-ultra-sa2025",
+    "brand": "Bell Racing",
+    "model": "XD7 Ultra SA2025",
+    "color": "Black Carbon",
+    "price": 149995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-021-01",
+        "size": "57-"
+      },
+      {
+        "sku": "AR-021-02",
+        "size": "57"
+      },
+      {
+        "sku": "AR-021-03",
+        "size": "58"
+      },
+      {
+        "sku": "AR-021-04",
+        "size": "59"
+      },
+      {
+        "sku": "AR-021-05",
+        "size": "59+"
+      },
+      {
+        "sku": "AR-021-06",
+        "size": "60"
+      },
+      {
+        "sku": "AR-021-07",
+        "size": "61"
+      },
+      {
+        "sku": "AR-021-08",
+        "size": "61+"
+      }
+    ],
+    "photo": 65,
+    "source": "https://www.us.bellracing.com/p/xd7-ultra/",
+    "photoSource": "https://www.fastracer.com/cdn/shop/files/1264001-1264008-bell-xd-7-carbon-extreme-dirt-racing-helmet-snell-fia-left-fast-racer_1400x1400.jpg?v=1756426499"
+  },
+  {
+    "slug": "bell-racing-rs7-pro-sa2025",
+    "brand": "Bell Racing",
+    "model": "RS7 Pro SA2025",
+    "color": "Matte Black",
+    "price": 99995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-022-01",
+        "size": "54"
+      },
+      {
+        "sku": "AR-022-02",
+        "size": "55"
+      },
+      {
+        "sku": "AR-022-03",
+        "size": "56"
+      },
+      {
+        "sku": "AR-022-04",
+        "size": "57"
+      },
+      {
+        "sku": "AR-022-05",
+        "size": "58"
+      },
+      {
+        "sku": "AR-022-06",
+        "size": "59"
+      },
+      {
+        "sku": "AR-022-07",
+        "size": "60"
+      },
+      {
+        "sku": "AR-022-08",
+        "size": "61"
+      },
+      {
+        "sku": "AR-022-09",
+        "size": "61+"
+      }
+    ],
+    "photo": 66,
+    "source": "https://www.us.bellracing.com/p/rs7-pro-sa2025/",
+    "photoSource": "https://competitionmotorsport.com/cdn/shop/files/bell-rs7-pro-matte-black-front-right-image_1280x.jpg?v=1769098490"
+  },
+  {
+    "slug": "bell-racing-rs7-k-karting-helmet",
+    "brand": "Bell Racing",
+    "model": "RS7-K Karting Helmet",
+    "color": "White",
+    "price": 79995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-023-01",
+        "size": "57-58"
+      },
+      {
+        "sku": "AR-023-02",
+        "size": "58-59"
+      },
+      {
+        "sku": "AR-023-03",
+        "size": "60-61"
+      },
+      {
+        "sku": "AR-023-04",
+        "size": "61-61+"
+      }
+    ],
+    "photo": 67,
+    "source": "https://www.us.bellracing.com/p/rs7-k-k2025/",
+    "photoSource": "https://www.fastracer.com/cdn/shop/files/bell-rs7-k-kart-helmet-snell-k2025-fia-8878-white-main-right-fast-racer_1997x1997.jpg?v=1776995402"
+  },
+  {
+    "slug": "bell-racing-rs7-k-stamina-karting-helmet",
+    "brand": "Bell Racing",
+    "model": "RS7-K Stamina Karting Helmet",
+    "color": "Anthracite / Orange",
+    "price": 99995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-024-01",
+        "size": "57-58"
+      },
+      {
+        "sku": "AR-024-02",
+        "size": "58-59"
+      },
+      {
+        "sku": "AR-024-03",
+        "size": "60-61"
+      },
+      {
+        "sku": "AR-024-04",
+        "size": "61-61+"
+      }
+    ],
+    "photo": 68,
+    "source": "https://www.us.bellracing.com/p/rs7-k-stamina-sa2025/",
+    "photoSource": "https://www.us.bellracing.com/wp-content/uploads/sites/13/1310B91-1310B94-RS7-K-PRO-Stamina-Anthracite-Orange-A-1024x1024.jpg"
+  },
+  {
+    "slug": "bell-racing-rs7-k-ultra-karting-helmet",
+    "brand": "Bell Racing",
+    "model": "RS7-K Ultra Karting Helmet",
+    "color": "Black Carbon",
+    "price": 129995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-025-01",
+        "size": "54"
+      },
+      {
+        "sku": "AR-025-02",
+        "size": "55"
+      },
+      {
+        "sku": "AR-025-03",
+        "size": "56"
+      },
+      {
+        "sku": "AR-025-04",
+        "size": "57"
+      },
+      {
+        "sku": "AR-025-05",
+        "size": "58"
+      },
+      {
+        "sku": "AR-025-06",
+        "size": "59"
+      },
+      {
+        "sku": "AR-025-07",
+        "size": "60"
+      },
+      {
+        "sku": "AR-025-08",
+        "size": "61"
+      },
+      {
+        "sku": "AR-025-09",
+        "size": "61+"
+      }
+    ],
+    "photo": 69,
+    "source": "https://www.us.bellracing.com/p/rs7-k-ultra/",
+    "photoSource": "https://www.windingroadracing.com/cdn/shop/files/Bell_RS7K_Ultra_Helmet_2.jpg?v=1761202781&width=2000"
+  },
+  {
+    "slug": "bell-racing-kc7-cmr-karting-helmet",
+    "brand": "Bell Racing",
+    "model": "KC7-CMR Karting Helmet",
+    "color": "White",
+    "price": 65995,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-026-01",
+        "size": "54"
+      },
+      {
+        "sku": "AR-026-02",
+        "size": "55"
+      },
+      {
+        "sku": "AR-026-03",
+        "size": "56"
+      },
+      {
+        "sku": "AR-026-04",
+        "size": "57"
+      },
+      {
+        "sku": "AR-026-05",
+        "size": "58"
+      },
+      {
+        "sku": "AR-026-06",
+        "size": "59"
+      }
+    ],
+    "photo": 70,
+    "source": "https://www.us.bellracing.com/p/kc7-cmr-helmet/",
+    "photoSource": "https://www.saferacer.com/cdn/shop/files/Bell_KC7_Helmet_3.jpg?v=1760897758"
+  },
+  {
+    "slug": "bell-racing-se07-3-mm-clear-dsaf-shield",
+    "brand": "Bell Racing",
+    "model": "SE07 3 mm Clear DSAF Shield",
+    "color": "Clear",
+    "price": 9995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-027-01",
+        "size": "One"
+      }
+    ],
+    "photo": 71,
+    "source": "https://www.us.bellracing.com/p/shield-se07-3mm/",
+    "photoSource": "https://cdn.shopify.com/s/files/1/2044/7631/files/Bell_SE07_3mm_Replacement_Shield_For_HP7_and_RS7_Helmets_Clear_1995x1995.jpg?v=1683545952"
+  },
+  {
+    "slug": "bell-racing-se07-3-mm-blue-mirror-dsaf-shield",
+    "brand": "Bell Racing",
+    "model": "SE07 3 mm Blue Mirror DSAF Shield",
+    "color": "Blue Mirror",
+    "price": 13995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-028-01",
+        "size": "One"
+      }
+    ],
+    "photo": 72,
+    "source": "https://www.us.bellracing.com/p/shield-se07-3mm/",
+    "photoSource": "https://www.fastracer.com/cdn/shop/files/Bell_SE07_3mm_Replacement_Shield_For_HP7_and_RS7_Helmets_Blue-Mirror.jpg?crop=center&height=2000&v=1737217789&width=2000"
+  },
+  {
+    "slug": "bell-racing-air-intake-central-kit",
+    "brand": "Bell Racing",
+    "model": "Air Intake Central Kit",
+    "color": "Clear",
+    "price": 4995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-029-01",
+        "size": "One"
+      }
+    ],
+    "photo": 73,
+    "source": "https://www.us.bellracing.com/p/air-intake-central-kit/",
+    "photoSource": "https://www.saferacer.com/cdn/shop/products/2060041_2.jpg?v=1672236997"
+  },
+  {
+    "slug": "bell-racing-mag-and-mag-rally-pivot-kit",
+    "brand": "Bell Racing",
+    "model": "MAG and MAG Rally Pivot Kit",
+    "color": "Black",
+    "price": 2995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-030-01",
+        "size": "One"
+      }
+    ],
+    "photo": 74,
+    "source": "https://www.us.bellracing.com/p/pivot-kit-mag-mag-rally/",
+    "photoSource": "https://www.fastracer.com/cdn/shop/files/2020213-bell-pivot-kit-for-bell-mag-and-mag-rally-helmets-fast-racer_1995x1995.jpg?v=1755614708"
+  },
+  {
+    "slug": "bison-bright-future-thor-2-motorcycle-racing-suit",
+    "brand": "Bison",
+    "model": "Bright Future Thor.2 Motorcycle Racing Suit",
+    "color": "Black / Fluorescent Yellow",
+    "price": 160000,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-031-01",
+        "size": "36",
+        "sourceSku": "B-1693-T"
+      },
+      {
+        "sku": "AR-031-02",
+        "size": "38",
+        "sourceSku": "B-1564-T"
+      },
+      {
+        "sku": "AR-031-03",
+        "size": "40",
+        "sourceSku": "B-1565-T"
+      },
+      {
+        "sku": "AR-031-04",
+        "size": "42",
+        "sourceSku": "B-1566-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-031-05",
+        "size": "44",
+        "sourceSku": "B-1567-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-031-06",
+        "size": "46",
+        "sourceSku": "B-1568-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-031-07",
+        "size": "48",
+        "sourceSku": "B-1569-T"
+      },
+      {
+        "sku": "AR-031-08",
+        "size": "50",
+        "sourceSku": "B-1570-T"
+      },
+      {
+        "sku": "AR-031-09",
+        "size": "52",
+        "sourceSku": "B-1571-T"
+      },
+      {
+        "sku": "AR-031-10",
+        "size": "54",
+        "sourceSku": "B-1572-T"
+      },
+      {
+        "sku": "AR-031-11",
+        "size": "56",
+        "sourceSku": "B-1573-T"
+      },
+      {
+        "sku": "AR-031-12",
+        "size": "58",
+        "sourceSku": "B-1574-T"
+      },
+      {
+        "sku": "AR-031-13",
+        "size": "60",
+        "sourceSku": "B-1575-T"
+      }
+    ],
+    "photo": 75,
+    "source": "https://bisontrack.com/products/bison-bright-future-colorway-motorcycle-racing-suits",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/Untitled_design_c5b65782-992e-4ca3-983c-2cdb1b8605f5.png?v=1763584911"
+  },
+  {
+    "slug": "bison-bright-future-thor-1-motorcycle-racing-suit",
+    "brand": "Bison",
+    "model": "Bright Future Thor.1 Motorcycle Racing Suit",
+    "color": "Black / Fluorescent Yellow",
+    "price": 110000,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-032-01",
+        "size": "36",
+        "sourceSku": "B-1692-T"
+      },
+      {
+        "sku": "AR-032-02",
+        "size": "38",
+        "sourceSku": "B-1552-T"
+      },
+      {
+        "sku": "AR-032-03",
+        "size": "40",
+        "sourceSku": "B-1553-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-04",
+        "size": "42",
+        "sourceSku": "B-1554-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-05",
+        "size": "44",
+        "sourceSku": "B-1555-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-06",
+        "size": "46",
+        "sourceSku": "B-1556-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-07",
+        "size": "48",
+        "sourceSku": "B-1557-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-08",
+        "size": "50",
+        "sourceSku": "B-1558-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-09",
+        "size": "52",
+        "sourceSku": "B-1559-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-10",
+        "size": "54",
+        "sourceSku": "B-1560-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-11",
+        "size": "56",
+        "sourceSku": "B-1561-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-12",
+        "size": "58",
+        "sourceSku": "B-1562-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-032-13",
+        "size": "60",
+        "sourceSku": "B-1563-T"
+      }
+    ],
+    "photo": 76,
+    "source": "https://bisontrack.com/products/bison-bright-future-colorway-thor-1-motorcycle-racing-suit",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/Untitled_design_c5b65782-992e-4ca3-983c-2cdb1b8605f5.png?v=1763584911"
+  },
+  {
+    "slug": "bison-maverick-thor-1-motorcycle-racing-suit",
+    "brand": "Bison",
+    "model": "Maverick Thor.1 Motorcycle Racing Suit",
+    "color": "White / Brown / Orange",
+    "price": 110000,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-033-01",
+        "size": "36",
+        "sourceSku": "B-5347-T"
+      },
+      {
+        "sku": "AR-033-02",
+        "size": "38",
+        "sourceSku": "B-5348-T"
+      },
+      {
+        "sku": "AR-033-03",
+        "size": "40",
+        "sourceSku": "B-5349-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-033-04",
+        "size": "42",
+        "sourceSku": "B-5350-T"
+      },
+      {
+        "sku": "AR-033-05",
+        "size": "44",
+        "sourceSku": "B-5351-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-033-06",
+        "size": "46",
+        "sourceSku": "B-5352-T"
+      },
+      {
+        "sku": "AR-033-07",
+        "size": "48",
+        "sourceSku": "B-5353-T"
+      },
+      {
+        "sku": "AR-033-08",
+        "size": "50",
+        "sourceSku": "B-5354-T"
+      },
+      {
+        "sku": "AR-033-09",
+        "size": "52",
+        "sourceSku": "B-5355-T"
+      },
+      {
+        "sku": "AR-033-10",
+        "size": "54",
+        "sourceSku": "B-5356-T"
+      },
+      {
+        "sku": "AR-033-11",
+        "size": "56",
+        "sourceSku": "B-5357-T"
+      },
+      {
+        "sku": "AR-033-12",
+        "size": "58",
+        "sourceSku": "B-5358-T"
+      },
+      {
+        "sku": "AR-033-13",
+        "size": "60",
+        "sourceSku": "B-5359-T"
+      }
+    ],
+    "photo": 77,
+    "source": "https://bisontrack.com/products/bison-maverick-colorway-thor-1-motorcycle-racing-suit",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/bison-suit-thor-1-mav-main.jpg?v=1778094942"
+  },
+  {
+    "slug": "bison-maverick-thor-2-motorcycle-racing-suit",
+    "brand": "Bison",
+    "model": "Maverick Thor.2 Motorcycle Racing Suit",
+    "color": "White / Brown / Orange",
+    "price": 160000,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-034-01",
+        "size": "36",
+        "sourceSku": "B-5360-T"
+      },
+      {
+        "sku": "AR-034-02",
+        "size": "38",
+        "sourceSku": "B-5361-T"
+      },
+      {
+        "sku": "AR-034-03",
+        "size": "40",
+        "sourceSku": "B-5362-T"
+      },
+      {
+        "sku": "AR-034-04",
+        "size": "42",
+        "sourceSku": "B-5363-T"
+      },
+      {
+        "sku": "AR-034-05",
+        "size": "44",
+        "sourceSku": "B-5364-T"
+      },
+      {
+        "sku": "AR-034-06",
+        "size": "46",
+        "sourceSku": "B-5365-T"
+      },
+      {
+        "sku": "AR-034-07",
+        "size": "48",
+        "sourceSku": "B-5366-T"
+      },
+      {
+        "sku": "AR-034-08",
+        "size": "50",
+        "sourceSku": "B-5367-T"
+      },
+      {
+        "sku": "AR-034-09",
+        "size": "52",
+        "sourceSku": "B-5368-T"
+      },
+      {
+        "sku": "AR-034-10",
+        "size": "54",
+        "sourceSku": "B-5369-T"
+      },
+      {
+        "sku": "AR-034-11",
+        "size": "56",
+        "sourceSku": "B-5370-T"
+      },
+      {
+        "sku": "AR-034-12",
+        "size": "58",
+        "sourceSku": "B-5371-T"
+      },
+      {
+        "sku": "AR-034-13",
+        "size": "60",
+        "sourceSku": "B-5372-T"
+      }
+    ],
+    "photo": 78,
+    "source": "https://bisontrack.com/products/bison-maverick-colorway-thor-2-motorcycle-racing-suit",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/bison-suit-thor-2-mav-main.jpg?v=1778094893"
+  },
+  {
+    "slug": "bison-bright-future-thor-1-motorcycle-racing-gloves",
+    "brand": "Bison",
+    "model": "Bright Future Thor.1 Motorcycle Racing Gloves",
+    "color": "Fluorescent Yellow / Black",
+    "price": 20000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-035-01",
+        "size": "S",
+        "sourceSku": "B-1578-T"
+      },
+      {
+        "sku": "AR-035-02",
+        "size": "M",
+        "sourceSku": "B-1579-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-035-03",
+        "size": "L",
+        "sourceSku": "B-1580-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-035-04",
+        "size": "XL",
+        "sourceSku": "B-1581-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-035-05",
+        "size": "2XL",
+        "sourceSku": "B-1582-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-035-06",
+        "size": "3XL",
+        "sourceSku": "B-1583-T"
+      }
+    ],
+    "photo": 79,
+    "source": "https://bisontrack.com/products/bison-bright-future-colorway-motorcycle-racing-gloves",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/products/thor3_x_white.png?v=1679179023"
+  },
+  {
+    "slug": "bison-bright-future-thor-2-motorcycle-racing-gloves",
+    "brand": "Bison",
+    "model": "Bright Future Thor.2 Motorcycle Racing Gloves",
+    "color": "Fluorescent Yellow / Black",
+    "price": 32000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-036-01",
+        "size": "S",
+        "sourceSku": "B-1586-T"
+      },
+      {
+        "sku": "AR-036-02",
+        "size": "M",
+        "sourceSku": "B-1587-T"
+      },
+      {
+        "sku": "AR-036-03",
+        "size": "L",
+        "sourceSku": "B-1588-T"
+      },
+      {
+        "sku": "AR-036-04",
+        "size": "XL",
+        "sourceSku": "B-1589-T"
+      },
+      {
+        "sku": "AR-036-05",
+        "size": "2XL",
+        "sourceSku": "B-1590-T"
+      },
+      {
+        "sku": "AR-036-06",
+        "size": "3XL",
+        "sourceSku": "B-1591-T"
+      }
+    ],
+    "photo": 80,
+    "source": "https://bisontrack.com/collections/bison-ready-to-wear-gloves/products/bison-bright-future-colorway-motorcycle-racing-thor-2-gloves",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/products/thor2_x_white.png?v=1679179023"
+  },
+  {
+    "slug": "bison-bright-future-thor-3-motorcycle-racing-gloves",
+    "brand": "Bison",
+    "model": "Bright Future Thor.3 Motorcycle Racing Gloves",
+    "color": "Fluorescent Yellow / Black",
+    "price": 27000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-037-01",
+        "size": "XXS",
+        "sourceSku": "B-1592-T"
+      },
+      {
+        "sku": "AR-037-02",
+        "size": "XS",
+        "sourceSku": "B-1593-T"
+      },
+      {
+        "sku": "AR-037-03",
+        "size": "S",
+        "sourceSku": "B-1594-T"
+      },
+      {
+        "sku": "AR-037-04",
+        "size": "M",
+        "sourceSku": "B-1595-T"
+      },
+      {
+        "sku": "AR-037-05",
+        "size": "L",
+        "sourceSku": "B-1596-T"
+      },
+      {
+        "sku": "AR-037-06",
+        "size": "XL",
+        "sourceSku": "B-1597-T"
+      },
+      {
+        "sku": "AR-037-07",
+        "size": "2XL",
+        "sourceSku": "B-1598-T"
+      },
+      {
+        "sku": "AR-037-08",
+        "size": "3XL",
+        "sourceSku": "B-1599-T"
+      }
+    ],
+    "photo": 81,
+    "source": "https://bisontrack.com/collections/bison-ready-to-wear-gloves/products/bison-bright-future-colorway-motorcycle-thor-3-racing-gloves",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/products/glove_x_White.png?v=1679179023"
+  },
+  {
+    "slug": "bison-bright-future-thor-4-motorcycle-racing-gloves",
+    "brand": "Bison",
+    "model": "Bright Future Thor.4 Motorcycle Racing Gloves",
+    "color": "Fluorescent Yellow / Black",
+    "price": 27000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-038-01",
+        "size": "S",
+        "sourceSku": "B-2793-T"
+      },
+      {
+        "sku": "AR-038-02",
+        "size": "M",
+        "sourceSku": "B-2794-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-038-03",
+        "size": "L",
+        "sourceSku": "B-2795-T"
+      },
+      {
+        "sku": "AR-038-04",
+        "size": "XL",
+        "sourceSku": "B-2796-T"
+      },
+      {
+        "sku": "AR-038-05",
+        "size": "2XL",
+        "sourceSku": "B-2797-T"
+      },
+      {
+        "sku": "AR-038-06",
+        "size": "3XL",
+        "sourceSku": "B-2798-T"
+      },
+      {
+        "sku": "AR-038-07",
+        "size": "4XL",
+        "sourceSku": "B-2799-T",
+        "unavailable": true
+      }
+    ],
+    "photo": 82,
+    "source": "https://bisontrack.com/collections/bison-ready-to-wear-gloves/products/bison-thor-4-custom-motorcycle-racing-gloves-copy",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/BrightFutureThor.4gloves.png?v=1762468713"
+  },
+  {
+    "slug": "bison-maverick-thor-4-motorcycle-racing-gloves",
+    "brand": "Bison",
+    "model": "Maverick Thor.4 Motorcycle Racing Gloves",
+    "color": "White / Brown / Orange",
+    "price": 27000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-039-01",
+        "size": "S",
+        "sourceSku": "B-5390-T"
+      },
+      {
+        "sku": "AR-039-02",
+        "size": "M",
+        "sourceSku": "B-5391-T"
+      },
+      {
+        "sku": "AR-039-03",
+        "size": "L",
+        "sourceSku": "B-5392-T",
+        "unavailable": true
+      },
+      {
+        "sku": "AR-039-04",
+        "size": "XL",
+        "sourceSku": "B-5393-T"
+      },
+      {
+        "sku": "AR-039-05",
+        "size": "2XL",
+        "sourceSku": "B-5394-T"
+      },
+      {
+        "sku": "AR-039-06",
+        "size": "3XL",
+        "sourceSku": "B-5395-T"
+      },
+      {
+        "sku": "AR-039-07",
+        "size": "4XL",
+        "sourceSku": "B-5396-T"
+      }
+    ],
+    "photo": 83,
+    "source": "https://bisontrack.com/products/bison-maverick-colorway-motorcycle-thor-4-racing-gloves",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0257/6705/1360/files/BISON_THOR4_2048.jpg?v=1794554105"
+  },
+  {
+    "slug": "chicane-mens-gt3-racing-shoes",
+    "brand": "Chicane",
+    "model": "Men's GT3 Racing Shoes",
+    "color": "Blue",
+    "price": 24900,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-040-01",
+        "size": "8",
+        "sourceSku": "CH 120103-401-8-8"
+      },
+      {
+        "sku": "AR-040-02",
+        "size": "8.5",
+        "sourceSku": "CH 120103-401-8-8.5"
+      },
+      {
+        "sku": "AR-040-03",
+        "size": "9",
+        "sourceSku": "CH 120103-401-8-9"
+      },
+      {
+        "sku": "AR-040-04",
+        "size": "9.5",
+        "sourceSku": "CH 120103-401-8-9.5"
+      },
+      {
+        "sku": "AR-040-05",
+        "size": "10",
+        "sourceSku": "CH 120103-401-8-10"
+      },
+      {
+        "sku": "AR-040-06",
+        "size": "10.5",
+        "sourceSku": "CH 120103-401-8-10.5"
+      },
+      {
+        "sku": "AR-040-07",
+        "size": "11",
+        "sourceSku": "CH 120103-401-8-11"
+      },
+      {
+        "sku": "AR-040-08",
+        "size": "11.5",
+        "sourceSku": "CH 120103-401-8-11.5"
+      },
+      {
+        "sku": "AR-040-09",
+        "size": "12",
+        "sourceSku": "CH 120103-401-8-12"
+      },
+      {
+        "sku": "AR-040-10",
+        "size": "13",
+        "sourceSku": "CH 120103-401-8-13"
+      }
+    ],
+    "photo": 84,
+    "source": "https://www.hmsmotorsport.com/products/chicane-racing-mens-gt3-race-shoe",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1504_Chicane-Men-GT3-Angle_2600.jpg?v=1761098729"
+  },
+  {
+    "slug": "chicane-womens-gt3-racing-shoes",
+    "brand": "Chicane",
+    "model": "Women's GT3 Racing Shoes",
+    "color": "Blue",
+    "price": 24900,
+    "system": "US",
+    "variants": [
+      {
+        "sku": "AR-041-01",
+        "size": "7",
+        "sourceSku": "CH 120103-401-13-7"
+      },
+      {
+        "sku": "AR-041-02",
+        "size": "7.5",
+        "sourceSku": "CH 120103-401-13-7.5"
+      },
+      {
+        "sku": "AR-041-03",
+        "size": "8",
+        "sourceSku": "CH 120103-401-13-8"
+      },
+      {
+        "sku": "AR-041-04",
+        "size": "8.5",
+        "sourceSku": "CH 120103-401-13-8.5"
+      },
+      {
+        "sku": "AR-041-05",
+        "size": "9",
+        "sourceSku": "CH 120103-401-13-9"
+      },
+      {
+        "sku": "AR-041-06",
+        "size": "9.5",
+        "sourceSku": "CH 120103-401-13-9.5"
+      },
+      {
+        "sku": "AR-041-07",
+        "size": "10",
+        "sourceSku": "CH 120103-401-13-10"
+      },
+      {
+        "sku": "AR-041-08",
+        "size": "10.5",
+        "sourceSku": "CH 120103-401-13-10.5"
+      },
+      {
+        "sku": "AR-041-09",
+        "size": "11",
+        "sourceSku": "CH 120103-401-13-11"
+      }
+    ],
+    "photo": 85,
+    "source": "https://www.hmsmotorsport.com/products/chicane-racing-womens-gt3-race-shoe",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1499_Speedster-Woman-GT3-Side_2600_8be9bb2e-5907-4dd9-89b3-5273dcba17d6.jpg?v=1761098931"
+  },
+  {
+    "slug": "cobra-imola-pro-fit-fixed-back-seat",
+    "brand": "Cobra",
+    "model": "Imola Pro-Fit Fixed Back Seat",
+    "color": "Black",
+    "price": 102900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-042-01",
+        "size": "Standard",
+        "sourceSku": "C IMPF-S-BKS-GRP"
+      },
+      {
+        "sku": "AR-042-02",
+        "size": "GT (Wide)",
+        "sourceSku": "C IMPF-X-BKS-GRP"
+      }
+    ],
+    "photo": 86,
+    "source": "https://www.hmsmotorsport.com/products/cobra-imola-profit-grp-fia-8855-1999-pro-fit-black-spacer-fabric-all-over",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/327_imola.jpg?v=1757085805"
+  },
+  {
+    "slug": "fly-racing-kinetic-lite-helmet",
+    "brand": "FLY Racing",
+    "model": "Kinetic Lite Helmet",
+    "color": "Matte Black",
+    "price": 12995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-043-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-043-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-043-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-043-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-043-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-043-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 87,
+    "source": "https://www.flyracing.com/kinetic-lite-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/31270/117011/2c75-62435ffe5453b__24775.1764892549.png?c=1"
+  },
+  {
+    "slug": "fly-racing-kinetic-verdict-helmet",
+    "brand": "FLY Racing",
+    "model": "Kinetic Verdict Helmet",
+    "color": "Gray / Black",
+    "price": 16995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-044-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-044-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-044-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-044-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-044-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-044-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 88,
+    "source": "https://www.flyracing.com/kinetic-verdict-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/29788/115042/559a-67a6875d9d1ba__27421.1792349419.png?c=1"
+  },
+  {
+    "slug": "fly-racing-kinetic-verdict-kryptek-helmet",
+    "brand": "FLY Racing",
+    "model": "Kinetic Verdict Kryptek Helmet",
+    "color": "Black / Grey",
+    "price": 17995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-045-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-045-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-045-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-045-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-045-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-045-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 89,
+    "source": "https://www.flyracing.com/kinetic-verdict-kryptek-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/29786/115034/a65d-67a687bc9ad88__80887.1751911665.png?c=1"
+  },
+  {
+    "slug": "fly-racing-formula-cp-solid-helmet",
+    "brand": "FLY Racing",
+    "model": "Formula CP Solid Helmet",
+    "color": "Matte Black",
+    "price": 26995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-046-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-046-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-046-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-046-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-046-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-046-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 90,
+    "source": "https://www.flyracing.com/formula-cp-solid-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/272/919/73-0025-0-Helmet-Formula-CP-Solid-2022__75539.1762214764.jpg?c=1"
+  },
+  {
+    "slug": "fly-racing-formula-cc-glide-helmet",
+    "brand": "FLY Racing",
+    "model": "Formula CC Glide Helmet",
+    "color": "Gray / Black",
+    "price": 54995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-047-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-047-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-047-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-047-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-047-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-047-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 91,
+    "source": "https://www.flyracing.com/formula-cc-glide-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/30574/116470/e263-67d31addab0ad__56815.1784672942.png?c=1"
+  },
+  {
+    "slug": "fly-racing-formula-s-carbon-helmet",
+    "brand": "FLY Racing",
+    "model": "Formula S Carbon Helmet",
+    "color": "White",
+    "price": 84995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-048-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-048-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-048-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-048-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-048-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-048-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 92,
+    "source": "https://www.flyracing.com/formula-s-carbon-helmet-2024/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/28074/110201/e7d2-6a9b24953c7f6__23522.1789153364.png?c=1"
+  },
+  {
+    "slug": "fly-racing-formula-s-carbon-protocol-helmet",
+    "brand": "FLY Racing",
+    "model": "Formula S Carbon Protocol Helmet",
+    "color": "Black / Blue",
+    "price": 84995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-049-01",
+        "size": "XS"
+      },
+      {
+        "sku": "AR-049-02",
+        "size": "S"
+      },
+      {
+        "sku": "AR-049-03",
+        "size": "M"
+      },
+      {
+        "sku": "AR-049-04",
+        "size": "L"
+      },
+      {
+        "sku": "AR-049-05",
+        "size": "XL"
+      },
+      {
+        "sku": "AR-049-06",
+        "size": "2XL"
+      }
+    ],
+    "photo": 93,
+    "source": "https://www.flyracing.com/formula-s-carbon-protocol-helmet/",
+    "photoSource": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/25871/104388/eb96-6a9b22cf52dde__07430.1789153435.png?c=1"
+  },
+  {
+    "slug": "g-force-rookie-youth-full-face-helmet",
+    "brand": "G-Force",
+    "model": "Rookie Youth Full-Face Helmet",
+    "color": "Black",
+    "price": 24900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-050-01",
+        "size": "One",
+        "sourceSku": "GF 3419BK"
+      }
+    ],
+    "photo": 94,
+    "source": "https://www.hmsmotorsport.com/products/gforce-racing-gear-rookie-helmet-sfi-24-1",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1395_G-Force-Rookie-black_2600.jpg?v=1761522166"
+  },
+  {
+    "slug": "hans-iii-quick-click",
+    "brand": "HANS",
+    "model": "HANS III Quick Click",
+    "color": "Black",
+    "price": 40395,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-051-01",
+        "size": "M"
+      }
+    ],
+    "photo": 95,
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hans/hans_iii/parts/DK14237411SFI",
+    "photoSource": "https://images.simpsonraceproducts.com/583x/64bfe19dacde1aca52cecbd9d0159dc4e761413d.png"
+  },
+  {
+    "slug": "hans-iv-post-anchor",
+    "brand": "HANS",
+    "model": "HANS IV Post Anchor",
+    "color": "Black",
+    "price": 41295,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-052-01",
+        "size": "M"
+      }
+    ],
+    "photo": 96,
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hans/hans_iv/parts/H4M20PASFI",
+    "photoSource": "https://images.simpsonraceproducts.com/583x/fd16b259207c5f0a105c899ece3d8f4cb7943771.png"
+  },
+  {
+    "slug": "hjc-h10-full-face-helmet",
+    "brand": "HJC",
+    "model": "H10 Full-Face Helmet",
+    "color": "White",
+    "price": 33999,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-053-01",
+        "size": "54",
+        "sourceSku": "HJC H10-XSM"
+      },
+      {
+        "sku": "AR-053-02",
+        "size": "55",
+        "sourceSku": "HJC H10-SM"
+      },
+      {
+        "sku": "AR-053-03",
+        "size": "57",
+        "sourceSku": "HJC H10-MED"
+      },
+      {
+        "sku": "AR-053-04",
+        "size": "59",
+        "sourceSku": "HJC H10-LG"
+      },
+      {
+        "sku": "AR-053-05",
+        "size": "62",
+        "sourceSku": "HJC H10-XL"
+      },
+      {
+        "sku": "AR-053-06",
+        "size": "63",
+        "sourceSku": "HJC H10-XXL"
+      }
+    ],
+    "photo": 97,
+    "source": "https://www.hmsmotorsport.com/products/hjc-h10-lightweight-fiberglass-helmet",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1255_HJC_H10_white.jpg?v=1764873278"
+  },
+  {
+    "slug": "hytera-bd-502-uhf-digital-radio",
+    "brand": "Hytera",
+    "model": "BD-502 UHF Digital Radio",
+    "color": "Black",
+    "price": 29000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-054-01",
+        "size": "One",
+        "sourceSku": "R HYT BD502U1"
+      }
+    ],
+    "photo": 98,
+    "source": "https://www.hmsmotorsport.com/products/rad-hytera-bd502-uhf-48-ch-business-digital-radio-4w",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/720_r-hyt-bd502u1-_2.jpg?v=1761262440"
+  },
+  {
+    "slug": "hytera-tc-508-uhf-analog-radio",
+    "brand": "Hytera",
+    "model": "TC-508 UHF Analog Radio",
+    "color": "Black",
+    "price": 22900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-055-01",
+        "size": "One",
+        "sourceSku": "R HYT TC508U1"
+      }
+    ],
+    "photo": 99,
+    "source": "https://www.hmsmotorsport.com/products/hytera-tc508-analog-uhf-16-channel-radio-4w",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/734_r-hyt-tc508u1-_4__1200.jpg?v=1761314451"
+  },
+  {
+    "slug": "i-o-port-racing-supplies-seat-back-brace",
+    "brand": "I/O Port Racing Supplies",
+    "model": "Seat Back Brace",
+    "color": "Silver",
+    "price": 13995,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-056-01",
+        "size": "One",
+        "sourceSku": "IO SEATBRACE"
+      }
+    ],
+    "photo": 100,
+    "source": "https://www.hmsmotorsport.com/products/i-o-port-seat-back-brace",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/218_sbb2-clamp.jpg?v=1757102161"
+  },
+  {
+    "slug": "motorola-cm200d-digital-radio",
+    "brand": "Motorola",
+    "model": "CM200d Digital Radio",
+    "color": "Black",
+    "price": 65900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-057-01",
+        "size": "One",
+        "sourceSku": "R MOT CM200D"
+      }
+    ],
+    "photo": 101,
+    "source": "https://www.hmsmotorsport.com/products/motorola-cm200d-uhf-radioradio-see-notes-for-more-details",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1313_CM200d_1_2600.jpg?v=1761316168"
+  },
+  {
+    "slug": "omp-tecnica-super-light-racing-suit",
+    "brand": "OMP",
+    "model": "Tecnica Super Light Racing Suit",
+    "color": "Black / Silver",
+    "price": 149900,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-058-01",
+        "size": "46",
+        "sourceSku": "OMP SU1870-171-46"
+      },
+      {
+        "sku": "AR-058-02",
+        "size": "48",
+        "sourceSku": "OMP SU1870-171-48"
+      },
+      {
+        "sku": "AR-058-03",
+        "size": "50",
+        "sourceSku": "OMP SU1870-171-50"
+      },
+      {
+        "sku": "AR-058-04",
+        "size": "52",
+        "sourceSku": "OMP SU1870-171-52"
+      },
+      {
+        "sku": "AR-058-05",
+        "size": "54",
+        "sourceSku": "OMP SU1870-171-54"
+      },
+      {
+        "sku": "AR-058-06",
+        "size": "56",
+        "sourceSku": "OMP SU1870-171-56"
+      },
+      {
+        "sku": "AR-058-07",
+        "size": "58",
+        "sourceSku": "OMP SU1870-171-58"
+      },
+      {
+        "sku": "AR-058-08",
+        "size": "60",
+        "sourceSku": "OMP SU1870-171-60"
+      },
+      {
+        "sku": "AR-058-09",
+        "size": "62",
+        "sourceSku": "OMP SU1870-171-62"
+      },
+      {
+        "sku": "AR-058-10",
+        "size": "64",
+        "sourceSku": "OMP SU1870-171-64"
+      }
+    ],
+    "photo": 102,
+    "source": "https://www.hmsmotorsport.com/products/omp-tecnica-super-light-fia-8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/TECNICA-SUPER-LIGHT-Black.jpg?v=1769489106"
+  },
+  {
+    "slug": "omp-first-elle-womens-racing-suit",
+    "brand": "OMP",
+    "model": "First Elle Women's Racing Suit",
+    "color": "Black / Fuchsia",
+    "price": 85900,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-059-01",
+        "size": "38",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-38"
+      },
+      {
+        "sku": "AR-059-02",
+        "size": "40",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-40"
+      },
+      {
+        "sku": "AR-059-03",
+        "size": "42",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-42"
+      },
+      {
+        "sku": "AR-059-04",
+        "size": "44",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-44"
+      },
+      {
+        "sku": "AR-059-05",
+        "size": "46",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-46"
+      },
+      {
+        "sku": "AR-059-06",
+        "size": "48",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-48"
+      },
+      {
+        "sku": "AR-059-07",
+        "size": "50",
+        "sourceSku": "OMP SU1854EW-BLK-PNK-50"
+      }
+    ],
+    "photo": 103,
+    "source": "https://www.hmsmotorsport.com/products/omp-first-elle-2-layer-womans-suit-fia8856-2018-color",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1187_OMP_FirstElle_BlackPint.jpg?v=1755348572"
+  },
+  {
+    "slug": "omp-tecnica-racing-gloves",
+    "brand": "OMP",
+    "model": "Tecnica Racing Gloves",
+    "color": "White / Black",
+    "price": 17900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-060-01",
+        "size": "S",
+        "sourceSku": "OMP GL772-S-WHT"
+      },
+      {
+        "sku": "AR-060-02",
+        "size": "XL",
+        "sourceSku": "OMP GL772-XL-WHT"
+      }
+    ],
+    "photo": 104,
+    "source": "https://www.hmsmotorsport.com/products/omp-tecnica-gloves-my2021-external-seams-fia8856-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/OMP-Tecnica-Glove-White.jpg?v=1760982145"
+  },
+  {
+    "slug": "omp-first-racing-shoes",
+    "brand": "OMP",
+    "model": "First Racing Shoes",
+    "color": "Navy / Tiffany",
+    "price": 25900,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-061-01",
+        "size": "37",
+        "sourceSku": "OMP SH824-248-37"
+      },
+      {
+        "sku": "AR-061-02",
+        "size": "38",
+        "sourceSku": "OMP SH824-248-38"
+      },
+      {
+        "sku": "AR-061-03",
+        "size": "39",
+        "sourceSku": "OMP SH824-248-39"
+      },
+      {
+        "sku": "AR-061-04",
+        "size": "40",
+        "sourceSku": "OMP SH824-248-40"
+      },
+      {
+        "sku": "AR-061-05",
+        "size": "41",
+        "sourceSku": "OMP SH824-248-41"
+      },
+      {
+        "sku": "AR-061-06",
+        "size": "42",
+        "sourceSku": "OMP SH824-248-42"
+      },
+      {
+        "sku": "AR-061-07",
+        "size": "43",
+        "sourceSku": "OMP SH824-248-43"
+      },
+      {
+        "sku": "AR-061-08",
+        "size": "44",
+        "sourceSku": "OMP SH824-248-44"
+      },
+      {
+        "sku": "AR-061-09",
+        "size": "45",
+        "sourceSku": "OMP SH824-248-45"
+      },
+      {
+        "sku": "AR-061-10",
+        "size": "46",
+        "sourceSku": "OMP SH824-248-46"
+      },
+      {
+        "sku": "AR-061-11",
+        "size": "47",
+        "sourceSku": "OMP SH824-248-47"
+      },
+      {
+        "sku": "AR-061-12",
+        "size": "48",
+        "sourceSku": "OMP SH824-248-48"
+      }
+    ],
+    "photo": 105,
+    "source": "https://www.hmsmotorsport.com/products/omp-first-shoes-my2021-fia-8865-2018",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/OMP-First-Shoe-Navy-Tiffany.jpg?v=1771355141"
+  },
+  {
+    "slug": "omp-ks-3-karting-shoes",
+    "brand": "OMP",
+    "model": "KS-3 Karting Shoes",
+    "color": "Black / Red",
+    "price": 13900,
+    "system": "EU",
+    "variants": [
+      {
+        "sku": "AR-062-01",
+        "size": "32",
+        "sourceSku": "OMP SH826-32-BLK"
+      },
+      {
+        "sku": "AR-062-02",
+        "size": "34",
+        "sourceSku": "OMP SH826-34-BLK"
+      },
+      {
+        "sku": "AR-062-03",
+        "size": "40",
+        "sourceSku": "OMP SH826-40-BLK"
+      }
+    ],
+    "photo": 106,
+    "source": "https://www.hmsmotorsport.com/products/omp-ks-3-karting-shoes-my2021",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/OMP-KS-3-Karting-Show-Black-red.jpg?v=1760712953"
+  },
+  {
+    "slug": "omp-hrc-r-air-carbon-containment-seat",
+    "brand": "OMP",
+    "model": "HRC-R Air Carbon Containment Seat",
+    "color": "Carbon",
+    "price": 429900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-063-01",
+        "size": "L",
+        "sourceSku": "OMP SE786 L"
+      }
+    ],
+    "photo": 107,
+    "source": "https://www.hmsmotorsport.com/products/omp-seat-hrc-r-air-carbon-fia-8855-1999-seat-size-large",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1202_l_hrc-r_carbon_air_ok.jpg?v=1757078493"
+  },
+  {
+    "slug": "racecom-single-radio-headset",
+    "brand": "RaceCom",
+    "model": "Single Radio Headset",
+    "color": "Black",
+    "price": 17900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-064-01",
+        "size": "Over The Head",
+        "sourceSku": "R HS OVRHD2W"
+      },
+      {
+        "sku": "AR-064-02",
+        "size": "Behind The Head",
+        "sourceSku": "R HS PLATPRO"
+      }
+    ],
+    "photo": 108,
+    "source": "https://www.hmsmotorsport.com/products/racecom-headset-w-push-to-talk-on-earcup-noise-canceling-mic-flexible-boom",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/999_IMG_0143_2600.jpg?v=1761336146"
+  },
+  {
+    "slug": "racecom-dual-radio-headset",
+    "brand": "RaceCom",
+    "model": "Dual Radio Headset",
+    "color": "Black",
+    "price": 19900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-065-01",
+        "size": "Over The Head",
+        "sourceSku": "R HS OTHDUAL"
+      }
+    ],
+    "photo": 109,
+    "source": "https://www.hmsmotorsport.com/products/racecom-headset-for-dual-radios-separate-push-to-talk-on-each-earcup-flixible-boom-mic",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/618_IMG_0142_2600.jpg?v=1761335949"
+  },
+  {
+    "slug": "racecom-trac-com-instructor-helmet-kit-v2",
+    "brand": "RaceCom",
+    "model": "Trac-Com Instructor Helmet Kit V2",
+    "color": "Black",
+    "price": 18500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-066-01",
+        "size": "One",
+        "sourceSku": "R TC HK-IMSA"
+      }
+    ],
+    "photo": 110,
+    "source": "https://www.hmsmotorsport.com/products/traccom-helmet-kit-w-adapter-helmet-kit-w-speakers-and-boom-mic-imsa-male-end-traccom-5ft-adapter-cord",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1555_Helmet_speaker_Kit_Instructor-nocoil_2600_6fcf7b87-564b-4bb3-a5fa-5ed0bdd56cfd.jpg?v=1761256352"
+  },
+  {
+    "slug": "racecom-integrated-radio-box",
+    "brand": "RaceCom",
+    "model": "Integrated Radio Box",
+    "color": "Black",
+    "price": 24900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-067-01",
+        "size": "Hytera M1 / Stilo (M)",
+        "sourceSku": "R INT HYTSTILO"
+      },
+      {
+        "sku": "AR-067-02",
+        "size": "Motorola M1 / Stilo (M)",
+        "sourceSku": "R INT MOTSTILO"
+      },
+      {
+        "sku": "AR-067-03",
+        "size": "Hytera M1 / Imsa (F)",
+        "sourceSku": "R INT HYTIMSA"
+      },
+      {
+        "sku": "AR-067-04",
+        "size": "Motorola M1 / Imsa (F)",
+        "sourceSku": "R INT MOTIMSA"
+      }
+    ],
+    "photo": 111,
+    "source": "https://www.hmsmotorsport.com/products/racecom-portable-car-harness-integrated-box",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1302_Racecom_radioBox_2600.jpg?v=1761413935"
+  },
+  {
+    "slug": "racecom-trac-com-v4-intercom",
+    "brand": "RaceCom",
+    "model": "Trac-Com V4 Intercom",
+    "color": "Black",
+    "price": 16900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-068-01",
+        "size": "One",
+        "sourceSku": "R TC TRACCOM V4"
+      }
+    ],
+    "photo": 112,
+    "source": "https://www.hmsmotorsport.com/products/traccom-version-4-intercom",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1553_Trac-Com-V4-Front-Tether_2600.jpg?v=1761249385"
+  },
+  {
+    "slug": "racequip-pro25-full-face-helmet",
+    "brand": "RaceQuip",
+    "model": "PRO25 Full Face Helmet",
+    "color": "Gloss White",
+    "price": 30495,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-069-01",
+        "size": "L"
+      }
+    ],
+    "photo": 113,
+    "source": "https://www.holley.com/products/safety_equipment/helmets/helmets/pro25_helmet/parts/277115RQP",
+    "photoSource": "https://www.sriperformance.com/site/product-images/RQP-277115_01.jpg?resizeh=600&resizeid=4&resizew=600"
+  },
+  {
+    "slug": "racequip-latch-link-6-point-harness-set",
+    "brand": "RaceQuip",
+    "model": "Latch & Link 6 Point Harness Set",
+    "color": "Black",
+    "price": 12595,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-070-01",
+        "size": "One"
+      }
+    ],
+    "photo": 114,
+    "source": "https://www.holley.com/products/safety_equipment/belts/6_point_harnesses/parts/712002RQP",
+    "photoSource": "https://lgcracing.com/cdn/shop/files/8bea204ac31d6faf521985e1186afbccL_800x.jpg?v=1795231507"
+  },
+  {
+    "slug": "schroth-enduro-2x2-racing-harness",
+    "brand": "Schroth",
+    "model": "Enduro 2x2 Racing Harness",
+    "color": "Black",
+    "price": 86000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-071-01",
+        "size": "Expiry 2031",
+        "sourceSku": "SR 94510-0-31"
+      }
+    ],
+    "photo": 115,
+    "source": "https://www.hmsmotorsport.com/products/schroth-enduro-2x2",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Enduro-2x2-Black.png?v=1763152586"
+  },
+  {
+    "slug": "schroth-flexi-2x2-racing-harness",
+    "brand": "Schroth",
+    "model": "Flexi 2x2 Racing Harness",
+    "color": "Black",
+    "price": 66500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-072-01",
+        "size": "Expiry 2032",
+        "sourceSku": "SR 94530-0-32"
+      }
+    ],
+    "photo": 116,
+    "source": "https://www.hmsmotorsport.com/products/schroth-flexi-2x2",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Flexi-2x2-Black.png?v=1763992229"
+  },
+  {
+    "slug": "schroth-formula-2x2-racing-harness",
+    "brand": "Schroth",
+    "model": "Formula 2x2 Racing Harness",
+    "color": "Black",
+    "price": 60500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-073-01",
+        "size": "Expiry 2031",
+        "sourceSku": "SR 94620-0-31"
+      },
+      {
+        "sku": "AR-073-02",
+        "size": "Expiry 2032",
+        "sourceSku": "SR 94620-0-32"
+      }
+    ],
+    "photo": 117,
+    "source": "https://www.hmsmotorsport.com/products/schroth-formula-2x2",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Formula-2x2-Black-Non-Adjust.png?v=1764001132"
+  },
+  {
+    "slug": "schroth-shr-super-sport-xlt-head-restraint",
+    "brand": "Schroth",
+    "model": "SHR Super Sport XLT Head Restraint",
+    "color": "Black",
+    "price": 43500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-074-01",
+        "size": "M",
+        "sourceSku": "SR 42292A"
+      },
+      {
+        "sku": "AR-074-02",
+        "size": "L",
+        "sourceSku": "SR 42293A"
+      }
+    ],
+    "photo": 118,
+    "source": "https://www.hmsmotorsport.com/products/shr-super-sport-xlt-20-degree-fia",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1158_SupersportXLT.jpg?v=1758719109"
+  },
+  {
+    "slug": "schroth-shr-flex-head-restraint-with-pads",
+    "brand": "Schroth",
+    "model": "SHR Flex Head Restraint with Pads",
+    "color": "Black",
+    "price": 46000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-075-01",
+        "size": "M",
+        "sourceSku": "SR 42602A-SFI"
+      },
+      {
+        "sku": "AR-075-02",
+        "size": "L",
+        "sourceSku": "SR 42603A-SFI"
+      }
+    ],
+    "photo": 119,
+    "source": "https://www.hmsmotorsport.com/products/schroth-shr-flex-sfi-38-1-cutout-for-collar-bone-with-comfort-pads-includes-helmet-posts",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/993_shr_flex_1200.jpg?v=1774030716"
+  },
+  {
+    "slug": "schuberth-sp1-carbon-evo-full-face-helmet",
+    "brand": "Schuberth",
+    "model": "SP1 Carbon Evo Full-Face Helmet",
+    "color": "Carbon",
+    "price": 239900,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-076-01",
+        "size": "54",
+        "sourceSku": "SH SP1-EVO 54 XS"
+      },
+      {
+        "sku": "AR-076-02",
+        "size": "55",
+        "sourceSku": "SH SP1-EVO 55 SM"
+      },
+      {
+        "sku": "AR-076-03",
+        "size": "57",
+        "sourceSku": "SH SP1-EVO 57 MED"
+      },
+      {
+        "sku": "AR-076-04",
+        "size": "58-59",
+        "sourceSku": "SH SP1-EVO 58/59 LG"
+      },
+      {
+        "sku": "AR-076-05",
+        "size": "60-61",
+        "sourceSku": "SH SP1-EVO 60/61 LG+"
+      },
+      {
+        "sku": "AR-076-06",
+        "size": "62",
+        "sourceSku": "SH SP1-EVO 62 XLG"
+      },
+      {
+        "sku": "AR-076-07",
+        "size": "63",
+        "sourceSku": "SH SP1-EVO 63 XXLG"
+      }
+    ],
+    "photo": 120,
+    "source": "https://www.hmsmotorsport.com/products/schuberth-sp1-evo-carbon-sa2025",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/SP1-Carbon-Evo-3_4-Left.jpg?v=1764872986"
+  },
+  {
+    "slug": "schuberth-sp1-hybrid-full-face-helmet",
+    "brand": "Schuberth",
+    "model": "SP1 Hybrid Full-Face Helmet",
+    "color": "Black",
+    "price": 129900,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-077-01",
+        "size": "54",
+        "sourceSku": "SH SP1-HYB 54 XS"
+      },
+      {
+        "sku": "AR-077-02",
+        "size": "55",
+        "sourceSku": "SH SP1-HYB 55 SM"
+      },
+      {
+        "sku": "AR-077-03",
+        "size": "57",
+        "sourceSku": "SH SP1-HYB 57 MED"
+      },
+      {
+        "sku": "AR-077-04",
+        "size": "58-59",
+        "sourceSku": "SH SP1-HYB 58/59 LG"
+      },
+      {
+        "sku": "AR-077-05",
+        "size": "60-61",
+        "sourceSku": "SH SP1-HYB 60/61 LG+"
+      },
+      {
+        "sku": "AR-077-06",
+        "size": "62",
+        "sourceSku": "SH SP1-HYB 62 XLG"
+      },
+      {
+        "sku": "AR-077-07",
+        "size": "63",
+        "sourceSku": "SH SP1-HYB 63 XXLG"
+      }
+    ],
+    "photo": 121,
+    "source": "https://www.hmsmotorsport.com/products/schuberth-sp1-hybrid-sa2025",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/SP1-HYBRID-Left.jpg?v=1770217071"
+  },
+  {
+    "slug": "schuberth-sk1-carbon-evo-karting-helmet",
+    "brand": "Schuberth",
+    "model": "SK1 Carbon Evo Karting Helmet",
+    "color": "Carbon",
+    "price": 159900,
+    "system": "cm",
+    "variants": [
+      {
+        "sku": "AR-078-01",
+        "size": "52-53",
+        "sourceSku": "SH SK1-EVO CMR 52/53 XXS"
+      },
+      {
+        "sku": "AR-078-02",
+        "size": "54-55",
+        "sourceSku": "SH SK1-EVO CMR 54/55 XS"
+      },
+      {
+        "sku": "AR-078-03",
+        "size": "56",
+        "sourceSku": "SH SK1-EVO CMR 56 S"
+      },
+      {
+        "sku": "AR-078-04",
+        "size": "57",
+        "sourceSku": "SH SK1-EVO CMR 57 M"
+      },
+      {
+        "sku": "AR-078-05",
+        "size": "58-59",
+        "sourceSku": "SH SK1-EVO CMR 58/59 L"
+      },
+      {
+        "sku": "AR-078-06",
+        "size": "59+",
+        "sourceSku": "SH SK1-EVO CMR 59+ L+"
+      }
+    ],
+    "photo": 122,
+    "source": "https://www.hmsmotorsport.com/products/schuberth-sk1-carbon-evo-karting-helmet",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Sk1-Carbon-Evo-Left-Side.jpg?v=1773679985"
+  },
+  {
+    "slug": "schuberth-evo-sdl-visor-for-sp1-and-sk1-carbon-evo",
+    "brand": "Schuberth",
+    "model": "Evo SDL Visor for SP1 and SK1 Carbon Evo",
+    "color": "Clear",
+    "price": 18900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-079-01",
+        "size": "One",
+        "sourceSku": "SH VDL-CLR 8260"
+      }
+    ],
+    "photo": 123,
+    "source": "https://www.hmsmotorsport.com/products/schuberth-dual-locking-visors-1",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/Schuberth-SDL-Visor-Clear.jpg?v=1767813597"
+  },
+  {
+    "slug": "schuberth-sp1-and-sf4-cheek-pads",
+    "brand": "Schuberth",
+    "model": "SP1 and SF4 Cheek Pads",
+    "color": "Black",
+    "price": 11500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-080-01",
+        "size": "15mm",
+        "sourceSku": "SH S-CK15 SF4/SP1 BLK"
+      },
+      {
+        "sku": "AR-080-02",
+        "size": "20mm",
+        "sourceSku": "SH S-CK20 SF4/SP1 BLK"
+      },
+      {
+        "sku": "AR-080-03",
+        "size": "25mm",
+        "sourceSku": "SH S-CK25 SF4/SP1 BLK"
+      },
+      {
+        "sku": "AR-080-04",
+        "size": "30mm",
+        "sourceSku": "SH S-CK30 SF4/SP1 BLK"
+      },
+      {
+        "sku": "AR-080-05",
+        "size": "35mm",
+        "sourceSku": "SH S-CK35 SF4/SP1 BLK"
+      },
+      {
+        "sku": "AR-080-06",
+        "size": "40mm",
+        "sourceSku": "SH S-CK40 12151"
+      }
+    ],
+    "photo": 124,
+    "source": "https://www.hmsmotorsport.com/products/schuberth-cheekpads-sp1-sf4",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1285_Schuberth_CheekPad_2600.jpg?v=1761506582"
+  },
+  {
+    "slug": "seraphina-womens-active-base-layer-top",
+    "brand": "Seraphina",
+    "model": "Women's Active Base Layer Top",
+    "color": "Dark Gray",
+    "price": 11900,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-081-01",
+        "size": "XS",
+        "sourceSku": "SS A82021LSWMCX-XS"
+      },
+      {
+        "sku": "AR-081-02",
+        "size": "S",
+        "sourceSku": "SS A82021LSWMCX-S"
+      },
+      {
+        "sku": "AR-081-03",
+        "size": "M",
+        "sourceSku": "SS A82021LSWMCX-M"
+      },
+      {
+        "sku": "AR-081-04",
+        "size": "L",
+        "sourceSku": "SS A82021LSWMCX-L"
+      },
+      {
+        "sku": "AR-081-05",
+        "size": "XL",
+        "sourceSku": "SS A82021LSWMCX-XL"
+      },
+      {
+        "sku": "AR-081-06",
+        "size": "2XL",
+        "sourceSku": "SS A82021LSWMCX-2XL"
+      }
+    ],
+    "photo": 125,
+    "source": "https://www.hmsmotorsport.com/products/seraphina-inherent-flame-resistant-fabric-womens-long-sleeve-mock-neck-shirt",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1409_LSM-Front_2600.jpg?v=1761091696"
+  },
+  {
+    "slug": "simpson-racing-viper-iridium-replacement-shield",
+    "brand": "Simpson Racing",
+    "model": "Viper Iridium Replacement Shield",
+    "color": "Iridium Red",
+    "price": 4795,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-082-01",
+        "size": "One"
+      }
+    ],
+    "photo": 126,
+    "source": "https://www.simpsonraceproducts.com/products/helmets/accessories/automotive/shields_and_visors/viper/parts/VPR03",
+    "photoSource": "https://images.simpsonraceproducts.com/583x/ccf242222ab84647f3ecc02a4f75db3bde6956fc.jpg"
+  },
+  {
+    "slug": "simpson-racing-hans-m6-anchor",
+    "brand": "Simpson Racing",
+    "model": "HANS M6 Anchor",
+    "color": "Black / Yellow",
+    "price": 7196,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-083-01",
+        "size": "One"
+      }
+    ],
+    "photo": 127,
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/accessories/anchors/parts/M61HAKSAH",
+    "photoSource": "https://images.simpsonraceproducts.com/583x/57ff275d8a38cdd4243fb0efbf7412a164f3c533.jpg"
+  },
+  {
+    "slug": "simpson-racing-hybrid-s-small-post-anchor",
+    "brand": "Simpson Racing",
+    "model": "Hybrid S Small Post Anchor",
+    "color": "Black",
+    "price": 108795,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-084-01",
+        "size": "S"
+      }
+    ],
+    "photo": 128,
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hybrid/hybrid_s/parts/HYSSML11PA",
+    "photoSource": "https://images.simpsonraceproducts.com/583x/0ce58d569570e37772a2ac84dc6907fe0f385378.png"
+  },
+  {
+    "slug": "stand-21-club-series-3-frontal-head-restraint",
+    "brand": "Stand 21",
+    "model": "Club Series 3 Frontal Head Restraint",
+    "color": "Black",
+    "price": 43500,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-085-01",
+        "size": "M",
+        "sourceSku": "S21 SHR20MCS3"
+      },
+      {
+        "sku": "AR-085-02",
+        "size": "L",
+        "sourceSku": "S21 SHR20LCS3"
+      }
+    ],
+    "photo": 129,
+    "source": "https://www.hmsmotorsport.com/products/stand-21-club-series-3-20-degree",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/1340_Stand21_Club_Series3_2.jpg?v=1761523558"
+  },
+  {
+    "slug": "takata-racing-race-4-snap",
+    "brand": "TAKATA Racing",
+    "model": "Race 4 Snap",
+    "color": "Green",
+    "price": 58000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-086-01",
+        "size": "Expiry 2031",
+        "sourceSku": "TR 71000-H2-31"
+      },
+      {
+        "sku": "AR-086-02",
+        "size": "Expiry 2032",
+        "sourceSku": "TR 71000-H2-32"
+      }
+    ],
+    "photo": 130,
+    "source": "https://www.hmsmotorsport.com/products/takata-race-4-snap",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/931_71000-h2_4012cb76-e6c4-440d-ab88-82c242762dd4.jpg?v=1762181015"
+  },
+  {
+    "slug": "takata-racing-race-4-bolt",
+    "brand": "TAKATA Racing",
+    "model": "Race 4 Bolt",
+    "color": "Green",
+    "price": 49000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-087-01",
+        "size": "Expiry 2030",
+        "sourceSku": "TR 71001-H2-30"
+      }
+    ],
+    "photo": 131,
+    "source": "https://www.hmsmotorsport.com/products/takata-race4-asm-3in-shoulder-2in-lap-belt-pull-up-lap-adjuster-bolt-on-attachments",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/930_71001-h2.jpg?v=1762180950"
+  },
+  {
+    "slug": "takata-racing-drift-iii-snap",
+    "brand": "TAKATA Racing",
+    "model": "DRIFT III Snap",
+    "color": "Green",
+    "price": 49000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-088-01",
+        "size": "One",
+        "sourceSku": "TR 70002US-H2"
+      }
+    ],
+    "photo": 132,
+    "source": "https://www.hmsmotorsport.com/products/takata-drift-iii-snap",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/615_TakataDriftIIISnapGreen_2c332c22-fec8-442b-9f0c-97d2238d0e3c.jpg?v=1762182227"
+  },
+  {
+    "slug": "takata-racing-drift-iii-bolt",
+    "brand": "TAKATA Racing",
+    "model": "DRIFT III Bolt",
+    "color": "Green",
+    "price": 49000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-089-01",
+        "size": "One",
+        "sourceSku": "TR 70003US-H2"
+      }
+    ],
+    "photo": 133,
+    "source": "https://www.hmsmotorsport.com/products/takata-drift-iii-bolt",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/614_615_70003-h2_1_0e70ca5b-bdcd-4c44-b24c-d82a0e13af5f.jpg?v=1762182308"
+  },
+  {
+    "slug": "takata-racing-race-2x2",
+    "brand": "TAKATA Racing",
+    "model": "Race 2x2",
+    "color": "Green",
+    "price": 64000,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-090-01",
+        "size": "Expiry 2031",
+        "sourceSku": "TR 94005-H2-31"
+      },
+      {
+        "sku": "AR-090-02",
+        "size": "Expiry 2032",
+        "sourceSku": "TR 94005-H2-32"
+      }
+    ],
+    "photo": 134,
+    "source": "https://www.hmsmotorsport.com/products/takata-race-2x2",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/927_Takata-Race-2x2-Green.jpg?v=1762181051"
+  },
+  {
+    "slug": "walero-long-sleeve-racing-base-layer-top",
+    "brand": "Walero",
+    "model": "Long Sleeve Racing Base Layer Top",
+    "color": "Cool Gray",
+    "price": 19800,
+    "system": "",
+    "variants": [
+      {
+        "sku": "AR-091-01",
+        "size": "2XL",
+        "sourceSku": "W SFI-TOP-CG-2XL"
+      },
+      {
+        "sku": "AR-091-02",
+        "size": "3XL",
+        "sourceSku": "W SFI-TOP-CG-3XL"
+      },
+      {
+        "sku": "AR-091-03",
+        "size": "4XL",
+        "sourceSku": "W SFI-TOP-CG-4XL"
+      },
+      {
+        "sku": "AR-091-04",
+        "size": "L",
+        "sourceSku": "W SFI-TOP-CG-L"
+      },
+      {
+        "sku": "AR-091-05",
+        "size": "M",
+        "sourceSku": "W SFI-TOP-CG-M"
+      },
+      {
+        "sku": "AR-091-06",
+        "size": "S",
+        "sourceSku": "W SFI-TOP-CG-S"
+      },
+      {
+        "sku": "AR-091-07",
+        "size": "XL",
+        "sourceSku": "W SFI-TOP-CG-XL"
+      },
+      {
+        "sku": "AR-091-08",
+        "size": "XS",
+        "sourceSku": "W SFI-TOP-CG-XS"
+      }
+    ],
+    "photo": 135,
+    "source": "https://www.hmsmotorsport.com/products/walero-sfi-long-tops",
+    "photoSource": "https://cdn.shopify.com/s/files/1/0712/6876/1700/files/165_WaleroTopCoolGray.jpg?v=1752841339"
+  }
+]

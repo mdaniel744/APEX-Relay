@@ -1,3 +1,6 @@
+import { catalogSource } from "../../../lib/ecom-read";
+import { publicContact, businessFields } from "../../../lib/business";
+import { ecomStatus, syncFromAdmin } from "../../../lib/ecom-run";
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -21,7 +24,7 @@ import {
   audit,
   adminKey,
   notice,
-  published,
+  storefrontProducts,
   same,
   sign,
   staffRole,
@@ -275,6 +278,7 @@ export async function POST(req: NextRequest) {
       if (mode !== "offline" && origin !== checkoutOrigin())
         throw Error("Use the store's configured address to check out.");
       const requestHash = sign(JSON.stringify(c));
+      const source = await catalogSource(true);
       const o = await transact((s) => {
         const prior = s.orders.find((x) => x.key === c.key);
         if (prior) {
@@ -289,7 +293,11 @@ export async function POST(req: NextRequest) {
             );
           return prior;
         }
-        const all = published(s),
+        if (source.mode === "unavailable")
+          throw Error(
+            "We couldn't confirm current prices and stock. Please try again shortly.",
+          );
+        const all = storefrontProducts(s, source),
           totals = quote(
             all,
             c.lines,
@@ -331,9 +339,12 @@ export async function POST(req: NextRequest) {
           throw Error("Order exceeds the card limit. Contact the store.");
         if (totals.freight && /p\.?\s*o\.?\s*box/i.test(c.address.address))
           throw Error("Seats require a street address.");
-        move(all, totals.usage, -1);
+        if (source.mode === "local") move(all, totals.usage, -1);
         const now = Date.now();
         const order: Order = {
+          ...(source.mode === "ecom"
+            ? { ecomStoreId: source.data.storeId }
+            : {}),
           id:
             "AR-" + randomUUID().replaceAll("-", "").slice(0, 16).toUpperCase(),
           key: c.key,
@@ -381,6 +392,19 @@ export async function POST(req: NextRequest) {
         { error: "Staff access required" },
         { status: 403 },
       );
+    if (a === "ecom-sync") {
+      if (role !== "admin")
+        return NextResponse.json(
+          { error: "Administrator access required." },
+          { status: 403 },
+        );
+      const products = await transact((s) => s.products, false);
+      const result = await syncFromAdmin(products);
+      await transact((s) =>
+        audit(s, "Verified ECOM sync / " + result.variants + " SKUs"),
+      );
+      return send({ ok: true });
+    }
     if (a === "bank-receipt") {
       if (role !== "admin")
         return NextResponse.json(
@@ -394,14 +418,40 @@ export async function POST(req: NextRequest) {
         }),
       );
     }
-    if (a === "dashboard")
+    if (a === "dashboard") {
+      const source = await catalogSource(role !== "support");
       return send(
-        await transact(
-          (s) => ({
+        await transact((s) => {
+          const liveInventory =
+            role !== "support" && source.mode !== "local"
+              ? storefrontProducts(s, source).flatMap((p) =>
+                  p.variants.map((v) => ({
+                    sku: v.id,
+                    name: v.listing?.name || p.name,
+                    price: v.price ?? p.price,
+                    stock: v.stock,
+                  })),
+                )
+              : undefined;
+          return {
             role,
+            liveInventory,
             products: role !== "support" ? s.products : [],
             slides: s.slides,
             policies: s.policies,
+            business: publicContact(s.business),
+            ecom:
+              role === "admin"
+                ? {
+                    ...ecomStatus(),
+                    source: source.mode,
+                    visible: liveInventory?.length ?? 0,
+                    checkedAt:
+                      source.mode === "ecom"
+                        ? source.data.checkedAt
+                        : undefined,
+                  }
+                : undefined,
             orders: role !== "catalog" ? s.orders : [],
             tickets: role !== "catalog" ? s.tickets : [],
             mail: role !== "catalog" ? s.mail : [],
@@ -411,10 +461,10 @@ export async function POST(req: NextRequest) {
               sku: p.slug,
               issues: problems(p),
             })),
-          }),
-          false,
-        ),
+          };
+        }, false),
       );
+    }
     if (a === "xml" && role !== "support")
       return send({
         xml: await transact((s) => feed(s.products, true), false),
@@ -429,6 +479,7 @@ export async function POST(req: NextRequest) {
             "content",
             "slide",
             "policy",
+            "business",
           ].includes(a) &&
           role !== "support"
         ) {
@@ -477,6 +528,10 @@ export async function POST(req: NextRequest) {
             item.title = z.string().min(3).max(45).parse(body.title);
             item.copy = z.string().min(5).max(120).parse(body.copy);
             item.cta = z.string().min(3).max(35).parse(body.cta);
+          }
+          if (a === "business") {
+            if (role !== "admin") throw Error("Admin only");
+            s.business = businessFields.parse(body);
           }
           if (a === "policy") {
             if (role !== "admin") throw Error("Admin only");

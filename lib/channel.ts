@@ -1,3 +1,4 @@
+import { skuPrice } from "./catalog";
 import { activePrice, Product, pathFor, picture, leaves } from "./catalog";
 export type Evidence = {
   bundleVerified?: boolean;
@@ -83,7 +84,7 @@ export function exampleSchema(p: Product, base = "https://preview.invalid") {
     offers: {
       "@type": "Offer",
       url: base + pathFor(p, v.id),
-      price: (activePrice(p) / 100).toFixed(2),
+      price: (skuPrice(p, v.id) / 100).toFixed(2),
       priceCurrency: "USD",
       itemCondition: "https://schema.org/NewCondition",
       availability:

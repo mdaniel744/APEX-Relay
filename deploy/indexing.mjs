@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+export const origin = "https://www.apexrelaysports.com";
+export async function auditIndexing(localBase = origin, local = fetch) {
+  const fetchPage = async (path, privatePage = false) => {
+    const res = await local(localBase + path, {
+      headers: { "user-agent": "Googlebot" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(30000),
+    });
+    const text = await res.text();
+    assert.equal(res.status, 200, path);
+    const block = res.headers.get("x-robots-tag") || "";
+    assert.equal(
+      /noindex|none/i.test(block),
+      privatePage,
+      path + " robots header " + block,
+    );
+    return text.split("<script>self.__next_f")[0];
+  };
+  const canonical = (html) =>
+    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const health = JSON.parse(await fetchPage("/api/health", true));
+  assert.equal(health.catalogSource, "ecom");
+  assert(
+    health.visibleVariants > 0 && health.visibleProducts > 0,
+    "No ECOM products available",
+  );
+  const robots = await fetchPage("/robots.txt");
+  assert(robots.includes("Allow: /") && !/^Disallow: \/\s*$/im.test(robots));
+  assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
+  const sitemap = await fetchPage("/sitemap.xml");
+  const urls = Array.from(
+    sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
+    (m) => m[1],
+  );
+  const paths = new Set(
+    urls.map((u) => {
+      assert(u.startsWith(origin + "/"));
+      return u.slice(origin.length);
+    }),
+  );
+  assert.equal(paths.size, urls.length);
+  for (const path of [
+    "/",
+    "/about",
+    "/support",
+    "/contact",
+    "/shipping",
+    "/returns",
+    "/terms",
+    "/privacy",
+    "/accessibility",
+    "/shop",
+    "/brands",
+  ])
+    assert(paths.has(path), path);
+  assert.equal(
+    [...paths].filter((p) => p.startsWith("/products/")).length,
+    health.visibleProducts,
+    "Product count in sitemap",
+  );
+  let first;
+  const links = new Map();
+  const skus = new Set();
+  const errors = [];
+  for (const path of paths) {
+    const html = await fetchPage(path);
+    assert.equal(canonical(html), origin + path, path);
+    assert.match(html, /<meta name="robots" content="index, follow"/, path);
+    assert.match(
+      html,
+      /<meta name="googlebot" content="index, follow, max-image-preview:large"/,
+      path,
+    );
+    assert.doesNotMatch(
+      html,
+      /<meta name="(?:googlebot|robots)"[^>]*noindex/i,
+      path,
+    );
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
+    const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert(
+      footer?.includes("footerPolicies") &&
+        footer.includes('href="/terms"') &&
+        footer.includes('href="/privacy"'),
+      path,
+    );
+    assert.doesNotMatch(
+      footer,
+      /href="\/admin"|staff access|reduce motion|contiguous us ground delivery/i,
+    );
+    const targets = new Set();
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="(\/[^"]*)"/g)) {
+      const u = new URL(href.replaceAll("&amp;", "&"), origin);
+      const page = Number(u.searchParams.get("page"));
+      targets.add(u.pathname + (page > 1 ? "?page=" + page : ""));
+    }
+    links.set(path, targets);
+    if (path.startsWith("/products/")) {
+      const schemas = Array.from(
+        html.matchAll(
+          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+        ),
+        (m) => JSON.parse(m[1]),
+      );
+      const item = schemas.find((s) =>
+        ["Product", "ProductGroup"].includes(s["@type"]),
+      );
+      assert(item, path);
+      for (const v of item.hasVariant || [item]) {
+        assert(
+          [
+            "https://schema.org/InStock",
+            "https://schema.org/OutOfStock",
+          ].includes(v.offers.availability),
+          v.sku,
+        );
+        first ??= { path, sku: v.sku };
+        assert.equal(v.url, origin + path + "?variant=" + v.sku);
+        assert(!skus.has(v.sku));
+        skus.add(v.sku);
+      }
+    }
+  }
+  const privatePaths = [
+    "/admin",
+    "/checkout",
+    "/cart",
+    "/account",
+    "/orders/track",
+    "/returns/start",
+    "/order-confirmation",
+    "/compare",
+    "/search",
+  ];
+  for (const page of privatePaths) {
+    assert(!paths.has(page));
+    assert.match(
+      await fetchPage(page, true),
+      /<meta name="robots" content="noindex/,
+      page,
+    );
+  }
+  const reached = new Set(["/"]);
+  for (const p of reached)
+    for (const to of links.get(p) ?? []) {
+      if (paths.has(to)) reached.add(to);
+      else if (!privatePaths.includes(to)) errors.push(p + " links to " + to);
+    }
+  assert.deepEqual(
+    [...new Set(errors)].slice(0, 10),
+    [],
+    "broken public links",
+  );
+  assert.deepEqual(
+    [...paths].filter((p) => !reached.has(p)),
+    [],
+    "unlinked public pages",
+  );
+  assert.equal(skus.size, health.visibleVariants);
+  const path = first.path;
+  const variant = await fetchPage(path + "?variant=" + first.sku);
+  assert.equal(canonical(variant), origin + path);
+  assert.match(variant, /<meta name="robots" content="index, follow"/);
+  const filter = await fetchPage("/shop?available=1");
+  assert.match(filter, /<meta name="robots" content="noindex, follow"/);
+  assert.equal(canonical(filter), origin + "/shop");
+  console.log(
+    "Passed " +
+      paths.size +
+      " public URLs, " +
+      health.visibleProducts +
+      " active models, " +
+      skus.size +
+      " offers and " +
+      privatePaths.length +
+      " non-indexed utility pages.",
+  );
+
+  return { paths, skus };
+}
+if (import.meta.main) await auditIndexing();

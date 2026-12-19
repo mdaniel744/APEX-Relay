@@ -1,3 +1,4 @@
+import { brandPath, brandFor } from "./brands";
 import type { Evidence } from "./channel";
 import { productContent } from "./product-content";
 import { photoNames } from "./images";
@@ -32,6 +33,7 @@ export const leaves: Record<string, string> = {
   "vehicle-safety/seats": "Race seats",
   "vehicle-safety/restraints": "Head & neck restraints",
   "vehicle-safety/harnesses": "Harnesses",
+  "motorcycle/helmets": "Off-road motorcycle helmets",
 };
 export const slides = [
   {
@@ -63,7 +65,18 @@ export const slides = [
   },
 ];
 export type Slide = (typeof slides)[number];
+export type ListingUpdate = {
+  name: string;
+  desc: string;
+  slug: string;
+  color: string;
+  images: string[];
+  editorial: Product["editorial"];
+};
 export type Variant = {
+  price?: number;
+  was?: number;
+  listing?: ListingUpdate;
   gtin?: string;
   mpn?: string;
   id: string;
@@ -71,6 +84,8 @@ export type Variant = {
   stock: number;
 };
 export type Product = {
+  selectedSku?: string;
+  images?: string[];
   slug: string;
   brand: string;
   name: string;
@@ -85,6 +100,7 @@ export type Product = {
   system: string;
   variants: Variant[];
   demo: boolean;
+  sourceModel?: string;
   evidence?: Evidence;
   editorial?: Partial<
     Record<
@@ -111,6 +127,45 @@ export const money = (n: number) =>
   );
 export const activePrice = (p: Product, now = Date.now()) =>
   p.was && p.end && now >= p.end ? p.was : p.price;
+export function skuPrice(p: Product, id: string) {
+  return p.variants.find((v) => v.id === id)?.price ?? activePrice(p);
+}
+export function selectOffer(p: Product, v: Variant): Product {
+  if (!v.listing || !v.price) return p;
+  const { name, desc, images, editorial, color } = v.listing;
+  return {
+    ...p,
+    selectedSku: v.id,
+    name,
+    desc,
+    images,
+    editorial,
+    color,
+    price: v.price,
+    was: v.was,
+    end: undefined,
+  };
+}
+export function offerImage(p: Product, id?: string) {
+  const listing = id ? p.variants.find((v) => v.id === id)?.listing : undefined;
+  return listing?.images[0] || p.images?.[0] || picture(p.photo);
+}
+// Show the lowest price a shopper can actually buy, then the lowest sold-out option.
+export function bestOffer(p: Product, variants: Variant[]): Product {
+  const best = variants.reduce((a, b) => {
+    if (Boolean(a.stock) !== Boolean(b.stock)) return a.stock ? a : b;
+    return (a.price ?? p.price) <= (b.price ?? p.price) ? a : b;
+  });
+  return selectOffer({ ...p, variants }, best);
+}
+export function matchingOffer(p: Product, match: (v: Variant) => boolean) {
+  if (!p.selectedSku) return p;
+  const variants = p.variants.filter(match);
+  return variants.length ? bestOffer(p, variants) : undefined;
+}
+export function offerRange(p: Product) {
+  return p.variants.some((v) => v.price !== undefined && v.price !== p.price);
+}
 export const pathFor = (p: Product, id?: string) =>
   "/products/" + p.slug + (id ? "?variant=" + encodeURIComponent(id) : "");
 export const picture = (n: number) => "/gear/" + (photoNames[n] || n) + ".webp";
@@ -647,6 +702,8 @@ export function seed() {
   });
   return products;
 }
+export const isFreightItem = (p?: Product) =>
+  p?.cat === "vehicle-safety/seats" && p.sourceModel !== "Seat Back Brace";
 export const byId = (all: Product[], id: string) =>
   all.find((p) => p.variants.some((v) => v.id === id));
 export function stock(p: Product, all: Product[]) {
@@ -677,8 +734,11 @@ export function group(p: Product, key: string) {
     p.cat === key ||
     p.cat.startsWith(key + "/") ||
     (key === "karting" && p.cat === "helmets/karting") ||
-    (key === "sale" && !!p.was && p.was > activePrice(p)) ||
-    key === "brands/" + p.brand.toLowerCase()
+    (key === "sale" &&
+      (p.selectedSku
+        ? p.variants.some((v) => !!v.was && !!v.price && v.was > v.price)
+        : !!p.was && p.was > activePrice(p))) ||
+    key === brandPath(p.brand)
   );
 }
 export const listPath = (k: string) =>
@@ -689,6 +749,7 @@ export const listPath = (k: string) =>
   k === "sale" ||
   k.startsWith("brands/");
 export const titleFor = (k: string) =>
+  brandFor(k)?.name ||
   (Object.hasOwn(nav, k) ? nav[k] : "") ||
   (Object.hasOwn(leaves, k) ? leaves[k] : "") ||
   (
@@ -697,6 +758,13 @@ export const titleFor = (k: string) =>
       cart: "Shopping cart",
       contact: "Contact us",
       about: "About Apex Relay",
+      shipping: "Shipping & delivery",
+      returns: "Returns & refunds",
+      warranty: "Warranty & product issues",
+      payments: "Payment methods",
+      privacy: "Privacy policy",
+      terms: "Terms of sale",
+      support: "Customer support",
       "returns/start": "Start a return",
       "orders/track": "Track an order",
       "guides/seat-fit": "Vehicle safety fit guide",
@@ -735,6 +803,7 @@ export function search(p: Product, q: string) {
       p.system,
       p.name,
       p.brand,
+      p.sourceModel,
       p.slug,
       p.cat,
       leaves[p.cat],

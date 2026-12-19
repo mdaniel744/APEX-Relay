@@ -1,4 +1,6 @@
-import { notFound } from "next/navigation";
+import { CarePage } from "../care";
+import { notFound, permanentRedirect } from "next/navigation";
+import { ecomDestination } from "../../lib/ecom-links";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { paymentOptions } from "../../lib/payment-options";
@@ -13,10 +15,12 @@ import {
 } from "../../lib/seo";
 import { PAGE_SIZE } from "../../lib/collections-content";
 import { snapshot } from "../../lib/storage";
-import { listPath, titleFor, group, picture, Product } from "../../lib/catalog";
+import { listPath, titleFor, group, picture } from "../../lib/catalog";
+import { brandFor } from "../../lib/brands";
+import { BrandDirectory, BrandGuide } from "../brand-guide";
 import { guides, policies } from "../../lib/info";
 import { StoreProvider, CartPage } from "../bag";
-import { Home, Header, Footer } from "../store";
+import { Home, Header, Footer, CatalogNotice } from "../store";
 import { Detail, Kit } from "../product";
 import { Listing, Compare, Crumbs } from "../collections";
 import { Checkout, Orders, Contact } from "../orders";
@@ -40,7 +44,15 @@ function toQuery(params: Awaited<Props["searchParams"]>) {
 }
 export async function generateMetadata({ params, searchParams }: Props) {
   const k = routeName((await params).path);
-  const { products, policies } = await store();
+  const { products, policies, catalogSource } = await store();
+  if (
+    catalogSource === "unavailable" &&
+    (k.startsWith("products/") || listPath(k))
+  )
+    return {
+      title: "Equipment temporarily unavailable",
+      robots: { index: false, follow: true },
+    };
   const p = products.find((v) => "products/" + v.slug === k);
   return routeMeta(
     origin((await headers()).get("host")),
@@ -78,27 +90,17 @@ function TextPage({ k, text }: { k: string; text: string }) {
     </article>
   );
 }
-function Directory({ k, all }: { k: string; all: Product[] }) {
-  const guidesPage = k === "fit-guides",
-    brands = k === "brands";
+function Directory({ k }: { k: string }) {
+  const guidesPage = k === "fit-guides";
   const entries = guidesPage
     ? Object.keys(guides).map(
         (v, i) => ["guides/" + v, titleFor(v), [1, 2, 5, 19, 9][i]] as const,
       )
-    : brands
-      ? [...new Set(all.map((p) => p.brand))].map(
-          (b) =>
-            [
-              "brands/" + b.toLowerCase(),
-              b,
-              all.find((v) => v.brand === b)!.photo,
-            ] as const,
-        )
-      : ([
-          ["motorcycle/custom", "Custom motorcycle suits", 20],
-          ["support?topic=Custom%20auto%20suit", "Custom driver suits", 2],
-          ["support?topic=Driver%20cooling", "Driver cooling", 24],
-        ] as const);
+    : ([
+        ["motorcycle/custom", "Custom motorcycle suits", 20],
+        ["support?topic=Custom%20auto%20suit", "Custom driver suits", 2],
+        ["support?topic=Driver%20cooling", "Driver cooling", 24],
+      ] as const);
   return (
     <>
       <h1>{titleFor(k)}</h1>
@@ -121,14 +123,26 @@ export default async function Page({ params, searchParams }: Props) {
   const k = routeName((await params).path),
     query = toQuery(await searchParams);
   const base = origin((await headers()).get("host"));
-  const { products: records, slides, policies: overrides } = await store();
+  const {
+    products: records,
+    catalogSource,
+    revision,
+    slides,
+    policies: overrides,
+    contact,
+  } = await store();
   const products = records.map((item) => {
     const safe = { ...item };
     delete safe.evidence;
     return safe;
   });
   const p = products.find((v) => "products/" + v.slug === k);
+  if (!p) {
+    const destination = ecomDestination(k, products);
+    if (destination) permanentRedirect(destination);
+  }
   if (
+    catalogSource !== "unavailable" &&
     k.startsWith("products/") &&
     (!p || (query.variant && !p.variants.some((v) => v.id === query.variant)))
   )
@@ -141,6 +155,7 @@ export default async function Page({ params, searchParams }: Props) {
   );
   if (
     category &&
+    catalogSource !== "unavailable" &&
     (!Number.isSafeInteger(page) ||
       page < 1 ||
       (!isFiltered &&
@@ -151,29 +166,50 @@ export default async function Page({ params, searchParams }: Props) {
           )))
   )
     notFound();
+  const brand = brandFor(k);
   const schema = p
     ? [productSchema(p, products, base), breadcrumbSchema(base, k, p)]
-    : category && !isFiltered
-      ? [listSchema(base, k, products, page), breadcrumbSchema(base, k)]
-      : !k
-        ? [
-            {
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "Apex Relay",
-              url: base + "/",
-            },
-          ]
-        : k.startsWith("guides/")
-          ? [breadcrumbSchema(base, k)]
-          : [];
+    : brand
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Brand",
+            name: brand.name,
+            description: brand.description,
+            url: base + "/" + k,
+            ...(brand.logo ? { logo: base + brand.logo } : {}),
+          },
+          breadcrumbSchema(base, k),
+        ]
+      : category && !isFiltered
+        ? [listSchema(base, k, products, page), breadcrumbSchema(base, k)]
+        : !k
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "Apex Relay",
+                url: base + "/",
+              },
+            ]
+          : k.startsWith("guides/")
+            ? [breadcrumbSchema(base, k)]
+            : [];
   function contents() {
+    if (
+      !products.length &&
+      (k === "shop" ||
+        (catalogSource === "unavailable" &&
+          (listPath(k) || k.startsWith("products/"))))
+    )
+      return <CatalogNotice unavailable={catalogSource === "unavailable"} />;
     if (p)
       return (
         <Detail
           p={p}
           id={
             query.variant ||
+            p.selectedSku ||
             p.variants.find((v) => v.stock)?.id ||
             p.variants[0].id
           }
@@ -214,6 +250,8 @@ export default async function Page({ params, searchParams }: Props) {
     )
       return (
         <Contact
+          details={contact}
+          supportPage={k === "support"}
           mode={
             k === "motorcycle/custom"
               ? "Custom"
@@ -224,10 +262,20 @@ export default async function Page({ params, searchParams }: Props) {
           topic={query.topic}
         />
       );
-    if (["fit-guides", "brands", "special-orders"].includes(k))
-      return <Directory k={k} all={products} />;
+    if (k === "brands") return <BrandDirectory />;
+    if (brand) {
+      const stocked = products.some((item) => group(item, k));
+      return (
+        <>
+          {stocked && <Listing route={k} initial={query} />}
+          <BrandGuide brand={brand} stocked={stocked} />
+        </>
+      );
+    }
+    if (["fit-guides", "special-orders"].includes(k))
+      return <Directory k={k} />;
     if (Object.hasOwn(policies, k))
-      return <TextPage k={k} text={overrides[k] || policies[k]} />;
+      return <CarePage k={k} override={overrides[k]} />;
     const guide = k.split("/")[1];
     if (k === "guides/" + guide && Object.hasOwn(guides, guide))
       return <TextPage k={guide} text={guides[guide]} />;
@@ -241,7 +289,7 @@ export default async function Page({ params, searchParams }: Props) {
       : products.some((p) => group(p, slide.href.slice(1))),
   );
   return (
-    <StoreProvider all={products}>
+    <StoreProvider all={products} revision={revision}>
       {schema.map((item, i) => (
         <script
           key={i}
@@ -256,16 +304,14 @@ export default async function Page({ params, searchParams }: Props) {
             <Crumbs route={k} p={p} />
             {contents()}
           </div>
-        ) : available.length ? (
-          <Home slides={available} />
         ) : (
-          <div className="wrap section">
-            <h1>Apex Relay</h1>
-            <a href="/shop">Shop equipment</a>
-          </div>
+          <Home
+            slides={available}
+            unavailable={catalogSource === "unavailable"}
+          />
         )}
       </main>
-      <Footer />
+      <Footer details={contact} />
     </StoreProvider>
   );
 }
