@@ -257,6 +257,10 @@ export function routeMeta(
   return {
     title,
     description,
+    verification:
+      k === ""
+        ? { google: "GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk" }
+        : undefined,
     alternates: { canonical: url },
     robots: visible
       ? {

@@ -65,6 +65,16 @@ export async function auditIndexing(localBase = origin, local = fetch) {
   const errors = [];
   for (const path of paths) {
     const html = await fetchPage(path);
+    if (path === "/") {
+      const head = html
+        .split(/<body\b/i)[0]
+        .match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+      assert.match(
+        head ?? "",
+        /<meta name="google-site-verification" content="GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk"\s*\/?>/,
+        "Google verification tag missing from the homepage head",
+      );
+    }
     assert.equal(canonical(html), origin + path, path);
     assert.match(html, /<meta name="robots" content="index, follow"/, path);
     assert.match(
