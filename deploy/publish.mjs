@@ -36,8 +36,7 @@ export function remoteCommand(sha) {
   ].join("; ");
 }
 
-async function publish() {
-  const remote = remoteCommand(process.argv[2]);
+export function workstationSettings() {
   const env = process.env;
   const data = path.resolve(root, env.APEX_DATA_DIR || "data");
   const { summary } = JSON.parse(
@@ -57,9 +56,13 @@ async function publish() {
   const key = settings.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || key.length < 40)
     throw Error("The dashboard server credential is missing.");
-  console.log(
-    "Connecting to Namecheap. Enter the VPS password only at the OpenSSH prompt if requested.",
-  );
+  return { storeId: summary.storeId, key };
+}
+
+async function publish() {
+  const remote = remoteCommand(process.argv[2]);
+  const settings = workstationSettings();
+  console.log("Connecting to Namecheap using the configured SSH identity.");
   const ssh = spawn(
     "ssh",
     [
@@ -80,7 +83,7 @@ async function publish() {
     },
   );
   ssh.stdin.on("error", () => {});
-  ssh.stdin.end(JSON.stringify({ storeId: summary.storeId, key }));
+  ssh.stdin.end(JSON.stringify(settings));
   const code = await new Promise((resolve, reject) => {
     ssh.once("error", reject);
     ssh.once("close", resolve);
