@@ -4,7 +4,23 @@ import { parseEnv } from "node:util";
 import { DatabaseSync, backup } from "node:sqlite";
 import path from "node:path";
 
-export function linkedConfig(previous, { storeId, key }) {
+const projectRef = "wizrktgdocaemfkzlkxp";
+// Only the public anon (or publishable) key may reach the server.
+export function isPublicKey(key) {
+  if (typeof key !== "string" || !/^[A-Za-z0-9._-]{40,2048}$/.test(key))
+    return false;
+  if (key.startsWith("sb_publishable_")) return true;
+  const parts = key.split(".");
+  if (parts.length !== 3) return false;
+  try {
+    const claims = JSON.parse(Buffer.from(parts[1], "base64url").toString());
+    return claims?.role === "anon" && claims?.ref === projectRef;
+  } catch {
+    return false;
+  }
+}
+
+export function linkedConfig(previous, { storeId, anonKey }) {
   const settings = parseEnv(previous);
   if (
     settings.APEX_ORIGIN !== "https://www.apexrelaysports.com" ||
@@ -13,45 +29,47 @@ export function linkedConfig(previous, { storeId, key }) {
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(
       storeId,
     ) ||
-    typeof key !== "string" ||
-    !/^[A-Za-z0-9._-]{40,2048}$/.test(key)
+    !isPublicKey(anonKey)
   ) {
     throw Error(
       "Apex Relay configuration mismatch. Stopping before the release.",
     );
   }
+  // Drops any dashboard secret left from older releases.
   const keep = previous
     .split(/\r?\n/)
     .filter(
-      (l) => !/^\s*APEX_ECOM_(STORE_ID|SERVICE_ROLE_KEY|REQUIRED)\s*=/.test(l),
+      (l) =>
+        !/^\s*APEX_ECOM_(STORE_ID|ANON_KEY|SERVICE_ROLE_KEY|REQUIRED)\s*=/.test(
+          l,
+        ),
     );
+  while (keep.length && !keep.at(-1).trim()) keep.pop();
   return [
     ...keep,
     "APEX_ECOM_STORE_ID=" + storeId,
-    "APEX_ECOM_SERVICE_ROLE_KEY=" + key,
+    "APEX_ECOM_ANON_KEY=" + anonKey,
     "APEX_ECOM_REQUIRED=1",
     "",
   ].join("\n");
 }
 
+// Runs on the VPS with the public key only. The owner, name and domain checks
+// need the dashboard secret, so deploy/publish.mjs runs them on the workstation
+// before anything is sent here.
 async function prepare() {
   process.umask(0o077);
-  const { storeId, key } = JSON.parse(readFileSync(0, "utf8"));
+  const { storeId, anonKey } = JSON.parse(readFileSync(0, "utf8"));
   const config = linkedConfig(readFileSync("/etc/apex-relay.env", "utf8"), {
     storeId,
-    key,
+    anonKey,
   });
-  const project = "https://wizrktgdocaemfkzlkxp.supabase.co/rest/v1/";
+  const project = "https://" + projectRef + ".supabase.co/rest/v1/";
   async function get(table, params) {
     const res = await fetch(
       project + table + "?" + new URLSearchParams(params),
       {
-        headers: {
-          apikey: key,
-          ...(key.startsWith("sb_secret_")
-            ? {}
-            : { Authorization: "Bearer " + key }),
-        },
+        headers: { apikey: anonKey, Authorization: "Bearer " + anonKey },
         redirect: "error",
         signal: AbortSignal.timeout(18000),
       },
@@ -62,17 +80,9 @@ async function prepare() {
       );
     return res.json();
   }
-  const stores = await get("stores", {
-    id: "eq." + storeId,
-    select: "id,name,domain",
-  });
-  if (
-    stores.length !== 1 ||
-    stores[0].id !== storeId ||
-    stores[0].name.trim().toLowerCase() !== "apex relay" ||
-    !/^(https:\/\/)?(www\.)?apexrelaysports\.com\/?$/i.test(stores[0].domain)
-  )
-    throw Error("The store ID is not linked to Apex Relay.");
+  const stores = await get("stores", { id: "eq." + storeId, select: "id" });
+  if (stores.length !== 1 || stores[0].id !== storeId)
+    throw Error("The store ID is not visible in ECOM.");
   const active = await get("products", {
     store_id: "eq." + storeId,
     select: "id",

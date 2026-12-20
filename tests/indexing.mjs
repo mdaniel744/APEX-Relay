@@ -9,11 +9,24 @@ import catalog from "../lib/ecom-catalog.ts";
 import storage from "../lib/storage.ts";
 
 import { origin, auditIndexing } from "../deploy/indexing.mjs";
+const anonFixture = () =>
+  [
+    { alg: "HS256", typ: "JWT" },
+    {
+      iss: "supabase",
+      ref: "wizrktgdocaemfkzlkxp",
+      role: "anon",
+      nonce: randomUUID(),
+    },
+  ]
+    .map((part) => Buffer.from(JSON.stringify(part)).toString("base64url"))
+    .concat("test-only-signature")
+    .join(".");
 const storeId = randomUUID();
 Object.assign(process.env, {
   APEX_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), "apex-index-")),
   APEX_ECOM_STORE_ID: storeId,
-  APEX_ECOM_SERVICE_ROLE_KEY: "fixture-" + randomUUID(),
+  APEX_ECOM_ANON_KEY: anonFixture(),
   APEX_ORIGIN: origin,
   APEX_PUBLIC_STORE: "false",
   APEX_LIVE_PAYMENTS: "false",

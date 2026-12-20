@@ -45,13 +45,36 @@ function readConnection(): Connection | undefined {
     );
   return data;
 }
+const projectRef = new URL(project).hostname.split(".")[0];
+// The storefront reads ECOM with the public anon (or publishable) key only.
+// Row-level security limits it to active catalog rows. A secret key is refused,
+// so the store pauses instead of running with dashboard-wide access.
+export function isPublicKey(key: string) {
+  if (key.startsWith("sb_publishable_")) return key.length > 20;
+  const [, body] = key.split(".");
+  if (!body || key.split(".").length !== 3) return false;
+  try {
+    const claims = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+    return claims?.role === "anon" && claims?.ref === projectRef;
+  } catch {
+    return false;
+  }
+}
+function storefrontKey() {
+  const key = process.env.APEX_ECOM_ANON_KEY?.trim();
+  if (key) return key;
+  const file =
+    process.env.APEX_LOCAL_PREVIEW === "1" &&
+    process.env.APEX_ECOM_DASHBOARD_ENV;
+  return file ? dashboardPublicKey(file) : "";
+}
 export function storefrontBinding() {
   const pin = process.env.APEX_ECOM_STORE_ID?.trim();
   const prior = readConnection()?.summary;
   const storeId = pin || prior?.storeId;
   if (
     !storeId &&
-    !process.env.APEX_ECOM_SERVICE_ROLE_KEY &&
+    !process.env.APEX_ECOM_ANON_KEY &&
     process.env.APEX_ECOM_REQUIRED !== "1"
   )
     return null;
@@ -61,30 +84,26 @@ export function storefrontBinding() {
     (pin && prior && pin !== prior.storeId)
   )
     throw Error("ECOM store ID does not match the verified link.");
-  const file =
-    process.env.APEX_LOCAL_PREVIEW === "1" &&
-    process.env.APEX_ECOM_DASHBOARD_ENV;
-  const key =
-    process.env.APEX_ECOM_SERVICE_ROLE_KEY ||
-    (file ? dashboardCredential(file) : "");
-  if (!key) throw Error("Missing ECOM server configuration.");
+  const key = storefrontKey();
+  if (!key || !isPublicKey(key))
+    throw Error("Missing ECOM server configuration.");
   return { storeId, key };
 }
+// Catalogue writes run from the workstation (Sync-Apex-ECOM.cmd), never from the server.
+export const workstationSync =
+  "Catalogue import runs from the workstation: Sync-Apex-ECOM.cmd";
 export function ecomStatus() {
-  const previous = readConnection()?.summary;
-  const configured =
-    !!process.env.APEX_ECOM_SERVICE_ROLE_KEY &&
-    !!process.env.APEX_ECOM_STORE_ID;
-  return {
-    last: previous,
-    canSync:
-      configured ||
-      !!(
-        previous &&
-        process.env.APEX_LOCAL_PREVIEW === "1" &&
-        process.env.APEX_ECOM_DASHBOARD_ENV
-      ),
-  };
+  return { last: readConnection()?.summary };
+}
+export function dashboardPublicKey(filename: string) {
+  const env = parseEnv(readFileSync(filename, "utf8"));
+  if (env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") !== project)
+    throw Error("The ECOM dashboard points to another project.");
+  return (
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    ""
+  );
 }
 export function dashboardCredential(filename: string) {
   const env = parseEnv(readFileSync(filename, "utf8"));
@@ -95,14 +114,6 @@ export function dashboardCredential(filename: string) {
   if (!env.SUPABASE_SERVICE_ROLE_KEY)
     throw Error("The ECOM dashboard server configuration is incomplete.");
   return env.SUPABASE_SERVICE_ROLE_KEY;
-}
-export async function syncFromAdmin(products: Product[]) {
-  if (!ecomStatus().canSync)
-    throw Error("Finish linking this store with the ECOM sync command first.");
-  const key =
-    process.env.APEX_ECOM_SERVICE_ROLE_KEY ||
-    dashboardCredential(process.env.APEX_ECOM_DASHBOARD_ENV!);
-  return runSync(products, key, true);
 }
 
 export async function runSync(

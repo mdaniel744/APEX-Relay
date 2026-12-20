@@ -146,7 +146,7 @@ if (import.meta.main) {
       const parts = seal(
         process.argv[3],
         process.argv[4],
-        workstationSettings(),
+        await workstationSettings(),
       );
       console.log(parts.join("\n"));
     } else {

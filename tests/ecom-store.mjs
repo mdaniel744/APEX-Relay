@@ -22,10 +22,24 @@ Object.assign(process.env, {
 
 import catalog from "../lib/ecom-catalog.ts";
 import storage from "../lib/storage.ts";
+const anonFixture = () =>
+  [
+    { alg: "HS256", typ: "JWT" },
+    {
+      iss: "supabase",
+      ref: "wizrktgdocaemfkzlkxp",
+      role: "anon",
+      nonce: randomUUID(),
+    },
+  ]
+    .map((part) => Buffer.from(JSON.stringify(part)).toString("base64url"))
+    .concat("test-only-signature")
+    .join(".");
 const store = randomUUID(),
-  key = "test-only-" + randomUUID();
+  key = anonFixture();
 process.env.APEX_ECOM_STORE_ID = store;
-process.env.APEX_ECOM_SERVICE_ROLE_KEY = key;
+process.env.APEX_ECOM_ANON_KEY = key;
+delete process.env.APEX_ECOM_SERVICE_ROLE_KEY;
 const { rows } = catalog.catalogPlan(storage.initial().products, store);
 const sku = rows.products.find((p) => p.sku === "AR-019-02");
 const other = rows.products.find((p) => p.sku === "AR-019-01");

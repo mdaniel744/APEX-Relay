@@ -1,6 +1,6 @@
 import { catalogSource } from "../../../lib/ecom-read";
 import { publicContact, businessFields } from "../../../lib/business";
-import { ecomStatus, syncFromAdmin } from "../../../lib/ecom-run";
+import { ecomStatus, workstationSync } from "../../../lib/ecom-run";
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -398,12 +398,8 @@ export async function POST(req: NextRequest) {
           { error: "Administrator access required." },
           { status: 403 },
         );
-      const products = await transact((s) => s.products, false);
-      const result = await syncFromAdmin(products);
-      await transact((s) =>
-        audit(s, "Verified ECOM sync / " + result.variants + " SKUs"),
-      );
-      return send({ ok: true });
+      // The server holds only the public read key. Writes run on the workstation.
+      return NextResponse.json({ error: workstationSync }, { status: 409 });
     }
     if (a === "bank-receipt") {
       if (role !== "admin")

@@ -10,7 +10,6 @@ type Panel = State & {
   liveInventory?: { sku: string; name: string; price: number; stock: number }[];
   ecom?: {
     last?: SyncSummary;
-    canSync: boolean;
     source: "local" | "ecom" | "unavailable";
     visible: number;
     checkedAt?: number;
@@ -38,7 +37,6 @@ export function Admin() {
     [ok, enable] = useState(false),
     [slug, pick] = useState(""),
     [policy, page] = useState("shipping");
-  const [syncing, setSyncing] = useState(false);
   async function load() {
     const d = await ask<Panel>("dashboard");
     set(d);
@@ -224,32 +222,17 @@ export function Admin() {
             </>
           ) : (
             <p className="note">
-              No verified sync yet. Link this store with the ECOM sync command
-              on the computer running Apex Relay.
+              No sync receipt is stored here. The workstation keeps the record
+              of each verified import.
             </p>
           )}
-          {s.ecom.canSync && (
-            <button
-              className="secondary"
-              disabled={syncing}
-              onClick={async () => {
-                setSyncing(true);
-                try {
-                  await post("ecom-sync");
-                } finally {
-                  setSyncing(false);
-                }
-              }}
-            >
-              {syncing
-                ? "Checking products and images…"
-                : "Sync catalog to ECOM"}
-            </button>
-          )}
+          <p className="note">
+            Catalogue import runs from the workstation: Sync-Apex-ECOM.cmd
+          </p>
           <p>
-            Use the sync button to import new models as drafts with zero stock.
-            Dashboard changes appear automatically. Orders and payments stay in
-            Apex Relay.
+            The import adds new models as drafts with zero stock. Dashboard
+            changes appear automatically. Orders and payments stay in Apex
+            Relay.
           </p>
         </section>
       )}
