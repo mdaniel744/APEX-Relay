@@ -158,7 +158,6 @@ export function CartEmpty() {
   );
 }
 
-
 function CartItem({
   line,
   index,
@@ -182,11 +181,22 @@ function CartItem({
     selected: string,
     onChange: (sku: string) => void,
   ) {
+    const multipleColors =
+      new Set(item.variants.map((o) => o.listing?.color || item.color)).size >
+      1;
     return (
       <label className="purchase-size">
-        <span>{item === p ? "Size" : item.name}</span>
+        <span>
+          {item === p
+            ? multipleColors
+              ? "Color and size"
+              : "Size"
+            : item.name}
+        </span>
         <select
-          aria-label={"Size of " + item.name}
+          aria-label={
+            (multipleColors ? "Color and size of " : "Size of ") + item.name
+          }
           value={selected}
           onChange={(e) => onChange(e.target.value)}
         >
@@ -198,6 +208,7 @@ function CartItem({
                 value={opt.id}
                 disabled={available < line.qty}
               >
+                {multipleColors && (opt.listing?.color || item.color) + " · "}
                 {sizeText(item, opt.size)}
                 {available === 0
                   ? " · Unavailable"

@@ -67,6 +67,14 @@ export function productSchema(
   const content = productContent(p);
   const visible = reviews.filter((r) => r.slug === p.slug);
   const { count, average } = reviewSummary(visible);
+  const axes = [
+    ...(new Set(p.variants.map((v) => v.size)).size > 1
+      ? ["https://schema.org/size"]
+      : []),
+    ...(new Set(p.variants.map((v) => v.listing?.color || p.color)).size > 1
+      ? ["https://schema.org/color"]
+      : []),
+  ];
   const common = {
     description: summary(p),
     category: leaves[p.cat],
@@ -123,7 +131,7 @@ export function productSchema(
           url: base + pathFor(p),
           name: content.title,
           productGroupID: p.slug,
-          variesBy: ["https://schema.org/size"],
+          ...(axes.length && { variesBy: axes }),
           hasVariant: variants,
         }
       : variants[0]),

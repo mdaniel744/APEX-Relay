@@ -2,20 +2,18 @@
 
 import { useState } from "react";
 import { ChevronDown, Download, ExternalLink, Search } from "lucide-react";
+import {
+  jacketPath,
+  requestPath,
+  type GearCandidate,
+  type SourceVariant,
+} from "../lib/sourcing";
 
-export type HelmetCandidate = {
-  slug: string;
-  brand: string;
-  model: string;
-  cat: string;
-  type: string;
-  desc: string;
-  source: string;
-  retailer: string;
-  observedPriceCents: number;
-  observedPriceMaxCents: number;
-  checkedOn: string;
-};
+export type HelmetCandidate = GearCandidate;
+
+function categoryLabel(item: GearCandidate) {
+  return item.cat === jacketPath ? "Jackets" : "Helmets";
+}
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -26,7 +24,7 @@ const date = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-function retailerLink({ retailer, source }: HelmetCandidate) {
+function retailerLink({ retailer, source }: GearCandidate) {
   if (
     retailer === "Cycle Gear" &&
     /^https:\/\/www\.cyclegear\.com\/gear\/[a-z0-9-]+$/.test(source)
@@ -45,14 +43,28 @@ function csvCell(value: string) {
   return '"' + safe.replaceAll('"', '""') + '"';
 }
 
-function sourcingCsv(rows: HelmetCandidate[]) {
+function photosFor(item: GearCandidate, option: SourceVariant) {
+  return item.photos.filter(
+    (photo) => option.color && photo.color === option.color,
+  );
+}
+
+function sourcingCsv(rows: GearCandidate[]) {
+  const variants = rows.flatMap((item) =>
+    item.variants.map((option) => ({
+      item,
+      option,
+      photos: photosFor(item, option),
+    })),
+  );
+  const photoSlots = Array.from(
+    { length: Math.max(1, ...variants.map((v) => v.photos.length)) },
+    (_, index) => index,
+  );
   const blanks = [
     "Supplier",
     "Supplier SKU",
-    "MPN",
     "GTIN",
-    "Size",
-    "Color",
     "Image rights reference",
     "Confirmed quantity",
     "Stock checked on",
@@ -62,8 +74,13 @@ function sourcingCsv(rows: HelmetCandidate[]) {
     [
       "Brand",
       "Model",
-      "Helmet type",
+      "Type",
       "Category",
+      "Color",
+      "Size",
+      "MPN",
+      "Inquiry gallery",
+      ...photoSlots.map((i) => "Photo URL " + (i + 1)),
       "Summary",
       "Retailer",
       "Listing URL",
@@ -72,11 +89,16 @@ function sourcingCsv(rows: HelmetCandidate[]) {
       "Price checked on",
       ...blanks,
     ],
-    ...rows.map((c) => [
+    ...variants.map(({ item: c, option, photos }) => [
       c.brand,
       c.model,
       c.type,
       c.cat,
+      option.color,
+      option.size,
+      option.mpn || "",
+      new URL(requestPath(c), "https://www.apexrelaysports.com").href,
+      ...photoSlots.map((i) => photos[i]?.url || ""),
       c.desc,
       c.retailer,
       retailerLink(c),
@@ -90,13 +112,13 @@ function sourcingCsv(rows: HelmetCandidate[]) {
     .join("\r\n");
 }
 
-function downloadCsv(rows: HelmetCandidate[], scope: "shortlist" | "results") {
+function downloadCsv(rows: GearCandidate[], scope: "shortlist" | "results") {
   const url = URL.createObjectURL(
     new Blob(["\uFEFF", sourcingCsv(rows)], { type: "text/csv;charset=utf-8" }),
   );
   const a = document.createElement("a");
   a.href = url;
-  a.download = `apex-relay-helmet-${scope}.csv`;
+  a.download = `apex-relay-gear-${scope}.csv`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -107,32 +129,122 @@ function normalize(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+const shortSizes: Record<string, string> = {
+  s: "sm",
+  m: "md",
+  l: "lg",
+  xxl: "2xl",
+  xxs: "2xs",
+};
+function matchOptions(item: GearCandidate, words: string[]) {
+  if (!words.length) return item.variants;
+  const keywords = [
+    item.brand,
+    item.model,
+    item.type,
+    item.cat,
+    item.desc,
+    item.retailer,
+  ].map(normalize);
+  return item.variants.filter((option) => {
+    const size = normalize(option.size);
+    const color = normalize(option.color);
+    const mpn = normalize(option.mpn || "");
+    return words.every((word) => {
+      if (
+        /^(?:[2-9]?x[ls]|xx[ls]|s|sm|m|md|l|lg|xssm|xl2xl|[3-6]\d)$/.test(word)
+      )
+        return size === word || size === shortSizes[word];
+      return (
+        size === word ||
+        mpn.includes(word) ||
+        color.includes(word) ||
+        keywords.some((field) => field.includes(word))
+      );
+    });
+  });
+}
+
+function VariantTable({ item, name }: { item: GearCandidate; name: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="researchVariants"
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>
+        {item.variants.length}{" "}
+        {item.variants.length === 1 ? "variant" : "variants"}{" "}
+        <ChevronDown size={15} aria-hidden />
+      </summary>
+      {open && (
+        <div
+          className="researchTable"
+          role="region"
+          aria-label={name + " options"}
+          tabIndex={0}
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Color</th>
+                <th>Size</th>
+                <th>MPN</th>
+                <th>Photos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {item.variants.map((v) => (
+                <tr key={v.color + "|" + v.size}>
+                  <td>{v.color}</td>
+                  <td>{v.size}</td>
+                  <td>{v.mpn || "Unconfirmed"}</td>
+                  <td>{photosFor(item, v).length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </details>
+  );
+}
+
 export function ProductResearch({
   candidates,
 }: {
-  candidates: HelmetCandidate[];
+  candidates: GearCandidate[];
 }) {
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("");
+  const [category, setCategory] = useState("");
   const [type, setType] = useState("");
   const [shortlistOnly, setShortlistOnly] = useState(false);
   const [selected, setSelected] = useState(new Set<string>());
   const shortlist = candidates.filter((c) => selected.has(c.slug));
-  const words = search.split(/\s+/).map(normalize);
-  const results = (shortlistOnly ? shortlist : candidates).filter((c) => {
-    if ((brand && c.brand !== brand) || (type && c.type !== type)) return false;
-    const text = normalize(
-      [c.brand, c.model, c.type, c.desc, c.retailer].join(" "),
-    );
-    return words.every((word) => text.includes(word));
+  const words = search.split(/\s+/).map(normalize).filter(Boolean);
+  const categoryItems = candidates.filter(
+    (item) => !category || categoryLabel(item) === category,
+  );
+  const results = categoryItems.flatMap((c) => {
+    if (
+      (shortlistOnly && !selected.has(c.slug)) ||
+      (brand && c.brand !== brand) ||
+      (type && c.type !== type)
+    )
+      return [];
+    const variants = matchOptions(c, words);
+    return variants.length ? [{ ...c, variants }] : [];
   });
+  const countVariants = (items: GearCandidate[]) =>
+    items.reduce((total, c) => total + c.variants.length, 0);
   const checked = results.filter((c) => selected.has(c.slug)).length;
   const options = (key: "type" | "brand") =>
-    [...new Set(candidates.map((c) => c[key]))]
+    [...new Set(categoryItems.map((c) => c[key]))]
       .sort((a, b) => a.localeCompare(b, "en"))
       .map((name) => <option key={name}>{name}</option>);
 
-  function select(rows: HelmetCandidate[], add: boolean) {
+  function select(rows: GearCandidate[], add: boolean) {
     setSelected((current) => {
       const next = new Set(current);
       for (const row of rows) {
@@ -145,6 +257,7 @@ export function ProductResearch({
 
   function resetFilters() {
     setSearch("");
+    setCategory("");
     setBrand("");
     setType("");
     setShortlistOnly(false);
@@ -155,26 +268,26 @@ export function ProductResearch({
       <div className="stack box researchIntro">
         <div className="eyebrow">
           <i />
-          Motorcycle helmets
+          Helmets &amp; jackets
         </div>
-        <h2>Product research</h2>
+        <h2>Gear sourcing</h2>
         <p>
-          Compare retailer listings and export a sourcing worksheet. Prices are
-          references in USD. Shortlists last until you leave this tab.
+          Compare retailer prices in USD. Export matching variants or shortlist
+          entire models. Your shortlist lasts until you leave this tab.
         </p>
         <details>
           <summary>
-            Before listing a helmet <ChevronDown size={18} aria-hidden />
+            Before enabling sales <ChevronDown size={18} aria-hidden />
           </summary>
           <ol>
             <li>
-              Use one worksheet row per size and color. Match the supplier SKU,
-              manufacturer part number (MPN) and GTIN to the supplier’s variant
-              sheet.
+              Each worksheet row represents a listed color and size combination.
+              Check its manufacturer part number (MPN), supplier SKU and GTIN
+              against the supplier's variant sheet.
             </li>
             <li>
-              Use your own photos or record written permission to use the
-              supplier’s images.
+              Photo links match the listed color. Blank photo fields need
+              sourcing. Check image rights before using any photos for sales.
             </li>
             <li>
               Confirm each variant’s available quantity and the date with the
@@ -190,11 +303,27 @@ export function ProductResearch({
             <Search aria-hidden size={17} />
             <input
               type="search"
-              placeholder="Model, feature or retailer"
+              placeholder="Model, color, size or MPN"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </span>
+        </label>
+        <label>
+          Category
+          <select
+            value={category}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setType("");
+              setBrand("");
+            }}
+          >
+            <option value="">All categories</option>
+            {[...new Set(candidates.map(categoryLabel))].sort().map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
         </label>
         <label>
           Brand
@@ -204,7 +333,7 @@ export function ProductResearch({
           </select>
         </label>
         <label>
-          Helmet type
+          Type
           <select value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">All types</option>
             {options("type")}
@@ -214,7 +343,7 @@ export function ProductResearch({
           type="button"
           className="under"
           onClick={resetFilters}
-          disabled={!search && !brand && !type && !shortlistOnly}
+          disabled={!search && !category && !brand && !type && !shortlistOnly}
         >
           Reset filters
         </button>
@@ -255,7 +384,8 @@ export function ProductResearch({
             disabled={!results.length}
             onClick={() => downloadCsv(results, "results")}
           >
-            <Download aria-hidden size={16} /> Results CSV
+            <Download aria-hidden size={16} /> Results CSV (
+            {countVariants(results)})
           </button>
           <button
             type="button"
@@ -263,7 +393,8 @@ export function ProductResearch({
             disabled={!shortlist.length}
             onClick={() => downloadCsv(shortlist, "shortlist")}
           >
-            <Download aria-hidden size={16} /> Shortlist CSV
+            <Download aria-hidden size={16} /> Shortlist CSV (
+            {countVariants(shortlist)})
           </button>
         </div>
       </div>
@@ -298,9 +429,24 @@ export function ProductResearch({
                       onChange={(e) => select([c], e.target.checked)}
                     />
                     <span>{name}</span>
-                    <small>{c.type}</small>
+                    <small>
+                      {categoryLabel(c)} · {c.type}
+                    </small>
                   </label>
                   <p>{c.desc}</p>
+                  <div className="researchVariantLinks">
+                    <a
+                      href={requestPath(c)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="under"
+                      aria-label={`Open inquiry gallery for ${name} in a new tab`}
+                    >
+                      Inquiry gallery <ExternalLink size={13} aria-hidden />
+                    </a>
+                    <span>{c.photos.length} photos</span>
+                  </div>
+                  <VariantTable item={c} name={name} />
                 </div>
                 <div className="researchPrice">
                   <strong>
@@ -334,10 +480,10 @@ export function ProductResearch({
           <h3>
             {shortlistOnly && !shortlist.length
               ? "Your shortlist is empty"
-              : "No matching helmets"}
+              : "No matching gear"}
           </h3>
           <button type="button" className="under" onClick={resetFilters}>
-            Show all helmets
+            Show all gear
           </button>
         </div>
       )}

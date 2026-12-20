@@ -11,6 +11,8 @@ import "./browse.css";
 import "./reviews.css";
 import "./research.css";
 import "./helmet-finder.css";
+import "./gear.css";
+import "./gear-detail.css";
 const geist = localFont({
   src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
   weight: "100 900",

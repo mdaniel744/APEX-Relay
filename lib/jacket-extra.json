@@ -1,0 +1,967 @@
+[
+  {
+    "slug": "dainese-air-frame-3-jacket",
+    "brand": "Dainese",
+    "model": "Air Frame 3 Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "Large mesh panels let air through the QuickDry shell on warm rides. A removable windproof liner takes the edge off cooler starts, and a zip lets you connect the jacket to riding pants.",
+    "source": "https://www.cyclegear.com/gear/dainese-air-frame-3-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 21630,
+    "observedPriceMaxCents": 21630,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Black/Black",
+      "Black/Black/White",
+      "Black/Black/Red",
+      "Light Grey/Light Grey/Black"
+    ],
+    "sizes": [
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62",
+      "64"
+    ],
+    "variants": [
+      {
+        "color": "Black/Black/Black",
+        "size": "44",
+        "mpn": "2017300055-691-44"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "46",
+        "mpn": "2017300055-691-46"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "48",
+        "mpn": "2017300055-691-48"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "50",
+        "mpn": "2017300055-691-50"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "52",
+        "mpn": "2017300055-691-52"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "54",
+        "mpn": "2017300055-691-54"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "56",
+        "mpn": "2017300055-691-56"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "58",
+        "mpn": "2017300055-691-58"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "60",
+        "mpn": "2017300055-691-60"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "62",
+        "mpn": "2017300055-691-62"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "64",
+        "mpn": "2017300055-691-64"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "44",
+        "mpn": "2017300055-948-44"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "46",
+        "mpn": "2017300055-948-46"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "48",
+        "mpn": "2017300055-948-48"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "50",
+        "mpn": "2017300055-948-50"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "52",
+        "mpn": "2017300055-948-52"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "54",
+        "mpn": "2017300055-948-54"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "56",
+        "mpn": "2017300055-948-56"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "58",
+        "mpn": "2017300055-948-58"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "60",
+        "mpn": "2017300055-948-60"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "62",
+        "mpn": "2017300055-948-62"
+      },
+      {
+        "color": "Black/Black/White",
+        "size": "64",
+        "mpn": "2017300055-948-64"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "44",
+        "mpn": "2017300055-P75-44"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "46",
+        "mpn": "2017300055-P75-46"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "48",
+        "mpn": "2017300055-P75-48"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "50",
+        "mpn": "2017300055-P75-50"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "52",
+        "mpn": "2017300055-P75-52"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "54",
+        "mpn": "2017300055-P75-54"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "56",
+        "mpn": "2017300055-P75-56"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "58",
+        "mpn": "2017300055-P75-58"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "60",
+        "mpn": "2017300055-P75-60"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "62",
+        "mpn": "2017300055-P75-62"
+      },
+      {
+        "color": "Black/Black/Red",
+        "size": "64",
+        "mpn": "2017300055-P75-64"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "44",
+        "mpn": "2017300055-74R-44"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "46",
+        "mpn": "2017300055-74R-46"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "48",
+        "mpn": "2017300055-74R-48"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "50",
+        "mpn": "2017300055-74R-50"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "52",
+        "mpn": "2017300055-74R-52"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "54",
+        "mpn": "2017300055-74R-54"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "56",
+        "mpn": "2017300055-74R-56"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "58",
+        "mpn": "2017300055-74R-58"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "60",
+        "mpn": "2017300055-74R-60"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "62",
+        "mpn": "2017300055-74R-62"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "64",
+        "mpn": "2017300055-74R-64"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/d782dc3e-0431-4c39-b391-5c17a77d66b2/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Main view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/ce7307f1-3b40-4fd6-86d0-c57d941c477d/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/d5ba9c8a-1e06-43e8-908e-62cd25737a94/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/c6bdd795-7917-4616-9ddd-02a308d269ee/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/db7cdec4-1607-4739-ba51-6499e22f6915/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/White",
+        "view": "Main view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055948017.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/dba2453e-8f1b-4b60-b270-445c0a692db2/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055948017.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/9f6f7e15-ab0d-4555-8e72-9348b04a075b/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055948017.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/9e0a960d-1fbe-4a29-9344-18cd8b72bfc4/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055948017.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/aaaafc07-4121-4a68-9759-fb0cc803cff6/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Red",
+        "view": "Main view",
+        "source": "https://www.dainese.com/mt/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055P75.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/8714797a-7bc9-4c9e-8560-96f5e03fe905/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/mt/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055P75.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/00762813-76d4-4169-a1eb-d932c36aaee2/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/mt/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055P75.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/3c6e296c-a960-4126-8e5c-22a072e34797/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/mt/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055P75.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/d81a756d-d097-40ab-98bf-18589821d943/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Main view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-201730005574R.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/5c11c260-55d1-461c-a657-8624ce735af9/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-201730005574R.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/74623b53-a1bb-40cf-a0fd-0ad26fb39d36/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-201730005574R.html"
+      }
+    ]
+  },
+  {
+    "slug": "dainese-air-frame-3-womens-jacket",
+    "brand": "Dainese",
+    "model": "Air Frame 3 Women's Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "This women's mesh jacket has adjustable sleeves and a windproof liner you can remove as the day warms up. Two outer pockets keep essentials close, while a waterproof inner pocket protects small items.",
+    "source": "https://www.revzilla.com/motorcycle/dainese-air-frame-3-womens-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 21630,
+    "observedPriceMaxCents": 21630,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Black/Black",
+      "Black/White",
+      "Light Grey/Light Grey/Black"
+    ],
+    "sizes": [
+      "40",
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54"
+    ],
+    "variants": [
+      {
+        "color": "Black/Black/Black",
+        "size": "40",
+        "mpn": "2017300058-691-40"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "42",
+        "mpn": "2017300058-691-42"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "44",
+        "mpn": "2017300058-691-44"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "46",
+        "mpn": "2017300058-691-46"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "48",
+        "mpn": "2017300058-691-48"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "50",
+        "mpn": "2017300058-691-50"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "52",
+        "mpn": "2017300058-691-52"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "54",
+        "mpn": "2017300058-691-54"
+      },
+      {
+        "color": "Black/White",
+        "size": "40",
+        "mpn": "2017300058-318-40"
+      },
+      {
+        "color": "Black/White",
+        "size": "42",
+        "mpn": "2017300058-318-42"
+      },
+      {
+        "color": "Black/White",
+        "size": "44",
+        "mpn": "2017300058-318-44"
+      },
+      {
+        "color": "Black/White",
+        "size": "46",
+        "mpn": "2017300058-318-46"
+      },
+      {
+        "color": "Black/White",
+        "size": "48",
+        "mpn": "2017300058-318-48"
+      },
+      {
+        "color": "Black/White",
+        "size": "50",
+        "mpn": "2017300058-318-50"
+      },
+      {
+        "color": "Black/White",
+        "size": "52",
+        "mpn": "2017300058-318-52"
+      },
+      {
+        "color": "Black/White",
+        "size": "54",
+        "mpn": "2017300058-318-54"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "40",
+        "mpn": "2017300058-74R-40"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "42",
+        "mpn": "2017300058-74R-42"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "44",
+        "mpn": "2017300058-74R-44"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "46",
+        "mpn": "2017300058-74R-46"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "48",
+        "mpn": "2017300058-74R-48"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "50",
+        "mpn": "2017300058-74R-50"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "52",
+        "mpn": "2017300058-74R-52"
+      },
+      {
+        "color": "Light Grey/Light Grey/Black",
+        "size": "54",
+        "mpn": "2017300058-74R-54"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/ec43f9b9-b02e-4c74-8f46-f4b605ecbafa/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Main view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/0b4578b9-7f91-4656-8247-767eed494ecc/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/17a4befc-b0f4-469f-8ea6-1c5508840654/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/48bb1c99-248c-4ac9-979c-0843a596ac0c/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058691.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/19f46ebe-4248-4750-82a6-2113e7a2e259/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White",
+        "view": "Main view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058318.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/5f0f307b-33c8-4d37-a14e-00e43ca37c91/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058318.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/e05d57e8-aeb4-425e-8162-2361a8c15aa4/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058318.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/4d06f085-50eb-48f6-aaf7-67ee6ac3c689/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/us/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058318.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/eea29fec-2455-4ca9-8d0d-b6d16bd99ee6/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Main view",
+        "source": "https://www.dainese.com/fr/fr/air-frame-3-tex-jacket-wmn-201730005874R006.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/380bc711-e190-40a8-a2be-cf8107696d99/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/fr/fr/air-frame-3-tex-jacket-wmn-201730005874R006.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/e6b0880b-4636-4dfe-9b90-9f31103596ff/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/fr/fr/air-frame-3-tex-jacket-wmn-201730005874R006.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/53a0094b-eb64-450b-beae-4d74284aa407/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Light Grey/Light Grey/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/fr/fr/air-frame-3-tex-jacket-wmn-201730005874R006.html"
+      }
+    ]
+  },
+  {
+    "slug": "dainese-avro-5-tex-womens-jacket",
+    "brand": "Dainese",
+    "model": "Avro 5 Tex Women's Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Textile",
+    "desc": "The Avro pairs a D-Synth 350 shell with a removable thermal liner that doubles as a separate jacket. Side vents help regulate airflow and waist adjusters let you fine-tune the fit.",
+    "source": "https://www.cyclegear.com/gear/dainese-avro-5-womens-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 26175,
+    "observedPriceMaxCents": 26175,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/White/Black",
+      "Black/Black/Black"
+    ],
+    "sizes": [
+      "40",
+      "42",
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54"
+    ],
+    "variants": [
+      {
+        "color": "Black/White/Black",
+        "size": "40",
+        "mpn": "2017300057-O45-40"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "42",
+        "mpn": "2017300057-O45-42"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "44",
+        "mpn": "2017300057-O45-44"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "46",
+        "mpn": "2017300057-O45-46"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "48",
+        "mpn": "2017300057-O45-48"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "50",
+        "mpn": "2017300057-O45-50"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "52",
+        "mpn": "2017300057-O45-52"
+      },
+      {
+        "color": "Black/White/Black",
+        "size": "54",
+        "mpn": "2017300057-O45-54"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "40",
+        "mpn": "2017300057-691-40"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "42",
+        "mpn": "2017300057-691-42"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "44",
+        "mpn": "2017300057-691-44"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "46",
+        "mpn": "2017300057-691-46"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "48",
+        "mpn": "2017300057-691-48"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "50",
+        "mpn": "2017300057-691-50"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "52",
+        "mpn": "2017300057-691-52"
+      },
+      {
+        "color": "Black/Black/Black",
+        "size": "54",
+        "mpn": "2017300057-691-54"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/0872527a-b89b-4bc9-b41f-a5318fafc838/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White/Black",
+        "view": "Main view",
+        "source": "https://www.dainese.com/gb/en/avro-5---womens-fabric-motorcycle-jacket-2017300057O45.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/3c1a3915-eb89-4ff8-b831-ee018c56d86b/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/avro-5---womens-fabric-motorcycle-jacket-2017300057O45.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/771b304e-f167-4624-a4d6-9d824257c160/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/avro-5---womens-fabric-motorcycle-jacket-2017300057O45.html"
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/f6ab10a2-0446-40ce-b0f5-4e035413e626/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black/White/Black",
+        "view": "Alternate view",
+        "source": "https://www.dainese.com/gb/en/avro-5---womens-fabric-motorcycle-jacket-2017300057O45.html"
+      }
+    ]
+  },
+  {
+    "slug": "klim-marrakesh-jacket",
+    "brand": "Klim",
+    "model": "Marrakesh Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Textile",
+    "desc": "The Marrakesh pairs airy stretch Cordura micromesh with a low collar for warm rides. A hidden forearm pocket keeps an emergency ID card within reach.",
+    "source": "https://www.cyclegear.com/gear/klim-marrakesh-jacket-2022",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 41999,
+    "observedPriceMaxCents": 44999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Stealth Black",
+      "Grey",
+      "Petrol/Potter's Clay",
+      "Teak",
+      "Winter Moss"
+    ],
+    "sizes": [
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "variants": [
+      {
+        "color": "Stealth Black",
+        "size": "SM",
+        "mpn": "3341-002-120-001"
+      },
+      {
+        "color": "Stealth Black",
+        "size": "MD",
+        "mpn": "3341-002-130-001"
+      },
+      {
+        "color": "Stealth Black",
+        "size": "LG",
+        "mpn": "3341-002-140-001"
+      },
+      {
+        "color": "Stealth Black",
+        "size": "XL",
+        "mpn": "3341-002-150-001"
+      },
+      {
+        "color": "Stealth Black",
+        "size": "2XL",
+        "mpn": "3341-002-160-001"
+      },
+      {
+        "color": "Stealth Black",
+        "size": "3XL",
+        "mpn": "3341-002-170-001"
+      },
+      {
+        "color": "Grey",
+        "size": "SM",
+        "mpn": "3341-002-120-604"
+      },
+      {
+        "color": "Grey",
+        "size": "MD",
+        "mpn": "3341-002-130-604"
+      },
+      {
+        "color": "Grey",
+        "size": "LG",
+        "mpn": "3341-002-140-604"
+      },
+      {
+        "color": "Grey",
+        "size": "XL",
+        "mpn": "3341-002-150-604"
+      },
+      {
+        "color": "Grey",
+        "size": "2XL",
+        "mpn": "3341-002-160-604"
+      },
+      {
+        "color": "Grey",
+        "size": "3XL",
+        "mpn": "3341-002-170-604"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "SM",
+        "mpn": "3341-002-120-236"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "MD",
+        "mpn": "3341-002-130-236"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "LG",
+        "mpn": "3341-002-140-236"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "XL",
+        "mpn": "3341-002-150-236"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "2XL",
+        "mpn": "3341-002-160-236"
+      },
+      {
+        "color": "Petrol/Potter's Clay",
+        "size": "3XL",
+        "mpn": "3341-002-170-236"
+      },
+      {
+        "color": "Teak",
+        "size": "SM",
+        "mpn": "3341-002-120-905"
+      },
+      {
+        "color": "Teak",
+        "size": "MD",
+        "mpn": "3341-002-130-905"
+      },
+      {
+        "color": "Teak",
+        "size": "LG",
+        "mpn": "3341-002-140-905"
+      },
+      {
+        "color": "Teak",
+        "size": "XL",
+        "mpn": "3341-002-150-905"
+      },
+      {
+        "color": "Teak",
+        "size": "2XL",
+        "mpn": "3341-002-160-905"
+      },
+      {
+        "color": "Teak",
+        "size": "3XL",
+        "mpn": "3341-002-170-905"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "SM",
+        "mpn": "3341-002-120-329"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "MD",
+        "mpn": "3341-002-130-329"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "LG",
+        "mpn": "3341-002-140-329"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "XL",
+        "mpn": "3341-002-150-329"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "2XL",
+        "mpn": "3341-002-160-329"
+      },
+      {
+        "color": "Winter Moss",
+        "size": "3XL",
+        "mpn": "3341-002-170-329"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.klim.com/images/3341-002_Stealth%20Black_05.jpeg",
+        "color": "Stealth Black",
+        "view": "Main view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Stealth%20Black_04.jpeg",
+        "color": "Stealth Black",
+        "view": "Back view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Stealth%20Black_06.jpeg",
+        "color": "Stealth Black",
+        "view": "Back view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Cool%20Gray_01.jpeg",
+        "color": "Grey",
+        "view": "Main view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002?cur=USD"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Cool%20Gray_04.jpeg",
+        "color": "Grey",
+        "view": "Back view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Cool%20Gray_03.jpeg",
+        "color": "Grey",
+        "view": "Alternate view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002?cur=USD"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Petrol%20-%20Potter%27s%20Clay_03.jpeg",
+        "color": "Petrol/Potter's Clay",
+        "view": "Main view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Petrol%20-%20Potter%27s%20Clay_04.jpeg",
+        "color": "Petrol/Potter's Clay",
+        "view": "Back view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002?cur=USD"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Petrol%20-%20Potter%27s%20Clay_05.jpeg",
+        "color": "Petrol/Potter's Clay",
+        "view": "Alternate view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Petrol%20-%20Potter%27s%20Clay_08.jpeg",
+        "color": "Petrol/Potter's Clay",
+        "view": "Zipper detail",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Teak_05.jpeg",
+        "color": "Teak",
+        "view": "Main view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Teak_04.jpeg",
+        "color": "Teak",
+        "view": "Back view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002?cur=USD"
+      },
+      {
+        "url": "https://www.klim.com/images/3341-002_Winter%20Moss_05.jpg",
+        "color": "Winter Moss",
+        "view": "Main view",
+        "source": "https://www.klim.com/Marrakesh-Jacket-3341-002"
+      }
+    ]
+  }
+]

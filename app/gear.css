@@ -1,0 +1,244 @@
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px clamp(14px, 2vw, 28px);
+}
+.gear-tile,
+.gear-tile a {
+  min-width: 0;
+}
+.gear-tile a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+.gear-tile .photo {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  margin: 0 0 14px;
+}
+.gear-tile .photo img {
+  object-fit: contain;
+  width: 86%;
+  height: 84%;
+  mix-blend-mode: multiply;
+  transition: transform 0.24s ease;
+}
+.gear-tile a:hover .photo img {
+  transform: scale(1.055);
+}
+.gear-type {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--ink);
+  background: #ffffffed;
+  font-size: 11px;
+  font-weight: 680;
+  padding: 5px 8px;
+  border-radius: 3px;
+  max-width: 90%;
+}
+.gear-tile small {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 740;
+  color: var(--muted);
+}
+.gear-tile h3 {
+  font-size: 17px;
+  line-height: 1.32;
+  margin: 5px 0 6px;
+}
+.gear-meta,
+.photo-unavailable {
+  font-size: 13px;
+  color: var(--muted);
+}
+.gear-meta {
+  padding-bottom: 14px;
+}
+.gear-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  color: var(--rust);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 12px 0 4px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+.gear-link svg {
+  flex-shrink: 0;
+}
+.request-shelf {
+  padding-top: 36px;
+}
+.request-shelf .blockTitle,
+.gear-heading .blockTitle {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.request-shelf .blockTitle {
+  margin-bottom: 20px;
+}
+.request-links {
+  display: flex;
+  gap: 10px 26px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.collection-heading .request-links {
+  margin-top: 14px;
+}
+.request-links a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  min-height: 35px;
+}
+.request-links a svg,
+.gear-total b svg {
+  color: var(--rust);
+}
+.gear-heading .blockTitle {
+  margin: 8px 0;
+}
+.gear-heading p {
+  max-width: 72ch;
+  color: var(--muted);
+}
+.gear-filter {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) repeat(
+      3,
+      minmax(120px, 1fr)
+    ) minmax(100px, 0.75fr);
+  align-items: end;
+  gap: 14px;
+  padding: 20px;
+  margin-top: 22px;
+  background: var(--soft);
+  border-radius: 5px;
+}
+.gear-filter label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.gear-filter input,
+.gear-filter select {
+  font-size: 15px;
+  font-weight: 450;
+}
+.gear-filter label span {
+  position: relative;
+  display: block;
+}
+.gear-filter label span svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 13px;
+}
+.gear-filter label span input {
+  padding-left: 36px;
+}
+.gear-total {
+  padding: 20px 0;
+  font-size: 14px;
+}
+.gear-total b {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.gear-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.gear-trail a {
+  font-weight: 550;
+}
+.gear-trail span {
+  overflow-wrap: anywhere;
+}
+.search .suggest {
+  max-height: min(68dvh, 650px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 980px) {
+  .gear-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gear-filter {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gear-filter label:first-child {
+    grid-column: 1/-1;
+  }
+  .listing .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+  .gear-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+    gap: 12px;
+  }
+  .gear-filter input,
+  .gear-filter select {
+    font-size: 16px;
+  }
+  .gear-tile h3 {
+    font-size: 15px;
+  }
+  .gear-tile .photo {
+    margin-bottom: 10px;
+  }
+  .gear-type {
+    top: 5px;
+    left: 5px;
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .gear-meta,
+  .gear-link {
+    font-size: 12px;
+  }
+  .request-links {
+    gap: 4px 16px;
+  }
+  .request-links a {
+    font-size: 13px;
+  }
+  .request-shelf .blockTitle {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .request-shelf {
+    padding-top: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear-tile a:hover .photo img {
+    transform: none;
+  }
+}

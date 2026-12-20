@@ -1,0 +1,2489 @@
+[
+  {
+    "slug": "bilt-apex-helmet",
+    "colors": [
+      "Black Gloss",
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6384/bilt_apex_helmet_matte_black_1800x1800.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6401/bilt_apex_helmet_matte_black_1800x1800.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6435/bilt_apex_helmet_matte_black_1800x1800.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6503/bilt_apex_helmet_matte_black_1800x1800.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6520/bilt_apex_helmet_white_1800x1800.jpg",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2371/6537/bilt_apex_helmet_white_1800x1800.jpg",
+        "color": "White",
+        "view": ""
+      }
+    ],
+    "variants": [
+      {
+        "color": "Black Gloss",
+        "size": "XS",
+        "mpn": "BLH511-BZ-XS"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "SM",
+        "mpn": "BLH511-BZ-SM"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "MD",
+        "mpn": "BLH511-BZ-MD"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "LG",
+        "mpn": "BLH511-BZ-LG"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "XL",
+        "mpn": "BLH511-BZ-XL"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "2XL",
+        "mpn": "BLH511-BZ-2X"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "BLH511-MB-XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "BLH511-MB-SM"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "BLH511-MB-MD"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "BLH511-MB-LG"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "BLH511-MB-XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "BLH511-MB-2X"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "BLH511-WZ-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "BLH511-WZ-SM"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "BLH511-WZ-MD"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "BLH511-WZ-LG"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "BLH511-WZ-XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "BLH511-WZ-2X"
+      }
+    ]
+  },
+  {
+    "slug": "hjc-i91-modular-helmet",
+    "colors": [
+      "Black",
+      "Blue",
+      "Grey",
+      "Matte Black",
+      "Sand",
+      "Titanium",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "photos": [
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/white___i91-solid_1_793747b5-1457-4ba9-aa72-ea9a9f7a569e_1.webp?v=1777052791&width=500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/white___i91-solid_2_4098e6d1-6e1d-46d1-9e43-a7dd1c0508bc.webp?v=1702937424&width=500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/white___i91-solid_3_c55ef359-aeda-4716-9d0e-5a89e4b6acd7.webp?v=1702937423&width=500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/white___i91-solid_4_32412b45-2cfe-4e61-9cf4-5ad7f70d8994.webp?v=1702937424&width=500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/white___i91-solid_5_266f0db8-b598-426f-8a32-ee9d08669e26.webp?v=1702937425&width=500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/black___i91-solid_1_e4b8e32d-37a4-49ad-a7b3-5831741f7f7d_1.webp?v=1777052713&width=500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/semi_flat_black___i91-solid_1_09714065-eea7-4e90-8308-aed348a7a043_1.webp?v=1777052733&width=500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/n_grey___i91-solid_1_9dc88ec9-dbfa-4cd8-a791-1b277800d3d2_1.webp?v=1777052727&width=500",
+        "color": "Grey",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2153/0745/hj_ci91_helmet_titanium.jpg",
+        "color": "Titanium",
+        "view": ""
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/i91-sfmblue.png?v=1774478912&width=500",
+        "color": "Blue",
+        "view": "",
+        "source": "https://hjchelmets.us/pages/i91"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275187_Helmets_HJC_HJC-i91-Metallic-Blue_Open/44.jpg",
+        "color": "Blue",
+        "view": "Chin bar open",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275187"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275187_Helmets_HJC_HJC-i91-Metallic-Blue_Closed/8.jpg",
+        "color": "Blue",
+        "view": "Chin bar closed",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275187"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275187_Helmets_HJC_HJC-i91-Metallic-Blue_Open/26.jpg",
+        "color": "Blue",
+        "view": "Chin bar open",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275187"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275187_Helmets_HJC_HJC-i91-Metallic-Blue_Closed/44.jpg",
+        "color": "Blue",
+        "view": "Chin bar closed",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275187"
+      },
+      {
+        "url": "https://hjchelmets.us/cdn/shop/files/i91-sfbeige.png?v=1774478912&width=500",
+        "color": "Sand",
+        "view": "",
+        "source": "https://hjchelmets.us/pages/i91"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275145_Helmets_HJC_HJC-i91-Matt-Sand-Beige_Open/4.jpg",
+        "color": "Sand",
+        "view": "Chin bar open",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275145"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275145_Helmets_HJC_HJC-i91-Matt-Sand-Beige_Open/13.jpg",
+        "color": "Sand",
+        "view": "Chin bar open",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275145"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275145_Helmets_HJC_HJC-i91-Matt-Sand-Beige/31.jpg",
+        "color": "Sand",
+        "view": "",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275145"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/spin-still/2275145_Helmets_HJC_HJC-i91-Matt-Sand-Beige_Open/22.jpg",
+        "color": "Sand",
+        "view": "Chin bar open",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2275145"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "402070/EP35NUS3XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "402071/EP35NUS4XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "402072/EP35NUS5XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "402073/EP35NUS6XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "402074/EP35NUS7XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "402075/EP35NUS8XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "402076/EP35NUS9XBKV"
+      },
+      {
+        "color": "Black",
+        "size": "4XL",
+        "mpn": "402077/EP35NUSJXBKV"
+      },
+      {
+        "color": "Black",
+        "size": "5XL",
+        "mpn": "402078/EP35NUSYXBKV"
+      },
+      {
+        "color": "Blue",
+        "size": "XS",
+        "mpn": "402318/EP35NUS3SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "SM",
+        "mpn": "402319/EP35NUS4SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "MD",
+        "mpn": "402320/EP35NUS5SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "LG",
+        "mpn": "402321/EP35NUS6SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "XL",
+        "mpn": "402322/EP35NUS7SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "2XL",
+        "mpn": "402323/EP35NUS8SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "3XL",
+        "mpn": "402324/EP35NUS9SMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "4XL",
+        "mpn": "402325/EP35NUSJSMBV"
+      },
+      {
+        "color": "Blue",
+        "size": "5XL",
+        "mpn": "402326/EP35NUSYSMBV"
+      },
+      {
+        "color": "Grey",
+        "size": "XS",
+        "mpn": "402252/EP35NUS3XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "SM",
+        "mpn": "402253/EP35NUS4XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "MD",
+        "mpn": "402254/EP35NUS5XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "LG",
+        "mpn": "402255/EP35NUS6XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "XL",
+        "mpn": "402256/EP35NUS7XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "2XL",
+        "mpn": "402257/EP35NUS8XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "3XL",
+        "mpn": "402258/EP35NUS9XGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "4XL",
+        "mpn": "402259/EP35NUSJXGNV"
+      },
+      {
+        "color": "Grey",
+        "size": "5XL",
+        "mpn": "402260/EP35NUSYXGNV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "397335/EP35NUS3XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "397336/EP35NUS4XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "397337/EP35NUS5XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "397338/EP35NUS6XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "397339/EP35NUS7XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "397340/EP35NUS8XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "397341/EP35NUS9XBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "4XL",
+        "mpn": "397342/EP35NUSJXBSV"
+      },
+      {
+        "color": "Matte Black",
+        "size": "5XL",
+        "mpn": "397343/EP35NUSYXBSV"
+      },
+      {
+        "color": "Sand",
+        "size": "XS",
+        "mpn": "402384/EP35NUS3SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "SM",
+        "mpn": "402385/EP35NUS4SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "MD",
+        "mpn": "402386/EP35NUS5SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "LG",
+        "mpn": "402387/EP35NUS6SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "XL",
+        "mpn": "402388/EP35NUS7SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "2XL",
+        "mpn": "402389/EP35NUS8SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "3XL",
+        "mpn": "402390/EP35NUS9SFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "4XL",
+        "mpn": "402391/EP35NUSJSFDV"
+      },
+      {
+        "color": "Sand",
+        "size": "5XL",
+        "mpn": "402392/EP35NUSYSFDV"
+      },
+      {
+        "color": "Titanium",
+        "size": "XS",
+        "mpn": "402186/EP35NUS3SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "SM",
+        "mpn": "402187/EP35NUS4SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "MD",
+        "mpn": "402188/EP35NUS5SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "LG",
+        "mpn": "402189/EP35NUS6SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "XL",
+        "mpn": "402190/EP35NUS7SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "2XL",
+        "mpn": "402191/EP35NUS8SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "3XL",
+        "mpn": "402192/EP35NUS9SFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "4XL",
+        "mpn": "402193/EP35NUSJSFTV"
+      },
+      {
+        "color": "Titanium",
+        "size": "5XL",
+        "mpn": "402194/EP35NUSYSFTV"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "397344/EP35NUS3XWHV"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "397345/EP35NUS4XWHV"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "397346/EP35NUS5XWHV"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "397347/EP35NUS6XWHV"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "397348/EP35NUS7XWHV"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "397349/EP35NUS8XWHV"
+      },
+      {
+        "color": "White",
+        "size": "3XL",
+        "mpn": "397350/EP35NUS9XWHV"
+      },
+      {
+        "color": "White",
+        "size": "4XL",
+        "mpn": "397351/EP35NUSJXWHV"
+      },
+      {
+        "color": "White",
+        "size": "5XL",
+        "mpn": "397352/EP35NUSYXWHV"
+      }
+    ]
+  },
+  {
+    "slug": "ls2-advant-x-solid-helmet",
+    "colors": [
+      "Gloss White",
+      "Matte Black",
+      "Matte Titanium"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.revzilla.com/product_images/2105/7520/ls2_helmets_advant_x_solid_helmet.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_1_df5677e7-1674-4d6d-bcdc-c25bee3ff88b.webp?v=1785003037&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_2_3b13937e-5f2a-41e2-a8fe-c992829b3395.webp?v=1785003038&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_3_820343f9-1cab-4698-8732-49e3341c6e12.webp?v=1785003037&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_4.png?v=1785003038&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_5_c7f90c6d-c2b7-4fdb-ac71-6d102c0bdfbd.webp?v=1785003037&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.ls2usa.com/cdn/shop/files/FF901_Advant_X_Solid_Matte_Black_6_12f190d4-b4bc-410e-acec-9684b6850a11.webp?v=1785003037&width=1946",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2405/5465/ls2_advant_x_solid_helmet_matte_titanium.jpg",
+        "color": "Matte Titanium",
+        "view": ""
+      },
+      {
+        "url": "https://static.wixstatic.com/media/82dd88_ee31f0cebcf8486084983f0c36e1af45~mv2.png/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_90%2Cenc_avif%2Cquality_auto/82dd88_ee31f0cebcf8486084983f0c36e1af45~mv2.png",
+        "color": "Gloss White",
+        "view": "",
+        "source": "https://www.ls2usa.com/product-page/solid-gloss-white-advant-x"
+      },
+      {
+        "url": "https://media.k-parts.nl/media/catalog/product/cache/94661410f116e65dab05644bd08a6898/l/s/ls2_ff901_advant_x_solid_white_1200x1200_3_8.webp",
+        "color": "Gloss White",
+        "view": "",
+        "source": "https://www.k-parts.be/nl/ls2-helm-advant-x-solid-ff901-wit"
+      },
+      {
+        "url": "https://sklep.motormind.pl/userdata/public/assets/images/LS2-KASK-MOTOCYKLOWY-ECE-22-06-SZCZEKOWY-BLENDA-FF901-ADVANT-X-WHITE-L-Producent-LS2.jpg",
+        "color": "Gloss White",
+        "view": "",
+        "source": "https://sklep.motormind.pl/pl/p/LS2-FF901-ADVANT-X-SOLID-WHITE-KASK-MOTOCYKLOWY-SZCZEKOWY-/25372"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Gloss White",
+        "size": "XS",
+        "mpn": "901-1021"
+      },
+      {
+        "color": "Gloss White",
+        "size": "SM",
+        "mpn": "901-1022"
+      },
+      {
+        "color": "Gloss White",
+        "size": "MD",
+        "mpn": "901-1023"
+      },
+      {
+        "color": "Gloss White",
+        "size": "LG",
+        "mpn": "901-1024"
+      },
+      {
+        "color": "Gloss White",
+        "size": "XL",
+        "mpn": "901-1025"
+      },
+      {
+        "color": "Gloss White",
+        "size": "2XL",
+        "mpn": "901-1026"
+      },
+      {
+        "color": "Gloss White",
+        "size": "3XL",
+        "mpn": "901-1027"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "901-1011"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "901-1012"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "901-1013"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "901-1014"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "901-1015"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "901-1016"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "901-1017"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "XS",
+        "mpn": "901-1031"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "SM",
+        "mpn": "901-1032"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "MD",
+        "mpn": "901-1033"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "LG",
+        "mpn": "901-1034"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "XL",
+        "mpn": "901-1035"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "2XL",
+        "mpn": "901-1036"
+      },
+      {
+        "color": "Matte Titanium",
+        "size": "3XL",
+        "mpn": "901-1037"
+      }
+    ]
+  },
+  {
+    "slug": "schuberth-c5-helmet",
+    "colors": [
+      "Fluo Yellow",
+      "Gloss Black",
+      "Grey",
+      "Matte Black",
+      "Matte Blue",
+      "Silver",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.revzilla.com/product_images/2436/6792/schuberth_c5_helmet_gloss_black.jpg",
+        "color": "Gloss Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/1836/5546/schuberth_c5_helmet_matte_black_750x750.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://shop.schuberth.com/media/image/11/e9/ef/Schuberth25W26_0174_edit_600x600.png",
+        "color": "",
+        "view": ""
+      },
+      {
+        "url": "https://www.bobsmotorcycles.com/assets/productimages/7736/34_C5_FluoYellow-03_sq.png",
+        "color": "Fluo Yellow",
+        "view": "",
+        "source": "https://www.bobsmotorcycles.com/product/schuberth-c5-helmet-solid-colors/"
+      },
+      {
+        "url": "https://www.bobsmotorcycles.com/assets/productimages/7736/36_C5_FluoYellow-05_sq.png",
+        "color": "Fluo Yellow",
+        "view": "",
+        "source": "https://www.bobsmotorcycles.com/product/schuberth-c5-helmet-solid-colors/"
+      },
+      {
+        "url": "https://cdn3.louis.de/dynamic/articles/o_resize%2Cw_1800%2Ch_1800%2Cm_limit%2Cc_fff/f7.09.f7.D6SchubertC5ConcreteGrey217675.JPG",
+        "color": "Grey",
+        "view": "",
+        "source": "https://www.louis.de/artikel/schuberth-c5-concrete-grey-klapphelm/217675"
+      },
+      {
+        "url": "https://data.outletmoto.eu/imgprodotto/casco-moto-modulare-schuberth-c5-concrete-grey_136659_zoom.jpg",
+        "color": "Grey",
+        "view": "Front",
+        "source": "https://www.outletmoto.eu/casco-moto-modulare-schuberth-c5-concrete-grey-P60765.htm"
+      },
+      {
+        "url": "https://www.bobsmotorcycles.com/assets/productimages/7736/C5-Concrete-Grey-Open_f01f.jpeg",
+        "color": "Grey",
+        "view": "Chin bar open",
+        "source": "https://www.bobsmotorcycles.com/product/schuberth-c5-helmet-solid-colors/"
+      },
+      {
+        "url": "https://cdn2.louis.de/dynamic/articles/o_resize%2Cw_1800%2Ch_1800%2Cm_limit%2Cc_fff/31.0a.e5.H1SchubertC5ConcreteGrey217675.JPG",
+        "color": "Grey",
+        "view": "",
+        "source": "https://www.louis.de/artikel/schuberth-c5-concrete-grey-klapphelm/217675"
+      },
+      {
+        "url": "https://rrmoto.pl/hpeciai/dca91a5fcc0e8aa3254523cfec25e10d/pol_pl_Kask-szczekowy-SCHUBERTH-C5-ECE-CONCRETE-GREY-szary-15997_2.jpg",
+        "color": "Grey",
+        "view": "Rear",
+        "source": "https://rrmoto.pl/product-pol-15997-Kask-szczekowy-SCHUBERTH-C5-ECE-CONCRETE-GREY-szary.html"
+      },
+      {
+        "url": "https://rrmoto.pl/hpeciai/83cc91bc8ed1771c028f9cd8f24878b9/pol_pl_Kask-szczekowy-SCHUBERTH-C5-ECE-MATT-BLUE-niebieski-18596_3.jpg",
+        "color": "Matte Blue",
+        "view": "",
+        "source": "https://rrmoto.pl/product-pol-18596-Kask-szczekowy-SCHUBERTH-C5-ECE-MATT-BLUE-niebieski.html"
+      },
+      {
+        "url": "https://rrmoto.pl/hpeciai/f2f554388f6b2dab123795274023817b/pol_pl_Kask-szczekowy-SCHUBERTH-C5-ECE-MATT-BLUE-niebieski-18596_2.jpg",
+        "color": "Matte Blue",
+        "view": "Rear",
+        "source": "https://rrmoto.pl/product-pol-18596-Kask-szczekowy-SCHUBERTH-C5-ECE-MATT-BLUE-niebieski.html"
+      },
+      {
+        "url": "https://d2akct5dekqm4p.cloudfront.net/33/media/571x429/schuberth-c5-matt-blue-4-201041.jpg",
+        "color": "Matte Blue",
+        "view": "",
+        "source": "https://www.bekleidung-motorrad.de/en/product/klapphelm-schuberth-c5-solid-matt-blue-blau-matt/"
+      },
+      {
+        "url": "https://www.chromeburner.nl/media/magic360/s/c/Schuberth-c5-silver-grey.01.jpg",
+        "color": "Silver",
+        "view": "Front",
+        "source": "https://www.chromeburner.nl/schuberth-c5-silver-grey"
+      },
+      {
+        "url": "https://imageflow.rad.eu/media/media110639823.jpg",
+        "color": "White",
+        "view": "Front",
+        "source": "https://www.rad.eu/en/c/p/70303-schuberth-c5-blanc.htm"
+      },
+      {
+        "url": "https://www.24helmets.de/media/image/b6/12/c6/Schuberth_C5_GlossyWhite_1.jpg",
+        "color": "White",
+        "view": "",
+        "source": "https://www.24helmets.de/en/schuberth-c5-flip-up-helmet-glossy-white"
+      },
+      {
+        "url": "https://www.bobsmotorcycles.com/assets/productimages/7736/C5-glossy-White-Detail_77af.jpeg",
+        "color": "White",
+        "view": "Detail",
+        "source": "https://www.bobsmotorcycles.com/product/schuberth-c5-helmet-solid-colors/"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Fluo Yellow",
+        "size": "XS",
+        "mpn": "4162013360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "SM",
+        "mpn": "4162014360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "MD",
+        "mpn": "4162015360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "LG",
+        "mpn": "4162016360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "XL",
+        "mpn": "4162017360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "2XL",
+        "mpn": "4162018360"
+      },
+      {
+        "color": "Fluo Yellow",
+        "size": "3XL",
+        "mpn": "4162019360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "XS",
+        "mpn": "4167213360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "SM",
+        "mpn": "4167214360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "MD",
+        "mpn": "4167215360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "LG",
+        "mpn": "4167216360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "XL",
+        "mpn": "4167217360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "2XL",
+        "mpn": "4167218360"
+      },
+      {
+        "color": "Gloss Black",
+        "size": "3XL",
+        "mpn": "4167219360"
+      },
+      {
+        "color": "Grey",
+        "size": "XS",
+        "mpn": "4166213360"
+      },
+      {
+        "color": "Grey",
+        "size": "SM",
+        "mpn": "4166214360"
+      },
+      {
+        "color": "Grey",
+        "size": "MD",
+        "mpn": "4166215360"
+      },
+      {
+        "color": "Grey",
+        "size": "LG",
+        "mpn": "4166216360"
+      },
+      {
+        "color": "Grey",
+        "size": "XL",
+        "mpn": "4166217360"
+      },
+      {
+        "color": "Grey",
+        "size": "2XL",
+        "mpn": "4166218360"
+      },
+      {
+        "color": "Grey",
+        "size": "3XL",
+        "mpn": "4166219360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "4167113360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "4167114360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "4167115360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "4167116360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "4167117360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "4167118360"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "4167119360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XS",
+        "mpn": "4163013360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "SM",
+        "mpn": "4163014360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "MD",
+        "mpn": "4163015360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "LG",
+        "mpn": "4163016360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XL",
+        "mpn": "4163017360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "2XL",
+        "mpn": "4163018360"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "3XL",
+        "mpn": "4163019360"
+      },
+      {
+        "color": "Silver",
+        "size": "XS",
+        "mpn": "4166013360"
+      },
+      {
+        "color": "Silver",
+        "size": "SM",
+        "mpn": "4166014360"
+      },
+      {
+        "color": "Silver",
+        "size": "MD",
+        "mpn": "4166015360"
+      },
+      {
+        "color": "Silver",
+        "size": "LG",
+        "mpn": "4166016360"
+      },
+      {
+        "color": "Silver",
+        "size": "XL",
+        "mpn": "4166017360"
+      },
+      {
+        "color": "Silver",
+        "size": "2XL",
+        "mpn": "4166018360"
+      },
+      {
+        "color": "Silver",
+        "size": "3XL",
+        "mpn": "4166019360"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "4161013360"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "4161014360"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "4161015360"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "4161016360"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "4161017360"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "4161018360"
+      },
+      {
+        "color": "White",
+        "size": "3XL",
+        "mpn": "4161019360"
+      }
+    ]
+  },
+  {
+    "slug": "sedici-duale-helmet",
+    "colors": [
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.revzilla.com/product_images/1887/9740/sedici_duale_helmet_matte_black.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/1887/9859/sedici_duale_helmet_matte_black.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/1887/9893/sedici_duale_helmet_matte_black_1800x1800.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/1887/9910/sedici_duale_helmet_matte_black.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/1887/9927/sedici_duale_helmet_white_rollover.jpg",
+        "color": "White",
+        "view": ""
+      }
+    ],
+    "variants": [
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "SDH720-MB-XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "SDH720-MB-SM"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "SDH720-MB-MD"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "SDH720-MB-LG"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "SDH720-MB-XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "SDH720-MB-2X"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "SDH720-MB-3X"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "SDH720-WZ-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "SDH720-WZ-SM"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "SDH720-WZ-MD"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "SDH720-WZ-LG"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "SDH720-WZ-XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "SDH720-WZ-2X"
+      },
+      {
+        "color": "White",
+        "size": "3XL",
+        "mpn": "SDH720-WZ-3X"
+      }
+    ]
+  },
+  {
+    "slug": "sedici-strada-3-helmet",
+    "colors": [
+      "Black Gloss",
+      "Grey",
+      "Matte Black",
+      "Matte Blue",
+      "White"
+    ],
+    "sizes": [
+      "2XS",
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2224/7993/sedici_strada3_helmet_matte_black.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2224/8010/sedici_strada3_helmet_matte_black.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2224/8095/sedici_strada3_helmet_white.jpg",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2224/8112/sedici_strada3_helmet_grey_1800x1800.jpg",
+        "color": "Grey",
+        "view": ""
+      },
+      {
+        "url": "https://www.cyclegear.com/_a/product_images/2224/8129/sedici_strada3_helmet_matte_blue.jpg",
+        "color": "Matte Blue",
+        "view": ""
+      }
+    ],
+    "variants": [
+      {
+        "color": "Black Gloss",
+        "size": "XS",
+        "mpn": "SDH725-BZ-XS"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "SM",
+        "mpn": "SDH725-BZ-SM"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "MD",
+        "mpn": "SDH725-BZ-MD"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "LG",
+        "mpn": "SDH725-BZ-LG"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "XL",
+        "mpn": "SDH725-BZ-XL"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "2XL",
+        "mpn": "SDH725-BZ-2X"
+      },
+      {
+        "color": "Black Gloss",
+        "size": "3XL",
+        "mpn": "SDH725-BZ-3X"
+      },
+      {
+        "color": "Grey",
+        "size": "XS",
+        "mpn": "SDH725-GZ-XS"
+      },
+      {
+        "color": "Grey",
+        "size": "SM",
+        "mpn": "SDH725-GZ-SM"
+      },
+      {
+        "color": "Grey",
+        "size": "MD",
+        "mpn": "SDH725-GZ-MD"
+      },
+      {
+        "color": "Grey",
+        "size": "LG",
+        "mpn": "SDH725-GZ-LG"
+      },
+      {
+        "color": "Grey",
+        "size": "XL",
+        "mpn": "SDH725-GZ-XL"
+      },
+      {
+        "color": "Grey",
+        "size": "2XL",
+        "mpn": "SDH725-GZ-2X"
+      },
+      {
+        "color": "Grey",
+        "size": "3XL",
+        "mpn": "SDH725-GZ-3X"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XS",
+        "mpn": "SDH725-MB-XXS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "SDH725-MB-XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "SDH725-MB-SM"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "SDH725-MB-MD"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "SDH725-MB-LG"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "SDH725-MB-XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "SDH725-MB-2X"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "SDH725-MB-3X"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XS",
+        "mpn": "SDH725-MA-XS"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "SM",
+        "mpn": "SDH725-MA-SM"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "MD",
+        "mpn": "SDH725-MA-MD"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "LG",
+        "mpn": "SDH725-MA-LG"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XL",
+        "mpn": "SDH725-MA-XL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "2XL",
+        "mpn": "SDH725-MA-2X"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "3XL",
+        "mpn": "SDH725-MA-3X"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "SDH725-WZ-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "SDH725-WZ-SM"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "SDH725-WZ-MD"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "SDH725-WZ-LG"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "SDH725-WZ-XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "SDH725-WZ-2X"
+      },
+      {
+        "color": "White",
+        "size": "3XL",
+        "mpn": "SDH725-WZ-3X"
+      }
+    ]
+  },
+  {
+    "slug": "shoei-gt-air-3-helmet",
+    "colors": [
+      "Brilliant Yellow",
+      "Matte Black",
+      "Matte Blue",
+      "Matte Deep Grey",
+      "Pearl Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "photos": [
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/products/product_items/GT-Air3_BrilliantYellow1726166676-2084104.jpg",
+        "color": "Brilliant Yellow",
+        "view": ""
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/product_groups/model_image/product2/product2_Shoei_gt-air31725914930-1799795.png",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/products/product_items/GT-Air3_MatteBlue1726166728-2083352.jpg",
+        "color": "Matte Blue",
+        "view": ""
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/GT-Air3_Mt.-Deep-Grey_rear1726166931-2084360.jpg",
+        "color": "Matte Deep Grey",
+        "view": "Rear"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/GT-Air3_Mt.-Deep-Grey_upper-top-ventilation1726166974-2082904.jpg",
+        "color": "Matte Deep Grey",
+        "view": "Upper vents"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/GT-Air3_Mt.-Deep-Grey_lower-vent-open1726166975-2085676.jpg",
+        "color": "Matte Deep Grey",
+        "view": "Lower vent"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/GT-Air3_Mt.-Deep-Grey_bottom1726166977-2081844.jpg",
+        "color": "Matte Deep Grey",
+        "view": "Underside"
+      },
+      {
+        "url": "https://www.naps-jp.com/Contents/ProductSubImages/0/A00A01001%2F4512048587055_sub04_LL.jpg",
+        "color": "Pearl Black",
+        "view": "",
+        "source": "https://www.naps-jp.com/Form/Product/ProductDetail.aspx?pid=4512048587055&shop=0"
+      },
+      {
+        "url": "https://images.tcdn.com.br/img/img_prod/183930/capacete_shoei_gt_air_3_branco_com_pinlock_anti_embacante_9181_2_cffd3e748761ff8b41aff82447cc7d16_20250903115107.jpg",
+        "color": "White",
+        "view": "On rider",
+        "source": "https://www.toleman.com.br/capacetes-shoei/shoei-gt-air-3/capacete-shoei-gt-air-3-branco"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Brilliant Yellow",
+        "size": "XS",
+        "mpn": "GTA3 BRYLW1 SNL"
+      },
+      {
+        "color": "Brilliant Yellow",
+        "size": "SM",
+        "mpn": "GTA3 BRYLW2 SNL"
+      },
+      {
+        "color": "Brilliant Yellow",
+        "size": "MD",
+        "mpn": "GTA3 BRYLW3 SNL"
+      },
+      {
+        "color": "Brilliant Yellow",
+        "size": "LG",
+        "mpn": "GTA3 BRYLW4 SNL"
+      },
+      {
+        "color": "Brilliant Yellow",
+        "size": "XL",
+        "mpn": "GTA3 BRYLW5 SNL"
+      },
+      {
+        "color": "Brilliant Yellow",
+        "size": "2XL",
+        "mpn": "GTA3 BRYLW6 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "GTA3 MTBLK1 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "GTA3 MTBLK2 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "GTA3 MTBLK3 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "GTA3 MTBLK4 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "GTA3 MTBLK5 SNL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "GTA3 MTBLK6 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XS",
+        "mpn": "GTA3 MTBLM1 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "SM",
+        "mpn": "GTA3 MTBLM2 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "MD",
+        "mpn": "GTA3 MTBLM3 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "LG",
+        "mpn": "GTA3 MTBLM4 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "XL",
+        "mpn": "GTA3 MTBLM5 SNL"
+      },
+      {
+        "color": "Matte Blue",
+        "size": "2XL",
+        "mpn": "GTA3 MTBLM6 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "XS",
+        "mpn": "GTA3 MTDGY1 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "SM",
+        "mpn": "GTA3 MTDGY2 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "MD",
+        "mpn": "GTA3 MTDGY3 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "LG",
+        "mpn": "GTA3 MTDGY4 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "XL",
+        "mpn": "GTA3 MTDGY5 SNL"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "2XL",
+        "mpn": "GTA3 MTDGY6 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "XS",
+        "mpn": "GTA3 PBLK 1 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "SM",
+        "mpn": "GTA3 PBLK 2 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "MD",
+        "mpn": "GTA3 PBLK 3 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "LG",
+        "mpn": "GTA3 PBLK 4 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "XL",
+        "mpn": "GTA3 PBLK 5 SNL"
+      },
+      {
+        "color": "Pearl Black",
+        "size": "2XL",
+        "mpn": "GTA3 PBLK 6 SNL"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "GTA3 WHT 1 SNL"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "GTA3 WHT 2 SNL"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "GTA3 WHT 3 SNL"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "GTA3 WHT 4 SNL"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "GTA3 WHT 5 SNL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "GTA3 WHT 6 SNL"
+      }
+    ]
+  },
+  {
+    "slug": "shoei-j-cruise-3-helmet",
+    "colors": [
+      "Basalt Grey",
+      "Black",
+      "Chalk Grey",
+      "Matte Black",
+      "Matte Metallic Blue",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "photos": [
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/products/product_items/0133-0135-031744325573-7622131744325573-762213.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/0133-0135-03_side1744325268-7635781744325268-763578.jpg",
+        "color": "Matte Black",
+        "view": "Side"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/0133-0135-03_rear1744325269-7602211744325269-760221.jpg",
+        "color": "Matte Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/0133-0135-03_top_angle1744325266-7628861744325266-762886.jpg",
+        "color": "Matte Black",
+        "view": "Top angle"
+      },
+      {
+        "url": "https://www.shoei-europe.com/wp-content/uploads/2024/05/shoei_J-Cruise3_ChalkGrey.jpg",
+        "color": "Chalk Grey",
+        "view": ""
+      },
+      {
+        "url": "https://medias.la-becanerie.com/cache/images_articles/2/3840_2160/casque-jet-shoei-j-cruise-3-basalt-grey-482480.jpg",
+        "color": "Basalt Grey",
+        "view": "",
+        "source": "https://www.la-becanerie.com/casque-jet-shoei-j-cruise-3-basalt-grey.html"
+      },
+      {
+        "url": "https://medias.la-becanerie.com/cache/images_articles/e/e/3840_2160/casque-jet-shoei-j-cruise-3-basalt-grey-482480.jpg",
+        "color": "Basalt Grey",
+        "view": "",
+        "source": "https://www.la-becanerie.com/casque-jet-shoei-j-cruise-3-basalt-grey.html"
+      },
+      {
+        "url": "https://medias.la-becanerie.com/cache/images_articles/5/3840_2160/casque-jet-shoei-j-cruise-3-basalt-grey-482480.jpg",
+        "color": "Basalt Grey",
+        "view": "",
+        "source": "https://www.la-becanerie.com/casque-jet-shoei-j-cruise-3-basalt-grey.html"
+      },
+      {
+        "url": "https://www.naps-jp.com/Contents/ProductSubImages/0/A00A01003%2F4512048590550_sub04_LL.jpg",
+        "color": "Basalt Grey",
+        "view": "Rear",
+        "source": "https://www.naps-jp.com/Form/Product/ProductDetail.aspx?pid=4512048590550&shop=0&swrd=SHOEI+J-Cruise3&vid=45120485905504512048590550"
+      },
+      {
+        "url": "https://medias.la-becanerie.com/cache/images_articles/4/3840_2160/casque-jet-shoei-j-cruise-3-black-482481.jpg",
+        "color": "Black",
+        "view": "",
+        "source": "https://www.la-becanerie.com/casque-jet-shoei-j-cruise-3-black.html"
+      },
+      {
+        "url": "https://www.infinitymotorcycles.com/media/catalog/product/8/3/83230.original_167d2e70286c30.png?bg-color=255%2C255%2C255&canvas=700%3A700&fit=bounds&height=700&quality=80&width=700",
+        "color": "Black",
+        "view": "",
+        "source": "https://www.infinitymotorcycles.com/product/shoei-j-cruise-3-plain-black"
+      },
+      {
+        "url": "https://medias.la-becanerie.com/cache/images_articles/c/800_800/casque-jet-shoei-j-cruise-3-blue-metallic-mat-482483.jpg",
+        "color": "Matte Metallic Blue",
+        "view": "",
+        "source": "https://www.la-becanerie.com/casque-jet-shoei-j-cruise-3-blue-metallic-mat.html"
+      },
+      {
+        "url": "https://www.shoei.es/2929-large_default/casco-shoei-j-cruise-3-blanco.jpg",
+        "color": "White",
+        "view": "On scooter",
+        "source": "https://www.shoei.es/cascos-de-moto-shoei/casco-shoei-j-cruise-3-blanco"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Basalt Grey",
+        "size": "XS",
+        "mpn": "0133-0147-03"
+      },
+      {
+        "color": "Basalt Grey",
+        "size": "SM",
+        "mpn": "0133-0147-04"
+      },
+      {
+        "color": "Basalt Grey",
+        "size": "MD",
+        "mpn": "0133-0147-05"
+      },
+      {
+        "color": "Basalt Grey",
+        "size": "LG",
+        "mpn": "0133-0147-06"
+      },
+      {
+        "color": "Basalt Grey",
+        "size": "XL",
+        "mpn": "0133-0147-07"
+      },
+      {
+        "color": "Basalt Grey",
+        "size": "2XL",
+        "mpn": "0133-0147-08"
+      },
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "0133-0105-03"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "0133-0105-04"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "0133-0105-05"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "0133-0105-06"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "0133-0105-07"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "0133-0105-08"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "XS",
+        "mpn": "0133-0177-03"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "SM",
+        "mpn": "0133-0177-04"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "MD",
+        "mpn": "0133-0177-05"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "LG",
+        "mpn": "0133-0177-06"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "XL",
+        "mpn": "0133-0177-07"
+      },
+      {
+        "color": "Chalk Grey",
+        "size": "2XL",
+        "mpn": "0133-0177-08"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "0133-0135-03"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "0133-0135-04"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "0133-0135-05"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "0133-0135-06"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "0133-0135-07"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "0133-0135-08"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "XS",
+        "mpn": "0133-0132-03"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "SM",
+        "mpn": "0133-0132-04"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "MD",
+        "mpn": "0133-0132-05"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "LG",
+        "mpn": "0133-0132-06"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "XL",
+        "mpn": "0133-0132-07"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "2XL",
+        "mpn": "0133-0132-08"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "0133-0109-03"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "0133-0109-04"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "0133-0109-05"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "0133-0109-06"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "0133-0109-07"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "0133-0109-08"
+      }
+    ]
+  },
+  {
+    "slug": "shoei-neotec-3-helmet",
+    "colors": [
+      "Black",
+      "Light Silver",
+      "Matte Black",
+      "Matte Deep Grey",
+      "Matte Metallic Blue",
+      "Metallic Anthracite",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "photos": [
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/products/product_items/NEOTEC3_Wihte_73Tilt1708533478-2980296.jpg",
+        "color": "White",
+        "view": "Angled"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/images/products/images/NEOTEC3_Wihte_Upper1708532905-2980286.jpg",
+        "color": "White",
+        "view": "Top"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/neotec-3-details-open1708532902-2980304.jpg",
+        "color": "",
+        "view": "Chin bar open"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/products/product_items/NEOTEC3_MatteBlack1708533534-2980277.jpg",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/products/product_items/NEOTEC3_LightSilver1708533493-2980298.jpg",
+        "color": "Light Silver",
+        "view": ""
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2243/9076/shoei_neotec3_helmet.jpg",
+        "color": "Matte Metallic Blue",
+        "view": "Side"
+      },
+      {
+        "url": "https://images.tcdn.com.br/img/img_prod/186407/capacete_shoei_neotec_3_preto_brilho_escamoteavel_big_trail_10642_5_f09c96ac60aa4b0158087d9cb81de1ff.jpg",
+        "color": "Black",
+        "view": "On rider",
+        "source": "https://www.superbikeshop.com.br/capacetes/capacetes-shoei/neotec-3-big-trail/capacete-shoei-neotec-3-preto-brilho-escamoteavel-big-trail"
+      },
+      {
+        "url": "https://cdn11.bigcommerce.com/s-4n3dh09e13/images/stencil/original/products/11480/51219/shoei_neotec_3_helmet__matte_deep_gray_2__68753.1759455318.jpg?c=1",
+        "color": "Matte Deep Grey",
+        "view": "",
+        "source": "https://dmgmotorsports.com/shoei-neotec-3-helmet-matte-deep-gray/"
+      },
+      {
+        "url": "https://www.24helmets.de/media/image/a6/69/11/shoei-neotec-3-matt-deep-grey_07.jpg",
+        "color": "Matte Deep Grey",
+        "view": "",
+        "source": "https://www.24helmets.de/en/shoei-neotec-3-matt-deep-grey"
+      },
+      {
+        "url": "https://cdn11.bigcommerce.com/s-r8o1qp/images/stencil/original/products/6777/68175/shoei-neotec-3-helmet-anthracite-metallic-chin-bar-up__88591.1712174110.jpg?c=2&imbypass=on",
+        "color": "Metallic Anthracite",
+        "view": "Chin bar open",
+        "source": "https://xtremehelmets.com/shoei-neotec-3-helmet/"
+      },
+      {
+        "url": "https://img.webike-cdn.net/catalogue/images/139126/NTC3-ASM003.jpg",
+        "color": "Metallic Anthracite",
+        "view": "Side",
+        "source": "https://www.webike.net/sd/25902971/"
+      },
+      {
+        "url": "https://cdn11.bigcommerce.com/s-r8o1qp/images/stencil/1280x1280/products/6777/68178/shoei-neotec-3-helmet-anthracite-metallic-inner-bottom__40660.1712174118.jpg?c=2",
+        "color": "Metallic Anthracite",
+        "view": "Interior",
+        "source": "https://xtremehelmets.com/shoei-neotec-3-helmet/"
+      },
+      {
+        "url": "https://www.mc-boden.se/14509-thickbox_default/oppningsbara-systemhjalmar-shoei-neotec-3-anthracite-metallic.jpg",
+        "color": "Metallic Anthracite",
+        "view": "Front",
+        "source": "https://www.mc-boden.se/mc-hjalmar/oppningsbara-system-hjalmar/oppningsbara-systemhjalmar-shoei-neotec-3-anthracite-metallic"
+      },
+      {
+        "url": "https://www.mc-boden.se/14507-thickbox_default/oppningsbara-systemhjalmar-shoei-neotec-3-anthracite-metallic.jpg",
+        "color": "Metallic Anthracite",
+        "view": "",
+        "source": "https://www.mc-boden.se/mc-hjalmar/oppningsbara-system-hjalmar/oppningsbara-systemhjalmar-shoei-neotec-3-anthracite-metallic"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "0120-0105-03"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "0120-0105-04"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "0120-0105-05"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "0120-0105-06"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "0120-0105-07"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "0120-0105-08"
+      },
+      {
+        "color": "Light Silver",
+        "size": "XS",
+        "mpn": "0120-0107-03"
+      },
+      {
+        "color": "Light Silver",
+        "size": "SM",
+        "mpn": "0120-0107-04"
+      },
+      {
+        "color": "Light Silver",
+        "size": "MD",
+        "mpn": "0120-0107-05"
+      },
+      {
+        "color": "Light Silver",
+        "size": "LG",
+        "mpn": "0120-0107-06"
+      },
+      {
+        "color": "Light Silver",
+        "size": "XL",
+        "mpn": "0120-0107-07"
+      },
+      {
+        "color": "Light Silver",
+        "size": "2XL",
+        "mpn": "0120-0107-08"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "0120-0135-03"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "0120-0135-04"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "0120-0135-05"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "0120-0135-06"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "0120-0135-07"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "0120-0135-08"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "XS",
+        "mpn": "0120-0137-03"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "SM",
+        "mpn": "0120-0137-04"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "MD",
+        "mpn": "0120-0137-05"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "LG",
+        "mpn": "0120-0137-06"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "XL",
+        "mpn": "0120-0137-07"
+      },
+      {
+        "color": "Matte Deep Grey",
+        "size": "2XL",
+        "mpn": "0120-0137-08"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "XS",
+        "mpn": "0120-0132-03"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "SM",
+        "mpn": "0120-0132-04"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "MD",
+        "mpn": "0120-0132-05"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "LG",
+        "mpn": "0120-0132-06"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "XL",
+        "mpn": "0120-0132-07"
+      },
+      {
+        "color": "Matte Metallic Blue",
+        "size": "2XL",
+        "mpn": "0120-0132-08"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "XS",
+        "mpn": "0120-0117-03"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "SM",
+        "mpn": "0120-0117-04"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "MD",
+        "mpn": "0120-0117-05"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "LG",
+        "mpn": "0120-0117-06"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "XL",
+        "mpn": "0120-0117-07"
+      },
+      {
+        "color": "Metallic Anthracite",
+        "size": "2XL",
+        "mpn": "0120-0117-08"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "0120-0109-03"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "0120-0109-04"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "0120-0109-05"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "0120-0109-06"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "0120-0109-07"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "0120-0109-08"
+      }
+    ]
+  },
+  {
+    "slug": "shoei-x-15-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "photos": [
+      {
+        "url": "https://www.revzilla.com/product_images/2090/2858/shoei_x15_helmet_white.jpg",
+        "color": "White",
+        "view": "Profile"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/0105-0109-03frntopweb1682618647-1317935.jpg",
+        "color": "White",
+        "view": "Front angle"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/0105-0109-03topvieweb1682618651-1324466.jpg",
+        "color": "White",
+        "view": "Top"
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/images/products/images/0105-0109-03rearweb1682618653-1327270.jpg",
+        "color": "White",
+        "view": "Rear"
+      },
+      {
+        "url": "https://d1o0i0v5q5lp8h.cloudfront.net/helmet/live/assets/products/product_items/0105-0105-03web1682618693-1327270.jpg",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://d5wij71cdd958.cloudfront.net/products/product_items/productt/productt_0105-0135-03web1682618742-13259881691790045-14536491692806425-2358967.jpg",
+        "color": "Matte Black",
+        "view": "",
+        "source": "https://shoei-helmets.com/products/x-fifteen.html"
+      },
+      {
+        "url": "https://shop.gpmotorcycles.com/cdn/shop/files/SHOEI-X15-MATTE-BLK-HELMET-SIDE.jpg?v=1752082950",
+        "color": "Matte Black",
+        "view": "Side",
+        "source": "https://shop.gpmotorcycles.com/products/shoei-x-fifteen-matte-black-full-face-helmet"
+      },
+      {
+        "url": "https://shop.gpmotorcycles.com/cdn/shop/files/SHOEI-X15-MATTE-BLK-HELMET.jpg?v=1752082950&width=4096",
+        "color": "Matte Black",
+        "view": "",
+        "source": "https://shop.gpmotorcycles.com/products/shoei-x-fifteen-matte-black-full-face-helmet"
+      },
+      {
+        "url": "https://motoliberty.com/cdn/shop/files/0105-0135-03_rear.jpg?v=1712773314&width=416",
+        "color": "Matte Black",
+        "view": "Rear",
+        "source": "https://motoliberty.com/products/shoei-x-15-matte-black"
+      },
+      {
+        "url": "https://cdn11.bigcommerce.com/s-pk76o/images/stencil/1280x1280/products/10302/74672/0105-0135-03_frntop__40817.1716445887.png?c=2",
+        "color": "Matte Black",
+        "view": "Front top",
+        "source": "https://www.motodracing.com/shoei-x-15-helmet-matte-black"
+      }
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "X15BLK1"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "X15BLK2"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "X15BLK3"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "X15BLK4"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "X15BLK5"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "X15BLK6"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "X15MTBLK1"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "X15MTBLK2"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "X15MTBLK3"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "X15MTBLK4"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "X15MTBLK5"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "X15MTBLK6"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "X15WHT1"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "X15WHT2"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "X15WHT3"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "X15WHT4"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "X15WHT5"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "X15WHT6"
+      }
+    ]
+  }
+]

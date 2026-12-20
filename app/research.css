@@ -19,7 +19,7 @@
 
 .researchFilters {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
   align-items: end;
   gap: 14px;
 }
@@ -92,6 +92,60 @@
   box-shadow: inset 3px 0 var(--accent);
 }
 
+.researchItem > div {
+  min-width: 0;
+}
+
+.researchVariantLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin: 10px 0 0 27px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.researchVariantLinks span {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.researchVariants {
+  margin-left: 27px;
+  border-top: none;
+  font-size: 13px;
+}
+
+.researchVariants summary {
+  justify-content: start;
+  gap: 6px;
+  padding: 10px 0 4px;
+  width: fit-content;
+}
+
+.researchTable {
+  margin-top: 8px;
+  overflow: auto;
+  max-height: 285px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+}
+
+.researchTable :is(td, th) {
+  min-width: 0;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+
+.researchTable th {
+  position: sticky;
+  top: 0;
+  background: var(--dark);
+  color: white;
+}
+
 .researchItem .check {
   display: grid;
   grid-template-columns: auto minmax(0, auto) auto;
@@ -144,7 +198,7 @@
   margin-top: 10px;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .researchFilters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;

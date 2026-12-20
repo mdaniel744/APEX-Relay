@@ -131,6 +131,28 @@
 }
 .careFooter .contactDetails {
   color: #c1c9d2;
+  padding-block: 6px;
+  line-height: 1.45;
+}
+.contactDetails .address-lines {
+  display: grid;
+  gap: 2px;
+  max-width: 35ch;
+  white-space: pre-line;
+}
+.contactDetails .address-lines small {
+  font-size: 12px;
+  font-weight: 600;
+}
+.contactDetails svg {
+  flex-shrink: 0;
+}
+.careFooter .footergrid .contactDetails a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.45;
 }
 .careFooter .contactDetails strong {
   color: white;

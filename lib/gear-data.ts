@@ -1,0 +1,144 @@
+import helmets from "./helmet-candidates.json";
+import groupA from "./helmet-options-a.json";
+import groupB from "./helmet-options-b.json";
+import jackets from "./jacket-research.json";
+import moreJackets from "./jacket-extra.json";
+import { preparedPhoto } from "./gallery";
+import {
+  requestCategory,
+  requestPath,
+  helmetPath,
+  jacketPath,
+  type RequestGear,
+  type GearCandidate,
+  type GearCard,
+} from "./sourcing";
+
+const options = new Map([...groupA, ...groupB].map((row) => [row.slug, row]));
+export const candidates: GearCandidate[] = [
+  ...helmets.map((h) => {
+    const row = options.get(h.slug);
+    if (!row) throw Error("Missing helmet options for " + h.slug);
+    return { ...h, ...row };
+  }),
+  ...jackets,
+  ...moreJackets,
+];
+
+// The public selection omits retailer prices, supplier pages and research notes.
+// Inquiry models are never mixed into cart, checkout, stock or Merchant Center.
+export const requestGear: RequestGear[] = candidates.map(
+  ({
+    slug,
+    brand,
+    model,
+    cat,
+    type,
+    desc,
+    variants,
+    colors,
+    sizes,
+    photos,
+  }) => ({
+    slug,
+    brand,
+    model,
+    cat,
+    type,
+    desc,
+    variants,
+    colors,
+    sizes,
+    photos: photos
+      .map(({ url, color, view }) => ({
+        url: preparedPhoto({ url, color, view }) || url,
+        color,
+        view,
+      }))
+      .sort(
+        (a, b) =>
+          Number(b.url.startsWith("/gear/")) -
+          Number(a.url.startsWith("/gear/")),
+      ),
+  }),
+);
+export const collectionInfo = {
+  [jacketPath]: {
+    name: "Motorcycle jackets",
+    description:
+      "Explore mesh, textile and leather motorcycle jackets. Choose your color and size, then ask us to confirm pricing and availability.",
+  },
+  [helmetPath]: {
+    name: "Motorcycle helmets by style",
+    description:
+      "Compare full-face, modular, open-face and off-road motorcycle helmets. Choose a finish and size to request availability.",
+  },
+};
+export const gearByRoute = new Map(
+  requestGear.map((g) => [requestPath(g).slice(1), g]),
+);
+export const gearCards: GearCard[] = requestGear.map(
+  ({ slug, brand, model, cat, type, colors, sizes, photos }) => ({
+    slug,
+    brand,
+    model,
+    cat,
+    type,
+    colors,
+    sizes,
+    photos: photos.slice(0, 2),
+  }),
+);
+export const compactCards = gearCards.map((item) => ({
+  ...item,
+  photos: item.photos.slice(0, 1),
+}));
+export const requestCollections = Object.keys(collectionInfo);
+export const gearIn = (path: string) =>
+  requestGear.filter((g) => requestCategory(g) === path);
+export function inquiryMeta(
+  base: string,
+  k: string,
+  filtered: boolean,
+  index: boolean,
+) {
+  const gear = gearByRoute.get(k);
+  const category = collectionInfo[k as keyof typeof collectionInfo];
+  if (!gear && !Object.hasOwn(collectionInfo, k)) return;
+  const title = gear ? gear.brand + " " + gear.model : category.name;
+  const description = gear ? gear.desc : category.description;
+  const cover = gear?.photos[0] || gearIn(k)[0]?.photos[0];
+  const images = cover
+    ? [
+        {
+          url: new URL(cover.url, base).href,
+          alt: [title, cover.color, cover.view].filter(Boolean).join(" · "),
+        },
+      ]
+    : [];
+  const url = base + "/" + k;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    robots:
+      index && !filtered
+        ? {
+            index: true,
+            follow: true,
+            googleBot: {
+              index: true,
+              follow: true,
+              "max-image-preview": "large" as const,
+            },
+          }
+        : { index: false, follow: index },
+    openGraph: { title, description, url, images, siteName: "Apex Relay" },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images,
+    },
+  };
+}

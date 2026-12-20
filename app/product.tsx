@@ -39,6 +39,12 @@ import { Card } from "./store";
 import { CustomerReviews, Rating } from "./reviews";
 import type { PublicReview } from "../lib/reviews";
 import { sizeLabel } from "../lib/size-options";
+import {
+  colorOptions,
+  galleryPhotos,
+  variantForColor,
+  type ColorOption,
+} from "../lib/product-options";
 
 function optionLabel(p: Product) {
   if (p.cat === "helmets/parts")
@@ -85,7 +91,9 @@ function fittingNote(p: Product) {
     return "Check hand circumference and finger length against the manufacturer’s chart for this glove. Compare the cuff with the sleeves of your suit.";
   if (p.cat.endsWith("/base-layers"))
     return "Measure your chest and sleeve length, then compare the size chart with your usual driving layers.";
-  return "Compare your chest, waist, torso and inseam with the manufacturer’s chart for this suit. Check sleeve and leg length in your usual riding or driving position.";
+  if (p.cat.endsWith("/jackets"))
+    return "Compare your chest, waist and sleeve measurements with the manufacturer's chart for this jacket. Check the fit with your usual riding layers.";
+  return "Compare your chest, waist, torso and inseam with the manufacturer's chart for this suit. Check sleeve and leg length in your usual riding or driving position.";
 }
 
 export function Chart({ p }: { p: Product }) {
@@ -145,18 +153,20 @@ export function Chart({ p }: { p: Product }) {
 function Gallery({ p, components }: { p: Product; components: Product[] }) {
   const [pic, view] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [failed, setFailed] = useState<string[]>([]);
+  const strip = useRef<HTMLDivElement>(null);
   const start = useRef<[number, number] | null>(null);
   const text = productContent(p);
   const angle = [1, 2, 7, 19].indexOf(p.photo);
   const full = {
-    photo: p.photo,
+    src: picture(p.photo),
     label: "Full product",
     alt: text.imageAlt,
     title: text.imageTitle,
     crop: 0,
   };
   const direction = (label: string, photo: number) => ({
-    photo,
+    src: picture(photo),
     label,
     alt: p.brand + " " + p.name + " in " + p.color + ", " + label.toLowerCase(),
     title: text.imageTitle + " · " + label,
@@ -169,35 +179,76 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
     alt: text.imageAlt + " · " + label,
     title: text.imageTitle + " · " + label,
   });
-  const album = p.images?.length?p.images.map((_,i)=>({...full,label:i?"View "+(i+1):full.label})):components.length
-    ? components.map((item) => {
-        if (item.photo === p.photo) return { ...full, label: item.name };
-        const content = productContent(item);
-        return {
-          photo: item.photo,
-          label: item.name,
-          crop: 0,
-          alt: content.imageAlt + " from the " + p.name,
-          title: p.name + " · " + content.imageTitle,
-        };
-      })
-    : p.sourceModel
-      ? [full]
-      : angle >= 0
-        ? [
-            full,
-            direction("Front view", 37 + angle),
-            direction("Rear view", 41 + angle),
-            detail(1, "Upper detail"),
-          ]
-        : [full, detail(1, "Upper detail"), detail(2, "Lower detail")];
-  const slide = album[pic] || album[0];
-  const step = (by: number) =>
-    view((current) => (current + by + album.length) % album.length);
+  const photos = galleryPhotos(p, text.imageAlt, text.imageTitle).filter(
+    (item) => !failed.includes(item.src),
+  );
+  const album = photos.length
+    ? photos
+    : components.length
+      ? components.map((item) => {
+          if (item.photo === p.photo) return { ...full, label: item.name };
+          const content = productContent(item);
+          return {
+            src: picture(item.photo),
+            label: item.name,
+            crop: 0,
+            alt: content.imageAlt + " from the " + p.name,
+            title: p.name + " · " + content.imageTitle,
+          };
+        })
+      : p.sourceModel || p.images?.length
+        ? [full]
+        : angle >= 0
+          ? [
+              full,
+              direction("Front view", 37 + angle),
+              direction("Rear view", 41 + angle),
+              detail(1, "Upper detail"),
+            ]
+          : [full, detail(1, "Upper detail"), detail(2, "Lower detail")];
+  const index = Math.min(pic, album.length - 1);
+  const slide = album[index];
+  function hideFailed(src: string) {
+    if (!p.images?.includes(src)) return;
+    setFailed((current) =>
+      current.includes(src) ? current : [...current, src],
+    );
+  }
+  // Keep only the thumbnail rail moving, including after zoom and swipes.
+  useEffect(() => {
+    const rail = strip.current;
+    const selected = rail?.children[index];
+    if (!rail || !selected) return;
+    const box = rail.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+    if (item.left < box.left) rail.scrollLeft += item.left - box.left;
+    else if (item.right > box.right) rail.scrollLeft += item.right - box.right;
+  }, [index, album.length, zoom]);
+  const step = (by: number) => view((index + by + album.length) % album.length);
   function keys(e: React.KeyboardEvent) {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      step(e.key === "ArrowLeft" ? -1 : 1);
+    if (album.length < 2 || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)
+      return;
+    const next =
+      e.key === "ArrowLeft"
+        ? (index + album.length - 1) % album.length
+        : e.key === "ArrowRight"
+          ? (index + 1) % album.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? album.length - 1
+              : undefined;
+    if (
+      next === undefined ||
+      (e.target instanceof Element && e.target.closest(".zoomwindow"))
+    )
+      return;
+    e.preventDefault();
+    view(next);
+    if (e.target instanceof Element && strip.current?.contains(e.target)) {
+      (strip.current.children[next] as HTMLButtonElement)?.focus({
+        preventScroll: true,
+      });
     }
   }
   return (
@@ -234,7 +285,8 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
         >
           <img
             className={"zoom" + slide.crop}
-            src={p.images?.[pic]||picture(slide.photo)}
+            src={slide.src}
+            onError={() => hideFailed(slide.src)}
             alt={slide.alt}
             title={slide.title}
             fetchPriority="high"
@@ -245,20 +297,51 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
         {components.length > 0 && (
           <span className="tag">{components.length} pieces</span>
         )}
+        {album.length > 1 && (
+          <div className="photo-steps">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <span aria-live="polite" aria-atomic="true">
+              <span className="pdp-sr-only">{slide.label}, photo </span>
+              {index + 1} / {album.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label="Next image"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
       </div>
       {album.length > 1 && (
-        <div className="thumbs">
+        <div
+          className="thumbs"
+          ref={strip}
+          role="group"
+          aria-label="Product photos"
+        >
           {album.map((item, i) => (
             <button
-              key={item.label}
+              key={item.src + "-" + item.crop}
               className="photo"
-              aria-pressed={pic === i}
+              aria-pressed={index === i}
+              tabIndex={index === i ? 0 : -1}
               onClick={() => view(i)}
-              aria-label={item.label}
+              aria-label={
+                item.label + ", photo " + (i + 1) + " of " + album.length
+              }
             >
               <img
                 className={"zoom" + item.crop}
-                src={p.images?.[i]||picture(item.photo)}
+                src={item.src}
+                onError={() => hideFailed(item.src)}
                 alt={item.alt}
                 title={item.title}
                 loading="lazy"
@@ -278,7 +361,9 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
               >
                 <ChevronLeft />
               </button>
-              <b aria-live="polite">{slide.label}</b>
+              <b aria-live="polite">
+                {slide.label} · {index + 1} / {album.length}
+              </b>
               <button
                 className="icon"
                 onClick={() => step(1)}
@@ -290,7 +375,7 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
           )}
           <div
             className="zoomwindow"
-            key={pic}
+            key={index}
             tabIndex={0}
             aria-label="Enlarged photo"
           >
@@ -298,7 +383,8 @@ function Gallery({ p, components }: { p: Product; components: Product[] }) {
               className="zoomed"
               alt={slide.alt}
               title={slide.title}
-              src={p.images?.[pic]||picture(slide.photo)}
+              src={slide.src}
+              onError={() => hideFailed(slide.src)}
               onLoad={(e) => {
                 const viewport = e.currentTarget.parentElement!;
                 viewport.scrollLeft =
@@ -418,15 +504,107 @@ function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
   );
 }
 
-export function Detail({ p:model, id, reviews }: { p: Product; id: string; reviews:PublicReview[] }) {
+function ColorPicker({
+  current,
+  choices,
+  currentSize,
+  selectColor,
+}: {
+  current: ColorOption;
+  choices: ColorOption[];
+  currentSize: string;
+  selectColor: (option: ColorOption) => void;
+}) {
+  const preview = (option: ColorOption) =>
+    option.image && (
+      <img
+        src={option.image}
+        alt={option.name + " color preview"}
+        title={option.name + " color option"}
+        width={52}
+        height={52}
+        onError={(e) => {
+          e.currentTarget.hidden = true;
+        }}
+      />
+    );
+  if (choices.length === 1)
+    return (
+      <div className="pdp-one-color">
+        {preview(current)}
+        <span>
+          <b>Color</b> {current.name}
+        </span>
+      </div>
+    );
+  return (
+    <div className="pdp-colors" role="group" aria-labelledby="color-label">
+      <b id="color-label">Color · {current.name}</b>
+      <div>
+        {choices.map((option) => {
+          const fits = option.variants.some(
+            (v) => v.size === currentSize && v.stock > 0,
+          );
+          const hint = !option.available
+            ? "Sold out"
+            : !fits && currentSize !== "One"
+              ? "Other sizes"
+              : "";
+          return (
+            <button
+              key={option.name}
+              type="button"
+              aria-pressed={option === current}
+              onClick={() => selectColor(option)}
+            >
+              {preview(option)}
+              <span>
+                {option.name}
+                {hint && <small>{hint}</small>}
+              </span>
+              {option === current && <Check size={16} aria-hidden />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function Detail({
+  p: model,
+  id,
+  reviews,
+}: {
+  p: Product;
+  id: string;
+  reviews: PublicReview[];
+}) {
   const { add, all, pick, compare, cart, ready, open } = useStore();
   const [sel, choose] = useState(id);
   const [chart, setChart] = useState<Product | null>(null);
   const [requested, count] = useState(1);
   const [parts, change] = useState<string[]>([]);
-  const v = model.variants.find((o)=>o.id===sel)?? model.variants.find(o=>o.id===id)??model.variants[0];
-  const p=selectOffer(model,v);
-  const content=productContent(p);
+  const [confirmSize, setConfirmSize] = useState(false);
+  const v =
+    model.variants.find((o) => o.id === sel) ??
+    model.variants.find((o) => o.id === id) ??
+    model.variants[0];
+  const p = selectOffer(model, v);
+  const { current, choices: colors } = colorOptions(model, v);
+  const sizes = current.variants;
+  const displayColor =
+    colors.length > 1 ||
+    !!(
+      current.name &&
+      p.sourceModel &&
+      /^(helmets\/(auto\/|karting)|motorcycle\/|driver-gear\/|karting\/)/.test(
+        p.cat,
+      )
+    );
+  const needsSize = confirmSize && current.available && v.size !== "One";
+  const showSizes = sizes.length > 1 || (colors.length > 1 && v.size !== "One");
+  const content = productContent(p);
   const price = activePrice(p);
   const components = (p.components ?? [])
     .map((s) => all.find((x) => x.slug === s))
@@ -443,8 +621,8 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
     ...choices.map((o) => (o ? remaining(cart, o) : 20)),
   );
   const qty = Math.min(requested, Math.max(1, available));
-  const allowed = ready && inStock && fullSet && available >= qty;
-  const atLimit = ready && inStock && fullSet && available === 0;
+  const allowed = ready && !needsSize && inStock && fullSet && available >= qty;
+  const atLimit = ready && !needsSize && inStock && fullSet && available === 0;
   const selection = { id: v.id, qty, ...(p.components ? { parts } : {}) };
   const inCart =
     atLimit && cart.find((line) => lineKey(line) === lineKey(selection));
@@ -486,7 +664,7 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
   const sizeName = optionLabel(p);
   const compact =
     p.sourceModel &&
-    (p.variants.length > 16 || p.variants.some((o) => o.size.length > 14));
+    (sizes.length > 16 || sizes.some((o) => o.size.length > 14));
   const preview = !!p.sourceModel && p.demo && !p.selectedSku;
   const guideName =
     (
@@ -503,18 +681,28 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
     const update = () => {
       const active = new URLSearchParams(location.search).get("variant");
       choose(p.variants.find((o) => o.id === active)?.id || id);
+      setConfirmSize(false);
       count(1);
     };
     window.addEventListener("popstate", update);
     return () => window.removeEventListener("popstate", update);
   }, [id, p.variants]);
 
-  function select(opt: string) {
+  function select(opt: string, requireSize = false) {
     choose(opt);
+    setConfirmSize(requireSize);
     count(1);
     const u = new URL(location.href);
     u.searchParams.set("variant", opt);
     history.replaceState(null, "", u);
+  }
+
+  function selectColor(option: ColorOption) {
+    if (option === current) return;
+    const next = variantForColor(option, v.size);
+    // When a color has different sizing, show its photos and price first.
+    // Require an explicit size instead of selling the fallback variant.
+    select(next.id, needsSize || next.size !== v.size);
   }
 
   function purchase(now: boolean) {
@@ -524,7 +712,11 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
   return (
     <>
       <div className="detail pdp">
-        <Gallery key={p.selectedSku} p={p} components={components} />
+        <Gallery
+          key={JSON.stringify([p.slug, p.color, p.images])}
+          p={p}
+          components={components}
+        />
         <section className="buy stack" aria-labelledby="product-name">
           <div>
             <div className="eyebrow">
@@ -535,16 +727,20 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
             </div>
             <h1 id="product-name">{content.title}</h1>
             <a className="review-jump" href="#reviews">
-              {p.rating ? <Rating rating={p.rating}/> : "Be the first to review"}
+              {p.rating ? (
+                <Rating rating={p.rating} />
+              ) : (
+                "Be the first to review"
+              )}
             </a>
             <div className="pdp-identity row wrapitems">
-              {p.color && <span>{p.color}</span>}
-              {p.sourceModel && p.variants.length === 1 && v.size !== "One" && (
+              {p.color && !displayColor && <span>{p.color}</span>}
+              {p.sourceModel && !showSizes && v.size !== "One" && (
                 <span>
                   {sizeName} {sizeLabel(p, v.size)}
                 </span>
               )}
-              <span>SKU {v.id}</span>
+              {!needsSize && <span>SKU {v.id}</span>}
             </div>
           </div>
           <div className="row spread">
@@ -575,11 +771,19 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
             </p>
           )}
           <p>{p.desc}</p>
-          {p.variants.length > 1 && (
+          {displayColor && (
+            <ColorPicker
+              current={current}
+              choices={colors}
+              currentSize={v.size}
+              selectColor={selectColor}
+            />
+          )}
+          {showSizes && (
             <div className="pdp-sizes">
               <div className="row spread wrapitems">
                 <b id="size-label">
-                  {compact
+                  {compact || needsSize
                     ? "Choose " +
                       (sizeName === "Option"
                         ? "an option"
@@ -589,19 +793,27 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                 <button
                   className="arrow"
                   aria-haspopup="dialog"
-                  onClick={() => setChart(p)}
+                  onClick={() => setChart({ ...p, variants: sizes })}
                 >
                   <Ruler size={16} />{" "}
                   {sizeName === "Option" ? "Option guide" : "Size guide"}
                 </button>
               </div>
+              {needsSize && (
+                <p role="status">Choose a size for {current.name}.</p>
+              )}
               {compact ? (
                 <select
                   aria-labelledby="size-label"
-                  value={v.id}
+                  value={needsSize ? "" : v.id}
                   onChange={(e) => select(e.target.value)}
                 >
-                  {p.variants.map((o) => (
+                  {needsSize && (
+                    <option disabled value="">
+                      Select size
+                    </option>
+                  )}
+                  {sizes.map((o) => (
                     <option key={o.id} value={o.id} disabled={!o.stock}>
                       {sizeLabel(p, o.size)}
                       {!o.stock && " · Sold out"}
@@ -614,10 +826,10 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                   role="group"
                   aria-labelledby="size-label"
                 >
-                  {p.variants.map((o) => (
+                  {sizes.map((o) => (
                     <button
                       key={o.id}
-                      aria-pressed={v.id === o.id}
+                      aria-pressed={!needsSize && v.id === o.id}
                       disabled={!o.stock}
                       onClick={() => select(o.id)}
                       title={
@@ -689,7 +901,9 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                 >
                   <Minus />
                 </button>
-                <output aria-label="Quantity">{inCart ? inCart.qty : qty}</output>
+                <output aria-label="Quantity">
+                  {inCart ? inCart.qty : qty}
+                </output>
                 <button
                   aria-label="Increase"
                   disabled={!inStock || !fullSet || qty >= available}
@@ -704,16 +918,19 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                 onClick={atLimit ? open : () => purchase(false)}
               >
                 <ShoppingCart size={18} />
-                {atLimit
-                  ? "View cart"
-                  : !inStock
-                    ? "Out of stock"
-                    : !fullSet
-                      ? "Choose sizes"
-                      : "Add to cart"}
+                {needsSize
+                  ? "Choose size"
+                  : atLimit
+                    ? "View cart"
+                    : !inStock
+                      ? "Out of stock"
+                      : !fullSet
+                        ? "Choose sizes"
+                        : "Add to cart"}
               </button>
               {atLimit ? (
-                inCart && canCheckout(cart, all) && (
+                inCart &&
+                canCheckout(cart, all) && (
                   <a className="secondary pdp-buy-now" href="/checkout">
                     Checkout
                   </a>
@@ -821,24 +1038,26 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                   <dd>{p.color}</dd>
                 </div>
               )}
-              {(p.variants.length > 1 ||
-                (p.sourceModel && v.size !== "One")) && (
-                <div>
-                  <dt>{sizeName}</dt>
-                  <dd>{sizeLabel(p, v.size)}</dd>
-                </div>
-              )}
+              {!needsSize &&
+                (showSizes || (p.sourceModel && v.size !== "One")) && (
+                  <div>
+                    <dt>{sizeName}</dt>
+                    <dd>{sizeLabel(p, v.size)}</dd>
+                  </div>
+                )}
               {!p.sourceModel && p.fit && (
                 <div>
                   <dt>{fitCode}</dt>
                   <dd>{p.fit}</dd>
                 </div>
               )}
-              <div>
-                <dt>SKU</dt>
-                <dd>{v.id}</dd>
-              </div>
-              {v.mpn && (
+              {!needsSize && (
+                <div>
+                  <dt>SKU</dt>
+                  <dd>{v.id}</dd>
+                </div>
+              )}
+              {!needsSize && v.mpn && (
                 <div>
                   <dt>Part number</dt>
                   <dd>{v.mpn}</dd>
@@ -874,7 +1093,7 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
           </a>
         </div>
       </section>
-      <CustomerReviews slug={p.slug} reviews={reviews}/>
+      <CustomerReviews slug={p.slug} reviews={reviews} />
       {chart && (
         <Modal
           title={
@@ -928,7 +1147,8 @@ export function Kit() {
     ptt = find("push");
   const compatible = (p: Product) =>
     matching(base?.fit || "", p.fit) === "Documented match";
-  const variant=(p:Product)=>p.variants.find(v=>v.id===p.selectedSku)??p.variants[0];
+  const variant = (p: Product) =>
+    p.variants.find((v) => v.id === p.selectedSku) ?? p.variants[0];
   const headsetMatch = headsets.find(
     (p) => compatible(p) && remaining(cart, variant(p)) >= n,
   );
@@ -951,7 +1171,7 @@ export function Kit() {
     qty: i === 1 ? n : 1,
   }));
   const total = parts.reduce(
-    (sum, p, i) => sum + skuPrice(p,lines[i].id) * lines[i].qty,
+    (sum, p, i) => sum + skuPrice(p, lines[i].id) * lines[i].qty,
     0,
   );
   const shortage = parts.find(
@@ -996,10 +1216,7 @@ export function Kit() {
             Headset quantity
             <select value={n} onChange={(e) => count(+e.target.value)}>
               {[1, 2, 3, 4].map((x) => (
-                <option
-                  key={x}
-                  disabled={x > remaining(cart, variant(crew))}
-                >
+                <option key={x} disabled={x > remaining(cart, variant(crew))}>
                   {x}
                 </option>
               ))}
@@ -1039,7 +1256,7 @@ export function Kit() {
                   <span>
                     {lines[i].qty} × {p.name}
                   </span>
-                  <b>{money(skuPrice(p,lines[i].id) * lines[i].qty)}</b>
+                  <b>{money(skuPrice(p, lines[i].id) * lines[i].qty)}</b>
                 </a>
               );
             })}

@@ -1,0 +1,3465 @@
+[
+  {
+    "slug": "revit-eclipse-2-jacket",
+    "brand": "REV'IT!",
+    "model": "Eclipse 2 Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "A lightweight city jacket with open mesh through the torso and inner arms. Tabs at the cuffs and waist let you adjust the fit for the ride home.",
+    "source": "https://www.revzilla.com/motorcycle/revit-eclipse-2-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 19999,
+    "observedPriceMaxCents": 19999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black",
+      "Silver",
+      "Blue",
+      "Sand",
+      "Tarmac"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "FJT3300010-XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "FJT3300010-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "FJT3300010-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "FJT3300010-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "FJT3300010-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "FJT3300010-XXL"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "FJT3300010-3XL"
+      },
+      {
+        "color": "Black",
+        "size": "4XL",
+        "mpn": "FJT3300010-4XL"
+      },
+      {
+        "color": "Silver",
+        "size": "XS",
+        "mpn": "FJT3300170-XS"
+      },
+      {
+        "color": "Silver",
+        "size": "SM",
+        "mpn": "FJT3300170-S"
+      },
+      {
+        "color": "Silver",
+        "size": "MD",
+        "mpn": "FJT3300170-M"
+      },
+      {
+        "color": "Silver",
+        "size": "LG",
+        "mpn": "FJT3300170-L"
+      },
+      {
+        "color": "Silver",
+        "size": "XL",
+        "mpn": "FJT3300170-XL"
+      },
+      {
+        "color": "Silver",
+        "size": "2XL",
+        "mpn": "FJT3300170-XXL"
+      },
+      {
+        "color": "Silver",
+        "size": "3XL",
+        "mpn": "FJT3300170-3XL"
+      },
+      {
+        "color": "Silver",
+        "size": "4XL",
+        "mpn": "FJT3300170-4XL"
+      },
+      {
+        "color": "Blue",
+        "size": "XS",
+        "mpn": "FJT3300300-XS"
+      },
+      {
+        "color": "Blue",
+        "size": "SM",
+        "mpn": "FJT3300300-S"
+      },
+      {
+        "color": "Blue",
+        "size": "MD",
+        "mpn": "FJT3300300-M"
+      },
+      {
+        "color": "Blue",
+        "size": "LG",
+        "mpn": "FJT3300300-L"
+      },
+      {
+        "color": "Blue",
+        "size": "XL",
+        "mpn": "FJT3300300-XL"
+      },
+      {
+        "color": "Blue",
+        "size": "2XL",
+        "mpn": "FJT3300300-XXL"
+      },
+      {
+        "color": "Blue",
+        "size": "3XL",
+        "mpn": "FJT3300300-3XL"
+      },
+      {
+        "color": "Blue",
+        "size": "4XL",
+        "mpn": "FJT3300300-4XL"
+      },
+      {
+        "color": "Sand",
+        "size": "XS",
+        "mpn": "FJT3300760-XS"
+      },
+      {
+        "color": "Sand",
+        "size": "SM",
+        "mpn": "FJT3300760-S"
+      },
+      {
+        "color": "Sand",
+        "size": "MD",
+        "mpn": "FJT3300760-M"
+      },
+      {
+        "color": "Sand",
+        "size": "LG",
+        "mpn": "FJT3300760-L"
+      },
+      {
+        "color": "Sand",
+        "size": "XL",
+        "mpn": "FJT3300760-XL"
+      },
+      {
+        "color": "Sand",
+        "size": "2XL",
+        "mpn": "FJT3300760-XXL"
+      },
+      {
+        "color": "Sand",
+        "size": "3XL",
+        "mpn": "FJT3300760-3XL"
+      },
+      {
+        "color": "Sand",
+        "size": "4XL",
+        "mpn": "FJT3300760-4XL"
+      },
+      {
+        "color": "Tarmac",
+        "size": "XS",
+        "mpn": "FJT3308120-XS"
+      },
+      {
+        "color": "Tarmac",
+        "size": "SM",
+        "mpn": "FJT3308120-S"
+      },
+      {
+        "color": "Tarmac",
+        "size": "MD",
+        "mpn": "FJT3308120-M"
+      },
+      {
+        "color": "Tarmac",
+        "size": "LG",
+        "mpn": "FJT3308120-L"
+      },
+      {
+        "color": "Tarmac",
+        "size": "XL",
+        "mpn": "FJT3308120-XL"
+      },
+      {
+        "color": "Tarmac",
+        "size": "2XL",
+        "mpn": "FJT3308120-XXL"
+      },
+      {
+        "color": "Tarmac",
+        "size": "3XL",
+        "mpn": "FJT3308120-3XL"
+      },
+      {
+        "color": "Tarmac",
+        "size": "4XL",
+        "mpn": "FJT3308120-4XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690611.jpg",
+        "color": "Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690611"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690611_1.jpg",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690611"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/690611_Jacket_Rev%27it_%20Eclipse%202%20Textile%20Jacket/690611_02.jpg",
+        "color": "Black",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690611"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/690611_Jacket_Rev%27it_%20Eclipse%202%20Textile%20Jacket/690611_05.jpg",
+        "color": "Black",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690611"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377454.jpg",
+        "color": "Tarmac",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377454"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377454_1.jpg",
+        "color": "Tarmac",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377454"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690695.jpg",
+        "color": "Silver",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690695"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690695_1.jpg",
+        "color": "Silver",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690695"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/690695_Jacket_Rev%27it_Eclipse%202%20Textile%20Jacket/690695_03.jpg",
+        "color": "Silver",
+        "view": "On model 1",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690695"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/690695_Jacket_Rev%27it_Eclipse%202%20Textile%20Jacket/690695_06.jpg",
+        "color": "Silver",
+        "view": "On model 2",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690695"
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2397/4982/revit_eclipse2_jacket_blue.jpg",
+        "color": "Blue",
+        "view": "Main view",
+        "source": "https://www.revzilla.com/motorcycle/revit-eclipse-2-jacket"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377427.jpg",
+        "color": "Sand",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377427"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377427_1.jpg",
+        "color": "Sand",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377427"
+      }
+    ]
+  },
+  {
+    "slug": "revit-eclipse-2-womens-jacket",
+    "brand": "REV'IT!",
+    "model": "Eclipse 2 Women's Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "A women's summer riding jacket with a mesh lining and adjustable upper arms. Two front pockets and an inside pocket keep small essentials close.",
+    "source": "https://www.cyclegear.com/gear/revit-eclipse-2-womens-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 19999,
+    "observedPriceMaxCents": 19999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black",
+      "Silver",
+      "Pink",
+      "Sand"
+    ],
+    "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "34",
+        "mpn": "FJT3310010-L34"
+      },
+      {
+        "color": "Black",
+        "size": "36",
+        "mpn": "FJT3310010-L36"
+      },
+      {
+        "color": "Black",
+        "size": "38",
+        "mpn": "FJT3310010-L38"
+      },
+      {
+        "color": "Black",
+        "size": "40",
+        "mpn": "FJT3310010-L40"
+      },
+      {
+        "color": "Black",
+        "size": "42",
+        "mpn": "FJT3310010-L42"
+      },
+      {
+        "color": "Black",
+        "size": "44",
+        "mpn": "FJT3310010-L44"
+      },
+      {
+        "color": "Black",
+        "size": "46",
+        "mpn": "FJT3310010-L46"
+      },
+      {
+        "color": "Silver",
+        "size": "34",
+        "mpn": "FJT3310170-L34"
+      },
+      {
+        "color": "Silver",
+        "size": "36",
+        "mpn": "FJT3310170-L36"
+      },
+      {
+        "color": "Silver",
+        "size": "38",
+        "mpn": "FJT3310170-L38"
+      },
+      {
+        "color": "Silver",
+        "size": "40",
+        "mpn": "FJT3310170-L40"
+      },
+      {
+        "color": "Silver",
+        "size": "42",
+        "mpn": "FJT3310170-L42"
+      },
+      {
+        "color": "Silver",
+        "size": "44",
+        "mpn": "FJT3310170-L44"
+      },
+      {
+        "color": "Silver",
+        "size": "46",
+        "mpn": "FJT3310170-L46"
+      },
+      {
+        "color": "Pink",
+        "size": "34",
+        "mpn": "FJT3310250-L34"
+      },
+      {
+        "color": "Pink",
+        "size": "36",
+        "mpn": "FJT3310250-L36"
+      },
+      {
+        "color": "Pink",
+        "size": "38",
+        "mpn": "FJT3310250-L38"
+      },
+      {
+        "color": "Pink",
+        "size": "40",
+        "mpn": "FJT3310250-L40"
+      },
+      {
+        "color": "Pink",
+        "size": "42",
+        "mpn": "FJT3310250-L42"
+      },
+      {
+        "color": "Pink",
+        "size": "44",
+        "mpn": "FJT3310250-L44"
+      },
+      {
+        "color": "Pink",
+        "size": "46",
+        "mpn": "FJT3310250-L46"
+      },
+      {
+        "color": "Sand",
+        "size": "34",
+        "mpn": "FJT3310760-L34"
+      },
+      {
+        "color": "Sand",
+        "size": "36",
+        "mpn": "FJT3310760-L36"
+      },
+      {
+        "color": "Sand",
+        "size": "38",
+        "mpn": "FJT3310760-L38"
+      },
+      {
+        "color": "Sand",
+        "size": "40",
+        "mpn": "FJT3310760-L40"
+      },
+      {
+        "color": "Sand",
+        "size": "42",
+        "mpn": "FJT3310760-L42"
+      },
+      {
+        "color": "Sand",
+        "size": "44",
+        "mpn": "FJT3310760-L44"
+      },
+      {
+        "color": "Sand",
+        "size": "46",
+        "mpn": "FJT3310760-L46"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690992.jpg",
+        "color": "Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690992"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/690992_1.jpg",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/690992"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/691058.jpg",
+        "color": "Silver",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/691058"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/691058_1.jpg",
+        "color": "Silver",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/691058"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2577750.jpg",
+        "color": "Pink",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2577750"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2577750_1.jpg",
+        "color": "Pink",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2577750"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2577750_4.jpg",
+        "color": "Pink",
+        "view": "View 3",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2577750"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2577750_7.jpg",
+        "color": "Pink",
+        "view": "View 4",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2577750"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377703.jpg",
+        "color": "Sand",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377703"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377703_1.jpg",
+        "color": "Sand",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377703"
+      }
+    ]
+  },
+  {
+    "slug": "revit-sand-5-h2o-jacket",
+    "brand": "REV'IT!",
+    "model": "Sand 5 H2O Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Touring",
+    "desc": "Long sleeve zippers and front and rear vents open up for warm stretches of a tour. The detachable liners pack away when the weather changes.",
+    "source": "https://www.revzilla.com/motorcycle/revit-sand-5-h2o-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 56999,
+    "observedPriceMaxCents": 56999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Anthracite",
+      "Sand/Blue",
+      "Silver/Anthracite",
+      "Silver/Blue"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black/Anthracite",
+        "size": "XS",
+        "mpn": "FJT4051050-XS"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "SM",
+        "mpn": "FJT4051050-S"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "MD",
+        "mpn": "FJT4051050-M"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "LG",
+        "mpn": "FJT4051050-L"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "XL",
+        "mpn": "FJT4051050-XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "2XL",
+        "mpn": "FJT4051050-XXL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "3XL",
+        "mpn": "FJT4051050-3XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "4XL",
+        "mpn": "FJT4051050-4XL"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "SM",
+        "mpn": "FJT4055250-S"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "MD",
+        "mpn": "FJT4055250-M"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "LG",
+        "mpn": "FJT4055250-L"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "XL",
+        "mpn": "FJT4055250-XL"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "2XL",
+        "mpn": "FJT4055250-XXL"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "3XL",
+        "mpn": "FJT4055250-3XL"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "4XL",
+        "mpn": "FJT4055250-4XL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "SM",
+        "mpn": "FJT4054130-S"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "MD",
+        "mpn": "FJT4054130-M"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "LG",
+        "mpn": "FJT4054130-L"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "XL",
+        "mpn": "FJT4054130-XL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "2XL",
+        "mpn": "FJT4054130-XXL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "3XL",
+        "mpn": "FJT4054130-3XL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "4XL",
+        "mpn": "FJT4054130-4XL"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "SM",
+        "mpn": "FJT4054030-S"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "MD",
+        "mpn": "FJT4054030-M"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "LG",
+        "mpn": "FJT4054030-L"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "XL",
+        "mpn": "FJT4054030-XL"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "2XL",
+        "mpn": "FJT4054030-XXL"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "3XL",
+        "mpn": "FJT4054030-3XL"
+      },
+      {
+        "color": "Silver/Blue",
+        "size": "4XL",
+        "mpn": "FJT4054030-4XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377937.jpg",
+        "color": "Black/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377937"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377937_1.jpg",
+        "color": "Black/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377937"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2377937_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2377937_02.jpg",
+        "color": "Black/Anthracite",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377937"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2377937_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2377937_05.jpg",
+        "color": "Black/Anthracite",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377937"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378018.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378018"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378018_1.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378018"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2378018_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2378018_02.jpg",
+        "color": "Silver/Anthracite",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378018"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2378018_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2378018_05.jpg",
+        "color": "Silver/Anthracite",
+        "view": "On model",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378018"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378045.jpg",
+        "color": "Sand/Blue",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378045"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378045_1.jpg",
+        "color": "Sand/Blue",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378045"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2378045_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2378045_03.jpg",
+        "color": "Sand/Blue",
+        "view": "On model 1",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378045"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2378045_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2378045_06.jpg",
+        "color": "Sand/Blue",
+        "view": "On model 2",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378045"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377994.jpg",
+        "color": "Silver/Blue",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377994"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2377994_1.jpg",
+        "color": "Silver/Blue",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377994"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2377994_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2377994_03.jpg",
+        "color": "Silver/Blue",
+        "view": "On model 1",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377994"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/catwalk-still/2377994_Jacket_Rev%27it_Sand%205%20H2O%20Textile%20Jacket/2377994_06.jpg",
+        "color": "Silver/Blue",
+        "view": "On model 2",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2377994"
+      }
+    ]
+  },
+  {
+    "slug": "revit-sand-5-h2o-womens-jacket",
+    "brand": "REV'IT!",
+    "model": "Sand 5 H2O Women's Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Touring",
+    "desc": "A women's touring cut with separate thermal and waterproof layers. Sleeve vents and a drawcord let you adjust airflow and fit on longer rides.",
+    "source": "https://www.cyclegear.com/gear/revit-sand-5-h2o-womens-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 56999,
+    "observedPriceMaxCents": 56999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Anthracite",
+      "Sand/Blue",
+      "Silver/Anthracite"
+    ],
+    "sizes": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48"
+    ],
+    "variants": [
+      {
+        "color": "Black/Anthracite",
+        "size": "34",
+        "mpn": "FJT4061050-L34"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "36",
+        "mpn": "FJT4061050-L36"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "38",
+        "mpn": "FJT4061050-L38"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "40",
+        "mpn": "FJT4061050-L40"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "42",
+        "mpn": "FJT4061050-L42"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "44",
+        "mpn": "FJT4061050-L44"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "46",
+        "mpn": "FJT4061050-L46"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "48",
+        "mpn": "FJT4061050-L48"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "34",
+        "mpn": "FJT4065250-L34"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "36",
+        "mpn": "FJT4065250-L36"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "38",
+        "mpn": "FJT4065250-L38"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "40",
+        "mpn": "FJT4065250-L40"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "42",
+        "mpn": "FJT4065250-L42"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "44",
+        "mpn": "FJT4065250-L44"
+      },
+      {
+        "color": "Sand/Blue",
+        "size": "46",
+        "mpn": "FJT4065250-L46"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "34",
+        "mpn": "FJT4064130-L34"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "36",
+        "mpn": "FJT4064130-L36"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "38",
+        "mpn": "FJT4064130-L38"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "40",
+        "mpn": "FJT4064130-L40"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "42",
+        "mpn": "FJT4064130-L42"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "44",
+        "mpn": "FJT4064130-L44"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "46",
+        "mpn": "FJT4064130-L46"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378249.jpg",
+        "color": "Sand/Blue",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378249"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378249_1.jpg",
+        "color": "Sand/Blue",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378249"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378195.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378195"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2378195_1.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2378195"
+      },
+      {
+        "url": "https://4ride.pl/hpeciai/b0de2be064b338b3775acad745b6cc1e/pol_pm_Kurtka-motocyklowa-tekstylna-damska-REVIT-SAND-5-H2O-LADY-BLACK-ANTHRACITE-czarny-szary-24555_1.jpg",
+        "color": "Black/Anthracite",
+        "view": "Main view",
+        "source": "https://4ride.pl/pl/products/kurtka-motocyklowa-tekstylna-damska-revit-sand-5-h2o-lady-black-anthracite-czarny-szary-24555"
+      },
+      {
+        "url": "https://4ride.pl/hpeciai/2454c7e6e0a97ae64329fed408c8a691/pol_pm_Kurtka-motocyklowa-tekstylna-damska-REVIT-SAND-5-H2O-LADY-BLACK-ANTHRACITE-czarny-szary-24555_2.jpg",
+        "color": "Black/Anthracite",
+        "view": "Alternate view",
+        "source": "https://4ride.pl/pl/products/kurtka-motocyklowa-tekstylna-damska-revit-sand-5-h2o-lady-black-anthracite-czarny-szary-24555"
+      }
+    ]
+  },
+  {
+    "slug": "revit-tornado-4-h2o-jacket",
+    "brand": "REV'IT!",
+    "model": "Tornado 4 H2O Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Touring",
+    "desc": "Mesh panels let air through on warm days. A removable thermal layer and a rain liner that fits over or under the jacket make it easy to adapt to the forecast.",
+    "source": "https://www.revzilla.com/motorcycle/revit-tornado-4-h2o-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 39999,
+    "observedPriceMaxCents": 39999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Anthracite",
+      "Silver/Black",
+      "Sand/Black"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black/Anthracite",
+        "size": "XS",
+        "mpn": "FJT3821050-XS"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "SM",
+        "mpn": "FJT3821050-S"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "MD",
+        "mpn": "FJT3821050-M"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "LG",
+        "mpn": "FJT3821050-L"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "XL",
+        "mpn": "FJT3821050-XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "2XL",
+        "mpn": "FJT3821050-XXL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "3XL",
+        "mpn": "FJT3821050-3XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "4XL",
+        "mpn": "FJT3821050-4XL"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "SM",
+        "mpn": "FJT3824050-S"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "MD",
+        "mpn": "FJT3824050-M"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "LG",
+        "mpn": "FJT3824050-L"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "XL",
+        "mpn": "FJT3824050-XL"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "2XL",
+        "mpn": "FJT3824050-XXL"
+      },
+      {
+        "color": "Silver/Black",
+        "size": "3XL",
+        "mpn": "FJT3824050-3XL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "SM",
+        "mpn": "FJT3825220-S"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "MD",
+        "mpn": "FJT3825220-M"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "LG",
+        "mpn": "FJT3825220-L"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "XL",
+        "mpn": "FJT3825220-XL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "2XL",
+        "mpn": "FJT3825220-XXL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "3XL",
+        "mpn": "FJT3825220-3XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849113.jpg",
+        "color": "Black/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849113"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849113_1.jpg",
+        "color": "Black/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849113"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849140.jpg",
+        "color": "Sand/Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849140"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849140_1.jpg",
+        "color": "Sand/Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849140"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849326.jpg",
+        "color": "Silver/Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849326"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/849326_1.jpg",
+        "color": "Silver/Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/849326"
+      }
+    ]
+  },
+  {
+    "slug": "revit-airwave-4-jacket",
+    "brand": "REV'IT!",
+    "model": "Airwave 4 Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "An airy textile jacket with an elastic waist and adjustable forearms. A short zipper and loops connect the jacket to compatible riding trousers.",
+    "source": "https://www.cyclegear.com/gear/revit-airwave-4-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 28999,
+    "observedPriceMaxCents": 28999,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black",
+      "Black/Anthracite",
+      "Black/Red",
+      "Sand/Black",
+      "Silver/Anthracite"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "FJT3881010-XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "FJT3881010-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "FJT3881010-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "FJT3881010-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "FJT3881010-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "FJT3881010-XXL"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "FJT3881010-3XL"
+      },
+      {
+        "color": "Black",
+        "size": "4XL",
+        "mpn": "FJT3881010-4XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "SM",
+        "mpn": "FJT3881050-S"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "MD",
+        "mpn": "FJT3881050-M"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "LG",
+        "mpn": "FJT3881050-L"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "XL",
+        "mpn": "FJT3881050-XL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "2XL",
+        "mpn": "FJT3881050-XXL"
+      },
+      {
+        "color": "Black/Anthracite",
+        "size": "3XL",
+        "mpn": "FJT3881050-3XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "SM",
+        "mpn": "FJT3881200-S"
+      },
+      {
+        "color": "Black/Red",
+        "size": "MD",
+        "mpn": "FJT3881200-M"
+      },
+      {
+        "color": "Black/Red",
+        "size": "LG",
+        "mpn": "FJT3881200-L"
+      },
+      {
+        "color": "Black/Red",
+        "size": "XL",
+        "mpn": "FJT3881200-XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "2XL",
+        "mpn": "FJT3881200-XXL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "3XL",
+        "mpn": "FJT3881200-3XL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "SM",
+        "mpn": "FJT3885220-S"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "MD",
+        "mpn": "FJT3885220-M"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "LG",
+        "mpn": "FJT3885220-L"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "XL",
+        "mpn": "FJT3885220-XL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "2XL",
+        "mpn": "FJT3885220-XXL"
+      },
+      {
+        "color": "Sand/Black",
+        "size": "3XL",
+        "mpn": "FJT3885220-3XL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "SM",
+        "mpn": "FJT3884130-S"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "MD",
+        "mpn": "FJT3884130-M"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "LG",
+        "mpn": "FJT3884130-L"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "XL",
+        "mpn": "FJT3884130-XL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "2XL",
+        "mpn": "FJT3884130-XXL"
+      },
+      {
+        "color": "Silver/Anthracite",
+        "size": "3XL",
+        "mpn": "FJT3884130-3XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850706.jpg",
+        "color": "Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850706"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850706_1.jpg",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850706"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850763.jpg",
+        "color": "Black/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850763"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850763_1.jpg",
+        "color": "Black/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850763"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572278.jpg",
+        "color": "Black/Red",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572293"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572278_1.jpg",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572293"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572299.jpg",
+        "color": "Sand/Black",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572299"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572299_1.jpg",
+        "color": "Sand/Black",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572299"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572299_4.jpg",
+        "color": "Sand/Black",
+        "view": "View 3",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572299"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/2572299_7.jpg",
+        "color": "Sand/Black",
+        "view": "View 4",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/2572299"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850805.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Main view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850805"
+      },
+      {
+        "url": "https://cdn-iutgbvdd.sportsbikeshop.co.uk/image/upload/c_fill%2Ch_600%2Cw_600/product/850805_1.jpg",
+        "color": "Silver/Anthracite",
+        "view": "Alternate view",
+        "source": "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/850805"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-andes-v4-drystar-jacket",
+    "brand": "Alpinestars",
+    "model": "Andes V4 Drystar Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Touring",
+    "desc": "A touring jacket with curved sleeves, stretch inserts at the elbows and an adjustable collar. A large rear pocket adds storage for longer trips.",
+    "source": "https://www.revzilla.com/motorcycle/alpinestars-andes-v4-drystar-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 32995,
+    "observedPriceMaxCents": 32995,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black",
+      "Grey/Black/Hi-Viz Yellow",
+      "Indigo/Black/Red",
+      "White/Black/Red",
+      "Walnut/Black",
+      "Walnut/Rust"
+    ],
+    "sizes": [
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "3200526-10-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "3200526-10-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "3200526-10-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "3200526-10-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "3200526-10-2X"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "3200526-10-3X"
+      },
+      {
+        "color": "Black",
+        "size": "4XL",
+        "mpn": "3200526-10-4X"
+      },
+      {
+        "color": "Black",
+        "size": "5XL",
+        "mpn": "3200526-10-5X"
+      },
+      {
+        "color": "Black",
+        "size": "6XL",
+        "mpn": "3200526-10-6X"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "SM",
+        "mpn": "3200526-9268-S"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "MD",
+        "mpn": "3200526-9268-M"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "LG",
+        "mpn": "3200526-9268-L"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "XL",
+        "mpn": "3200526-9268-XL"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "2XL",
+        "mpn": "3200526-9268-XXL"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "3XL",
+        "mpn": "3200526-9268-3XL"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "4XL",
+        "mpn": "3200526-9268-4XL"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "5XL",
+        "mpn": "3200526-9268-5XL"
+      },
+      {
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "size": "6XL",
+        "mpn": "3200526-9268-6XL"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "SM",
+        "mpn": "3200526-7243-S"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "MD",
+        "mpn": "3200526-7243-M"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "LG",
+        "mpn": "3200526-7243-L"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "XL",
+        "mpn": "3200526-7243-XL"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "2XL",
+        "mpn": "3200526-7243-2X"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "3XL",
+        "mpn": "3200526-7243-3X"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "4XL",
+        "mpn": "3200526-7243-4X"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "5XL",
+        "mpn": "3200526-7243-5XL"
+      },
+      {
+        "color": "Indigo/Black/Red",
+        "size": "6XL",
+        "mpn": "3200526-7243-6XL"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "SM",
+        "mpn": "3200526-9141-S"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "MD",
+        "mpn": "3200526-9141-M"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "LG",
+        "mpn": "3200526-9141-L"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "XL",
+        "mpn": "3200526-9141-XL"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "2XL",
+        "mpn": "3200526-9141-2X"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "3XL",
+        "mpn": "3200526-9141-3X"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "4XL",
+        "mpn": "3200526-9141-4X"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "5XL",
+        "mpn": "3200526-9141-5XL"
+      },
+      {
+        "color": "White/Black/Red",
+        "size": "6XL",
+        "mpn": "3200526-9141-6XL"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "SM",
+        "mpn": "3200526-9272-S"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "MD",
+        "mpn": "3200526-9272-M"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "LG",
+        "mpn": "3200526-9272-L"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "XL",
+        "mpn": "3200526-9272-XL"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "2XL",
+        "mpn": "3200526-9272-2X"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "3XL",
+        "mpn": "3200526-9272-3X"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "4XL",
+        "mpn": "3200526-9272-4X"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "5XL",
+        "mpn": "3200526-9272-5XL"
+      },
+      {
+        "color": "Walnut/Black",
+        "size": "6XL",
+        "mpn": "3200526-9272-6XL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "SM",
+        "mpn": "3200526-9279-S"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "MD",
+        "mpn": "3200526-9279-M"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "LG",
+        "mpn": "3200526-9279-L"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "XL",
+        "mpn": "3200526-9279-XL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "2XL",
+        "mpn": "3200526-9279-XXL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "3XL",
+        "mpn": "3200526-9279-3XL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "4XL",
+        "mpn": "3200526-9279-4XL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "5XL",
+        "mpn": "3200526-9279-5XL"
+      },
+      {
+        "color": "Walnut/Rust",
+        "size": "6XL",
+        "mpn": "3200526-9279-6XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_10_ANDES_V4_DRYSTAR_JACKET_FR_3X4_8275ea65-a545-44ba-8b86-9053d8689a78.jpg?v=1785936282&width=3840",
+        "color": "Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_10_ANDES_V4_DRYSTAR_JACKET_BA_3X4_3c34243f-ac14-453f-a966-6642d2c5ae5c.jpg?v=1785936286&width=3840",
+        "color": "Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_10_ANDES_V4_DRYSTAR_JACKET_FR_cb6bc004-4101-47c8-b2b9-31af4c791425.jpg?v=1785936288&width=3840",
+        "color": "Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_10_ANDES_V4_DRYSTAR_JACKET_FS_a169506f-2fa9-40dc-aa36-9dded8167ebf.jpg?v=1785936290&width=3840",
+        "color": "Black",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_10_ANDES_V4_DRYSTAR_JACKET_BS_64e1b9ef-0534-4459-aaea-4d992a332787.jpg?v=1785936291&width=3840",
+        "color": "Black",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526-9279_ANDES_V4_DRYSTAR_JACKET_FR_3X4_a9af934a-e76f-4075-a89c-1db56533186c.jpg?v=1792751670&width=3840",
+        "color": "Walnut/Rust",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526-9279_ANDES_V4_DRYSTAR_JACKET_BA_3X4_24d72b9d-64ce-4677-b553-cdd3ce37c230.jpg?v=1792751670&width=3840",
+        "color": "Walnut/Rust",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526-9279_ANDES_V4_DRYSTAR_JACKET_FR_W-O_HELMET_02d1f6a2-96b6-46f0-b354-467a44458e37.jpg?v=1792751671&width=3840",
+        "color": "Walnut/Rust",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526-9279_ANDES_V4_DRYSTAR_JACKET_FS_W-O_HELMET_7170e9a4-9833-4389-ba6c-15b65314d61a.jpg?v=1792751670&width=3840",
+        "color": "Walnut/Rust",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526-9279_ANDES_V4_DRYSTAR_JACKET_BS_W-O_HELMET_914c279e-8e5e-45be-9554-0b2719641170.jpg?v=1792751670&width=3840",
+        "color": "Walnut/Rust",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9268_ANDES_V4_DRYSTAR_JACKET_FR_3X4_4574ec62-f550-4840-9041-d82ddf42f2a7.jpg?v=1783753057&width=3840",
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9268_ANDES_V4_DRYSTAR_JACKET_BA_3X4_5586cdb1-bc53-468b-903c-c7a996e96e14.jpg?v=1783753062&width=3840",
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9268_ANDES_V4_DRYSTAR_JACKET_FR_c7d8f112-b7dc-4c5d-a361-cbb29137cf02.jpg?v=1783753064&width=3840",
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9268_ANDES_V4_DRYSTAR_JACKET_BA_ffad492b-52c7-4c66-8acf-7c53209ff75a.jpg?v=1783753066&width=3840",
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9268_ANDES_V4_DRYSTAR_JACKET_BS_4460e19c-e5c2-4a22-b122-be7ebb744c5d.jpg?v=1783753068&width=3840",
+        "color": "Grey/Black/Hi-Viz Yellow",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9141_ANDES_V4_DRYSTAR_JACKET_FR_3X4_658e3b9c-7093-4273-b499-c1d7708d696a.jpg?v=1783759956&width=3840",
+        "color": "White/Black/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-bright-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9141_ANDES_V4_DRYSTAR_JACKET_BA_3X4_2385456b-61c0-4ee0-95c1-e37574576858.jpg?v=1783759961&width=3840",
+        "color": "White/Black/Red",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-bright-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9141_ANDES_V4_DRYSTAR_JACKET_FR_d81adede-4839-4b77-953a-47df4355ee13.jpg?v=1783759962&width=3840",
+        "color": "White/Black/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-bright-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9141_ANDES_V4_DRYSTAR_JACKET_FS_a5f0b300-54af-474a-9ac1-6dc58a523ecb.jpg?v=1783759964&width=3840",
+        "color": "White/Black/Red",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-bright-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9141_ANDES_V4_DRYSTAR_JACKET_BS_4623838a-5e88-4c61-a202-fb993754c335.jpg?v=1783759966&width=3840",
+        "color": "White/Black/Red",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-dark-gray-ice-gray-black-bright-red"
+      },
+      {
+        "url": "https://eu.alpinestars.com/cdn/shop/files/3200526-7243-fr_andes-v4-drystar-jacket_72994779-2078-40c3-b054-3494b1361939.png?v=1773683626&width=3840",
+        "color": "Indigo/Black/Red",
+        "view": "Front",
+        "source": "https://eu.alpinestars.com/products/andes-v4-drystar-jacket-night-navy-mood-indigo-black"
+      },
+      {
+        "url": "https://eu.alpinestars.com/cdn/shop/files/3200526-7243-ba_andes-v4-drystar-jacket.png?v=1773683631&width=3840",
+        "color": "Indigo/Black/Red",
+        "view": "Back",
+        "source": "https://eu.alpinestars.com/products/andes-v4-drystar-jacket-night-navy-mood-indigo-black"
+      },
+      {
+        "url": "https://eu.alpinestars.com/cdn/shop/files/3200526_7243_ANDES_V4_DRYSTAR_JACKET_FS_fdd853d2-31d7-4888-bc77-d580e6bfad7a.jpg?v=1773683616&width=3840",
+        "color": "Indigo/Black/Red",
+        "view": "On model",
+        "source": "https://eu.alpinestars.com/products/andes-v4-drystar-jacket-night-navy-mood-indigo-black"
+      },
+      {
+        "url": "https://eu.alpinestars.com/cdn/shop/files/3200526_7243_ANDES_V4_DRYSTAR_JACKET_BA_b4b949cc-f91e-448a-98e4-c9c7de9fec2c.jpg?v=1773683619&width=3840",
+        "color": "Indigo/Black/Red",
+        "view": "Back on model",
+        "source": "https://eu.alpinestars.com/products/andes-v4-drystar-jacket-night-navy-mood-indigo-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9272_ANDES_V4_DRYSTAR_JACKET_FR__3X4_51b32ade-d985-433d-a97e-7074e8c15c07.jpg?v=1783753292&width=3840",
+        "color": "Walnut/Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-mastic-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9272_ANDES_V4_DRYSTAR_JACKET_BS_536d7b4a-0e6d-44eb-8a51-c8e4ad458cf9.jpg?v=1783753302&width=3840",
+        "color": "Walnut/Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-mastic-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9272_ANDES_V4_DRYSTAR_JACKET_DT3_2c173906-a3d7-43b7-a6dc-56df80537bd3.jpg?v=1783753304&width=3840",
+        "color": "Walnut/Black",
+        "view": "Detail",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-mastic-black"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3200526_9272_ANDES_V4_DRYSTAR_JACKET_DT4_c83e53fc-ec23-4616-b482-41b2a5d7a25d.jpg?v=1783753306&width=3840",
+        "color": "Walnut/Black",
+        "view": "Detail",
+        "source": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-mastic-black"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-gp-force-v2-airflow-leather-jacket",
+    "brand": "Alpinestars",
+    "model": "GP Force V2 Airflow Leather Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Leather",
+    "desc": "Cowhide panels and stretch fabric follow the riding position. Adjust the waist with side tabs and store small items in the waterproof inner pocket.",
+    "source": "https://www.cyclegear.com/gear/alpinestars-gp-force-v2-airflow-leather-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 52995,
+    "observedPriceMaxCents": 52995,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/White",
+      "Black/Red",
+      "Black/Hi-Viz Yellow",
+      "Black/Metallic Blue",
+      "Red/Black"
+    ],
+    "sizes": [
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58"
+    ],
+    "variants": [
+      {
+        "color": "Black/White",
+        "size": "46",
+        "mpn": "3100326-12-46"
+      },
+      {
+        "color": "Black/White",
+        "size": "48",
+        "mpn": "3100326-12-48"
+      },
+      {
+        "color": "Black/White",
+        "size": "50",
+        "mpn": "3100326-12-50"
+      },
+      {
+        "color": "Black/White",
+        "size": "52",
+        "mpn": "3100326-12-52"
+      },
+      {
+        "color": "Black/White",
+        "size": "54",
+        "mpn": "3100326-12-54"
+      },
+      {
+        "color": "Black/White",
+        "size": "56",
+        "mpn": "3100326-12-56"
+      },
+      {
+        "color": "Black/White",
+        "size": "58",
+        "mpn": "3100326-12-58"
+      },
+      {
+        "color": "Black/Red",
+        "size": "46",
+        "mpn": "3100326-1030-46"
+      },
+      {
+        "color": "Black/Red",
+        "size": "48",
+        "mpn": "3100326-1030-48"
+      },
+      {
+        "color": "Black/Red",
+        "size": "50",
+        "mpn": "3100326-1030-50"
+      },
+      {
+        "color": "Black/Red",
+        "size": "52",
+        "mpn": "3100326-1030-52"
+      },
+      {
+        "color": "Black/Red",
+        "size": "54",
+        "mpn": "3100326-1030-54"
+      },
+      {
+        "color": "Black/Red",
+        "size": "56",
+        "mpn": "3100326-1030-56"
+      },
+      {
+        "color": "Black/Red",
+        "size": "58",
+        "mpn": "3100326-1030-58"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "46",
+        "mpn": "3100326-155-46"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "48",
+        "mpn": "3100326-155-48"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "50",
+        "mpn": "3100326-155-50"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "52",
+        "mpn": "3100326-155-52"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "54",
+        "mpn": "3100326-155-54"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "56",
+        "mpn": "3100326-155-56"
+      },
+      {
+        "color": "Black/Hi-Viz Yellow",
+        "size": "58",
+        "mpn": "3100326-155-58"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "46",
+        "mpn": "3100326-1591-46"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "48",
+        "mpn": "3100326-1591-48"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "50",
+        "mpn": "3100326-1591-50"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "52",
+        "mpn": "3100326-1591-52"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "54",
+        "mpn": "3100326-1591-54"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "56",
+        "mpn": "3100326-1591-56"
+      },
+      {
+        "color": "Black/Metallic Blue",
+        "size": "58",
+        "mpn": "3100326-1591-58"
+      },
+      {
+        "color": "Red/Black",
+        "size": "46",
+        "mpn": "3100326-3155-46"
+      },
+      {
+        "color": "Red/Black",
+        "size": "48",
+        "mpn": "3100326-3155-48"
+      },
+      {
+        "color": "Red/Black",
+        "size": "50",
+        "mpn": "3100326-3155-50"
+      },
+      {
+        "color": "Red/Black",
+        "size": "52",
+        "mpn": "3100326-3155-52"
+      },
+      {
+        "color": "Red/Black",
+        "size": "54",
+        "mpn": "3100326-3155-54"
+      },
+      {
+        "color": "Red/Black",
+        "size": "56",
+        "mpn": "3100326-3155-56"
+      },
+      {
+        "color": "Red/Black",
+        "size": "58",
+        "mpn": "3100326-3155-58"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326-12_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FR_3X4_75055bf5-51c2-44b2-96b5-3f42e09b400b.jpg?v=1783754149&width=3840",
+        "color": "Black/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326-12_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FR_38181ba2-8046-4070-b8f4-741fae6853c2.jpg?v=1783754154&width=3840",
+        "color": "Black/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326-12_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FS_7fd44fd6-bc95-444b-b363-8de689372655.jpg?v=1783754156&width=3840",
+        "color": "Black/White",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326-12_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BS_d54d6cc1-3a19-44ec-ba36-07bef1886abb.jpg?v=1783754158&width=3840",
+        "color": "Black/White",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326-12_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BA_35344f42-a6ba-419e-a436-aa8f9dec9f75.jpg?v=1783754160&width=3840",
+        "color": "Black/White",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_3155_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FR_3X4_7566a822-a21a-4f0b-820f-867caf020722.jpg?v=1783754453&width=3840",
+        "color": "Red/Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-red-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_3155_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BA_3X4_43b37e39-adab-4cac-9cf9-2232026d726d.jpg?v=1783754458&width=3840",
+        "color": "Red/Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-red-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_3155_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FR_8fa1133f-f4f5-4b17-a576-581c7f3e775e.jpg?v=1783754460&width=3840",
+        "color": "Red/Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-red-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_3155_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BS_2bb847ff-0857-4e67-b62b-8c40b0d09a5b.jpg?v=1783754463&width=3840",
+        "color": "Red/Black",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-red-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_3155_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BA_26170be2-4ff4-49bb-b8b8-0f92c105f3d5.jpg?v=1783754465&width=3840",
+        "color": "Red/Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-red-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_155_GP_FORCE_V2_AIRFLOW_LATHER_JACKET_FR_3X4_72d0fea4-ba85-4849-a043-91e8a9d774e3.jpg?v=1783754503&width=3840",
+        "color": "Black/Hi-Viz Yellow",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_155_GP_FORCE_V2_AIRFLOW_LATHER_JACKET_FR_7ec500f6-b3d0-42d6-b28b-4a4ae220c807.jpg?v=1783754507&width=3840",
+        "color": "Black/Hi-Viz Yellow",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_155_GP_FORCE_V2_AIRFLOW_LATHER_JACKET_FS_637814df-b461-41f1-96b2-2ee94afa0481.jpg?v=1783754509&width=3840",
+        "color": "Black/Hi-Viz Yellow",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_155_GP_FORCE_V2_AIRFLOW_LATHER_JACKET_BS_a0cd7e8b-c5a1-4ca3-810f-d367d90781e0.jpg?v=1783754511&width=3840",
+        "color": "Black/Hi-Viz Yellow",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_155_GP_FORCE_V2_AIRFLOW_LATHER_JACKET_BA_457be6aa-edc1-4a79-b71f-0de41f36e265.jpg?v=1783754513&width=3840",
+        "color": "Black/Hi-Viz Yellow",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1030_GP_FORCE_V2_AIRFLOW_LEATHER_JACKET_FR_3X4_e5e07fbc-6480-4ea4-9082-56034d7bd348.jpg?v=1783754529&width=3840",
+        "color": "Black/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1030_GP_FORCE_V2_AIRFLOW_LEATHER_JACKET_FR_8cb09d31-26d6-46d0-92a8-dc29fe99a84c.jpg?v=1783754534&width=3840",
+        "color": "Black/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1030_GP_FORCE_V2_LEATHER_JACKET_FR_739bcf10-e797-4ac3-bfd8-0681b66663a4.jpg?v=1783754536&width=3840",
+        "color": "Black/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1030_GP_FORCE_V2_AIRFLOW_LEATHER_JACKET_FS_7ae91c41-8b9d-4246-b2fd-071715ae0165.jpg?v=1783754538&width=3840",
+        "color": "Black/Red",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1030_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BS_dafd74b5-7bf6-426e-bc17-c28b49f542e9.jpg?v=1783754540&width=3840",
+        "color": "Black/Red",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-air-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1591_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FR_3X4_142d50b1-1f2a-4593-8255-7f71feb47067.jpg?v=1794473525&width=3840",
+        "color": "Black/Metallic Blue",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-airflow-leather-jacket-black-metallic-blue"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1591_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BA_3X4_7911284d-139a-4c8f-ae06-076837819cb1.jpg?v=1794473524&width=3840",
+        "color": "Black/Metallic Blue",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-airflow-leather-jacket-black-metallic-blue"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1591_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_FS_7622f95e-d62f-492a-bdc2-64624f7da54d.jpg?v=1794473524&width=3840",
+        "color": "Black/Metallic Blue",
+        "view": "On model",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-airflow-leather-jacket-black-metallic-blue"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100326_1591_GP_FORCE_V2_LEATHER_JACKET_AIRFLOW_BS_f7441203-1a9d-4e21-8ca4-820cfe957e81.jpg?v=1794473524&width=3840",
+        "color": "Black/Metallic Blue",
+        "view": "Back on model",
+        "source": "https://www.alpinestars.com/products/gp-force-v2-airflow-leather-jacket-black-metallic-blue"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-stella-faster-v3-leather-jacket",
+    "brand": "Alpinestars",
+    "model": "Stella Faster V3 Leather Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Leather",
+    "desc": "A women's leather sport jacket with stretch sections under the arms and across the shoulder blades. A fixed mesh lining and zipped front pockets round out the design.",
+    "source": "https://www.revzilla.com/motorcycle/alpinestars-stella-faster-v3-leather-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 51495,
+    "observedPriceMaxCents": 51495,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Black",
+      "Black/White",
+      "Black/White/Coral Fluo"
+    ],
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46",
+      "48",
+      "50"
+    ],
+    "variants": [
+      {
+        "color": "Black/Black",
+        "size": "38",
+        "mpn": "3113625-1100-38"
+      },
+      {
+        "color": "Black/Black",
+        "size": "40",
+        "mpn": "3113625-1100-40"
+      },
+      {
+        "color": "Black/Black",
+        "size": "42",
+        "mpn": "3113625-1100-42"
+      },
+      {
+        "color": "Black/Black",
+        "size": "44",
+        "mpn": "3113625-1100-44"
+      },
+      {
+        "color": "Black/Black",
+        "size": "46",
+        "mpn": "3113625-1100-46"
+      },
+      {
+        "color": "Black/Black",
+        "size": "48",
+        "mpn": "3113625-1100-48"
+      },
+      {
+        "color": "Black/Black",
+        "size": "50",
+        "mpn": "3113625-1100-50"
+      },
+      {
+        "color": "Black/White",
+        "size": "38",
+        "mpn": "3113625-12-38"
+      },
+      {
+        "color": "Black/White",
+        "size": "40",
+        "mpn": "3113625-12-40"
+      },
+      {
+        "color": "Black/White",
+        "size": "42",
+        "mpn": "3113625-12-42"
+      },
+      {
+        "color": "Black/White",
+        "size": "44",
+        "mpn": "3113625-12-44"
+      },
+      {
+        "color": "Black/White",
+        "size": "46",
+        "mpn": "3113625-12-46"
+      },
+      {
+        "color": "Black/White",
+        "size": "48",
+        "mpn": "3113625-12-48"
+      },
+      {
+        "color": "Black/White",
+        "size": "50",
+        "mpn": "3113625-12-50"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "38",
+        "mpn": "3113625-1781-38"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "40",
+        "mpn": "3113625-1781-40"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "42",
+        "mpn": "3113625-1781-42"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "44",
+        "mpn": "3113625-1781-44"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "46",
+        "mpn": "3113625-1781-46"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "48",
+        "mpn": "3113625-1781-48"
+      },
+      {
+        "color": "Black/White/Coral Fluo",
+        "size": "50",
+        "mpn": "3113625-1781-50"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-1100-fr_stella-faster-v3-leather-jacket_9187fb05-2707-4359-9b8d-6ecf60bd9a5a.png?v=1783760676&width=3840",
+        "color": "Black/Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-1100-ba_stella-faster-v3-leather-jacket.png?v=1783760681&width=3840",
+        "color": "Black/Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-12-fr_stella-faster-v3-leather-jacket_8be66fd9-1db2-4875-adfe-c20799487cda.png?v=1783761060&width=3840",
+        "color": "Black/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-12-ba_stella-faster-v3-leather-jacket.png?v=1783761064&width=3840",
+        "color": "Black/White",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-1781-fr_stella-faster-v3-leather-jacket_f4e548aa-90e7-4f21-bc33-bbc33ebf8a65.png?v=1783757477&width=3840",
+        "color": "Black/White/Coral Fluo",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket-black-white-fluo-coral"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3113625-1781-ba_stella-faster-v3-leather-jacket.png?v=1783757482&width=3840",
+        "color": "Black/White/Coral Fluo",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/stella-faster-v3-leather-jacket-black-white-fluo-coral"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-missile-v3-airflow-leather-jacket",
+    "brand": "Alpinestars",
+    "model": "Missile V3 Airflow Leather Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Leather",
+    "desc": "A ventilated leather sport jacket with a fixed mesh lining and discreet hand pockets. A full connection zipper attaches to compatible riding trousers.",
+    "source": "https://www.cyclegear.com/gear/alpinestars-missile-v3-airflow-leather-jacket",
+    "retailer": "Cycle Gear",
+    "observedPriceCents": 74495,
+    "observedPriceMaxCents": 74495,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/Black",
+      "Black/White",
+      "Black/White/Red Fluo",
+      "Black/Yellow Fluo/White"
+    ],
+    "sizes": [
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54",
+      "56",
+      "58",
+      "60",
+      "62"
+    ],
+    "variants": [
+      {
+        "color": "Black/Black",
+        "size": "44",
+        "mpn": "3100225-1100-44"
+      },
+      {
+        "color": "Black/Black",
+        "size": "46",
+        "mpn": "3100225-1100-46"
+      },
+      {
+        "color": "Black/Black",
+        "size": "48",
+        "mpn": "3100225-1100-48"
+      },
+      {
+        "color": "Black/Black",
+        "size": "50",
+        "mpn": "3100225-1100-50"
+      },
+      {
+        "color": "Black/Black",
+        "size": "52",
+        "mpn": "3100225-1100-52"
+      },
+      {
+        "color": "Black/Black",
+        "size": "54",
+        "mpn": "3100225-1100-54"
+      },
+      {
+        "color": "Black/Black",
+        "size": "56",
+        "mpn": "3100225-1100-56"
+      },
+      {
+        "color": "Black/Black",
+        "size": "58",
+        "mpn": "3100225-1100-58"
+      },
+      {
+        "color": "Black/Black",
+        "size": "60",
+        "mpn": "3100225-1100-60"
+      },
+      {
+        "color": "Black/Black",
+        "size": "62",
+        "mpn": "3100225-1100-62"
+      },
+      {
+        "color": "Black/White",
+        "size": "44",
+        "mpn": "3100225-12-44"
+      },
+      {
+        "color": "Black/White",
+        "size": "46",
+        "mpn": "3100225-12-46"
+      },
+      {
+        "color": "Black/White",
+        "size": "48",
+        "mpn": "3100225-12-48"
+      },
+      {
+        "color": "Black/White",
+        "size": "50",
+        "mpn": "3100225-12-50"
+      },
+      {
+        "color": "Black/White",
+        "size": "52",
+        "mpn": "3100225-12-52"
+      },
+      {
+        "color": "Black/White",
+        "size": "54",
+        "mpn": "3100225-12-54"
+      },
+      {
+        "color": "Black/White",
+        "size": "56",
+        "mpn": "3100225-12-56"
+      },
+      {
+        "color": "Black/White",
+        "size": "58",
+        "mpn": "3100225-12-58"
+      },
+      {
+        "color": "Black/White",
+        "size": "60",
+        "mpn": "3100225-12-60"
+      },
+      {
+        "color": "Black/White",
+        "size": "62",
+        "mpn": "3100225-12-62"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "44",
+        "mpn": "3100225-1231-44"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "46",
+        "mpn": "3100225-1231-46"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "48",
+        "mpn": "3100225-1231-48"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "50",
+        "mpn": "3100225-1231-50"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "52",
+        "mpn": "3100225-1231-52"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "54",
+        "mpn": "3100225-1231-54"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "56",
+        "mpn": "3100225-1231-56"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "58",
+        "mpn": "3100225-1231-58"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "60",
+        "mpn": "3100225-1231-60"
+      },
+      {
+        "color": "Black/White/Red Fluo",
+        "size": "62",
+        "mpn": "3100225-1231-62"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "44",
+        "mpn": "3100225-158-44"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "46",
+        "mpn": "3100225-158-46"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "48",
+        "mpn": "3100225-158-48"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "50",
+        "mpn": "3100225-158-50"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "52",
+        "mpn": "3100225-158-52"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "54",
+        "mpn": "3100225-158-54"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "56",
+        "mpn": "3100225-158-56"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "58",
+        "mpn": "3100225-158-58"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "60",
+        "mpn": "3100225-158-60"
+      },
+      {
+        "color": "Black/Yellow Fluo/White",
+        "size": "62",
+        "mpn": "3100225-158-62"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1100-m1_missile-v3-airflow-leather-jacket_b50ff1d2-d037-4782-86f8-a4789d1faa13.png?v=1786011007&width=3840",
+        "color": "Black/Black",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1100-m4_missile-v3-airflow-leather-jacket.png?v=1786011013&width=3840",
+        "color": "Black/Black",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1100-m2_missile-v3-airflow-leather-jacket.png?v=1786011015&width=3840",
+        "color": "Black/Black",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1100-m3_missile-v3-airflow-leather-jacket.png?v=1786011018&width=3840",
+        "color": "Black/Black",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1100-m6_missile-v3-airflow-leather-jacket.png?v=1786011020&width=3840",
+        "color": "Black/Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-12-m1_missile-v3-airflow-leather-jacket_b54447a3-56b1-4017-b918-c91178a0aa96.png?v=1786010821&width=3840",
+        "color": "Black/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-12-m4_missile-v3-airflow-leather-jacket.png?v=1786010827&width=3840",
+        "color": "Black/White",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-12-m2_missile-v3-airflow-leather-jacket.png?v=1786010830&width=3840",
+        "color": "Black/White",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-12-m3_missile-v3-airflow-leather-jacket.png?v=1786010832&width=3840",
+        "color": "Black/White",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-12-m6_missile-v3-airflow-leather-jacket.png?v=1786010835&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1231-m1_missile-v3-airflow-leather-jacket_a3321b74-9c0b-4a13-a6b9-a707022f8143.png?v=1786011003&width=3840",
+        "color": "Black/White/Red Fluo",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1231-m4_missile-v3-airflow-leather-jacket.png?v=1786011009&width=3840",
+        "color": "Black/White/Red Fluo",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1231-m2_missile-v3-airflow-leather-jacket.png?v=1786011012&width=3840",
+        "color": "Black/White/Red Fluo",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1231-m3_missile-v3-airflow-leather-jacket.png?v=1786011015&width=3840",
+        "color": "Black/White/Red Fluo",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-1231-m6_missile-v3-airflow-leather-jacket.png?v=1786011017&width=3840",
+        "color": "Black/White/Red Fluo",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-158-m1_missile-v3-airflow-leather-jacket_2a263c8b-cf8c-4faf-a1b4-5e4f1e8fc975.png?v=1786011411&width=3840",
+        "color": "Black/Yellow Fluo/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-yellow-fluo-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-158-m4_missile-v3-airflow-leather-jacket_a521a547-1e9c-4395-a337-12a5ffbd7875.png?v=1786011417&width=3840",
+        "color": "Black/Yellow Fluo/White",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-yellow-fluo-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-158-m2_missile-v3-airflow-leather-jacket_9fceb52e-f40a-41ad-a0c3-43b856ca7031.png?v=1786011420&width=3840",
+        "color": "Black/Yellow Fluo/White",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-yellow-fluo-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-158-m3_missile-v3-airflow-leather-jacket_019d4e3a-3178-4941-9ffd-1c500eab1789.png?v=1786011422&width=3840",
+        "color": "Black/Yellow Fluo/White",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-yellow-fluo-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3100225-158-m6_missile-v3-airflow-leather-jacket_23ec03f8-1e79-44c2-bdff-0cc6f258df82.png?v=1786011425&width=3840",
+        "color": "Black/Yellow Fluo/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket-black-yellow-fluo-white"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-t-sps-air-v2-jacket",
+    "brand": "Alpinestars",
+    "model": "T-SPS Air V2 Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Mesh",
+    "desc": "A short sport cut with broad mesh panels across the chest, back and sleeves. An inner waterproof compartment keeps smaller everyday items together.",
+    "source": "https://www.revzilla.com/motorcycle/alpinestars-t-sps-air-v2-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 21995,
+    "observedPriceMaxCents": 21995,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black/White",
+      "Black/Red",
+      "Black/White/Red",
+      "Black/Aluminum",
+      "Black/Green",
+      "Black/Yellow",
+      "Red/Black"
+    ],
+    "sizes": [
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black/White",
+        "size": "SM",
+        "mpn": "3301025-12-S"
+      },
+      {
+        "color": "Black/White",
+        "size": "MD",
+        "mpn": "3301025-12-M"
+      },
+      {
+        "color": "Black/White",
+        "size": "LG",
+        "mpn": "3301025-12-L"
+      },
+      {
+        "color": "Black/White",
+        "size": "XL",
+        "mpn": "3301025-12-XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "2XL",
+        "mpn": "3301025-12-2XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "3XL",
+        "mpn": "3301025-12-3XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "4XL",
+        "mpn": "3301025-12-4XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "SM",
+        "mpn": "3301025-1030-S"
+      },
+      {
+        "color": "Black/Red",
+        "size": "MD",
+        "mpn": "3301025-1030-M"
+      },
+      {
+        "color": "Black/Red",
+        "size": "LG",
+        "mpn": "3301025-1030-L"
+      },
+      {
+        "color": "Black/Red",
+        "size": "XL",
+        "mpn": "3301025-1030-XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "2XL",
+        "mpn": "3301025-1030-XXL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "3XL",
+        "mpn": "3301025-1030-3XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "4XL",
+        "mpn": "3301025-1030-4XL"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "SM",
+        "mpn": "3301025-1231-S"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "MD",
+        "mpn": "3301025-1231-M"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "LG",
+        "mpn": "3301025-1231-L"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "XL",
+        "mpn": "3301025-1231-XL"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "2XL",
+        "mpn": "3301025-1231-2XL"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "3XL",
+        "mpn": "3301025-1231-3XL"
+      },
+      {
+        "color": "Black/White/Red",
+        "size": "4XL",
+        "mpn": "3301025-1231-4XL"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "SM",
+        "mpn": "3301025-1596-S"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "MD",
+        "mpn": "3301025-1596-M"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "LG",
+        "mpn": "3301025-1596-L"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "XL",
+        "mpn": "3301025-1596-XL"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "2XL",
+        "mpn": "3301025-1596-2XL"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "3XL",
+        "mpn": "3301025-1596-3XL"
+      },
+      {
+        "color": "Black/Aluminum",
+        "size": "4XL",
+        "mpn": "3301025-1596-4XL"
+      },
+      {
+        "color": "Black/Green",
+        "size": "SM",
+        "mpn": "3301025-167-S"
+      },
+      {
+        "color": "Black/Green",
+        "size": "MD",
+        "mpn": "3301025-167-M"
+      },
+      {
+        "color": "Black/Green",
+        "size": "LG",
+        "mpn": "3301025-167-L"
+      },
+      {
+        "color": "Black/Green",
+        "size": "XL",
+        "mpn": "3301025-167-XL"
+      },
+      {
+        "color": "Black/Green",
+        "size": "2XL",
+        "mpn": "3301025-167-2XL"
+      },
+      {
+        "color": "Black/Green",
+        "size": "3XL",
+        "mpn": "3301025-167-3XL"
+      },
+      {
+        "color": "Black/Green",
+        "size": "4XL",
+        "mpn": "3301025-167-4XL"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "SM",
+        "mpn": "3301025-155-S"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "MD",
+        "mpn": "3301025-155-M"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "LG",
+        "mpn": "3301025-155-L"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "XL",
+        "mpn": "3301025-155-XL"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "2XL",
+        "mpn": "3301025-155-2XL"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "3XL",
+        "mpn": "3301025-155-3XL"
+      },
+      {
+        "color": "Black/Yellow",
+        "size": "4XL",
+        "mpn": "3301025-155-4XL"
+      },
+      {
+        "color": "Red/Black",
+        "size": "SM",
+        "mpn": "3301025-3031-S"
+      },
+      {
+        "color": "Red/Black",
+        "size": "MD",
+        "mpn": "3301025-3031-M"
+      },
+      {
+        "color": "Red/Black",
+        "size": "LG",
+        "mpn": "3301025-3031-L"
+      },
+      {
+        "color": "Red/Black",
+        "size": "XL",
+        "mpn": "3301025-3031-XL"
+      },
+      {
+        "color": "Red/Black",
+        "size": "2XL",
+        "mpn": "3301025-3031-XXL"
+      },
+      {
+        "color": "Red/Black",
+        "size": "3XL",
+        "mpn": "3301025-3031-3XL"
+      },
+      {
+        "color": "Red/Black",
+        "size": "4XL",
+        "mpn": "3301025-3031-4XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-12-of_t-sps-air-v2-jacket_11211.jpg?v=1794482799&width=3840",
+        "color": "Black/White",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-12-of_t-sps-air-v2-jacket_11221_f1c455b3-2141-48e0-b00c-9c675f913c44.jpg?v=1794482800&width=3840",
+        "color": "Black/White",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-12-of_t-sps-air-v2-jacket_11229_2f6e6039-7350-4242-af62-1a1f44c89378.jpg?v=1794482800&width=3840",
+        "color": "Black/White",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-12-of_t-sps-air-v2-jacket_11211_22ea1a68-b38b-42cf-9b36-65c796158fef.jpg?v=1794482799&width=3840",
+        "color": "Black/White",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3_3301025-12-of_t-sps-air-v2-jacket_11241_c1265efc-d20b-44fb-ba0e-6f24bfb0637e.jpg?v=1794482799&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1030-of_t-sps-air-v2-jacket_9982_1.jpg?v=1783761049&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1030-of_t-sps-air-v2-jacket_9992.jpg?v=1783761053&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1030-of_t-sps-air-v2-jacket_9998.jpg?v=1783761056&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1030-of_t-sps-air-v2-jacket_9982.jpg?v=1783761057&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/2_3301025-1030-of_t-sps-air-v2-jacket_10038.jpg?v=1783761059&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_167_T-SPS_AIR_V2_JACKET_FR_3X4_4116a435-3d59-4d81-8552-7c976cc098c8.jpg?v=1783757391&width=3840",
+        "color": "Black/Green",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-fluo-green"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_167_T-SPS_AIR_V2_JACKET_BA_3X4_510b013a-f8b8-480f-aeef-1c2c6651f884.jpg?v=1783757395&width=3840",
+        "color": "Black/Green",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-fluo-green"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_167_T-SPS_AIR_V2_JACKET_FR_0a6b9956-2bca-49fa-8421-bbe6c3f42db8.jpg?v=1783757397&width=3840",
+        "color": "Black/Green",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-fluo-green"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_167_T-SPS_AIR_V2_JACKET_FS_f8d0dd03-2deb-4e70-867c-72040e037e8b.jpg?v=1783757399&width=3840",
+        "color": "Black/Green",
+        "view": "Front angle",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-fluo-green"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_167_T-SPS_AIR_V2_JACKET_BS_42d10b2b-b517-42f6-89fa-841037057c5c.jpg?v=1783757401&width=3840",
+        "color": "Black/Green",
+        "view": "Back angle",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-fluo-green"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025_1231_T_SPS_AIR_V2_JACKET_FR_86b3e222-abf2-4d63-9a1a-e0b5c2542376.png?v=1784800945&width=3840",
+        "color": "Black/White/Red",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1231-of_t-sps-air-jacket_11112_c970067b-2786-47de-a9f4-fe0294ad7313.jpg?v=1784800928&width=3840",
+        "color": "Black/White/Red",
+        "view": "On model",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-1231-of_t-sps-air-jacket_11136.jpg?v=1784800936&width=3840",
+        "color": "Black/White/Red",
+        "view": "Back on model",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3_3301025-1231-of_t-sps-air-jacket_11142.jpg?v=1784800940&width=3840",
+        "color": "Black/White/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-white-red-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-155-fr_t-sps-air-v2-jacket_c8e312c9-4767-44a6-b02d-24c4939fa884.png?v=1794485850&width=3840",
+        "color": "Black/Yellow",
+        "view": "Front",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-155-ba_t-sps-air-v2-jacket_ce0de97d-a86d-408f-a973-a82df6736d49.png?v=1794485851&width=3840",
+        "color": "Black/Yellow",
+        "view": "Back",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3301025-155-of_t-sps-air-jacket_10992_96be1b39-c87e-453b-848b-cd8a8636b6ba.jpg?v=1794485847&width=3840",
+        "color": "Black/Yellow",
+        "view": "On model",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3_3301025-155-of_t-sps-air-jacket_11022.jpg?v=1794485847&width=3840",
+        "color": "Black/Yellow",
+        "view": "Open jacket",
+        "source": "https://www.alpinestars.com/products/t-sps-air-v2-jacket-black-yellow-fluo"
+      },
+      {
+        "url": "https://fr.alpinestars.com/cdn/shop/files/3301025_1596_T_SPS_AIR_V2_JACKET_FR_5e941dc0-e486-4aad-8312-3af0b856cf99.png?v=1776099871&width=3840",
+        "color": "Black/Aluminum",
+        "view": "Front",
+        "source": "https://fr.alpinestars.com/products/t-sps-air-v2-jacket-black-mastic-aluminum"
+      },
+      {
+        "url": "https://fr.alpinestars.com/cdn/shop/files/3301025_1596_T_SPS_AIR_V2_JACKET_BA_a8e64e4b-5f5c-45af-a968-8233896b29e8.png?v=1776099875&width=3840",
+        "color": "Black/Aluminum",
+        "view": "Back",
+        "source": "https://fr.alpinestars.com/products/t-sps-air-v2-jacket-black-mastic-aluminum"
+      },
+      {
+        "url": "https://fr.alpinestars.com/cdn/shop/files/3301025_1596_T-SPS_AIR_V2_JACKET_FR_3X4_4b2662e3-4277-4784-8a7d-1f817bb714a2.jpg?v=1776099852&width=3840",
+        "color": "Black/Aluminum",
+        "view": "On model",
+        "source": "https://fr.alpinestars.com/products/t-sps-air-v2-jacket-black-mastic-aluminum"
+      },
+      {
+        "url": "https://fr.alpinestars.com/cdn/shop/files/3301025_1596_T-SPS_AIR_V2_JACKET_BA_3X4_66998680-8651-43d0-a1b0-35370f367d0e.jpg?v=1776099855&width=3840",
+        "color": "Black/Aluminum",
+        "view": "Back on model",
+        "source": "https://fr.alpinestars.com/products/t-sps-air-v2-jacket-black-mastic-aluminum"
+      },
+      {
+        "url": "https://www.alpinestars-korea.com/attach_files/nive_erp_khg/thumb/600_/2026-08/3301025-3031_00.jpg",
+        "color": "Red/Black",
+        "view": "Main view",
+        "source": "https://www.alpinestars-korea.com/front/product-details.php?bd_id=&item_id=51706&wc_id=&wci_id=17833"
+      },
+      {
+        "url": "https://www.alpinestars-korea.com/attach_files/nive_erp_khg/thumb/600_/2026-08/3301025-3031_01.jpg",
+        "color": "Red/Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars-korea.com/front/product-details.php?bd_id=&item_id=51706&wc_id=&wci_id=17833"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-zaca-v2-waterproof-jacket",
+    "brand": "Alpinestars",
+    "model": "Zaca V2 Waterproof Jacket",
+    "cat": "motorcycle/jackets",
+    "type": "Textile",
+    "desc": "A hooded street jacket with stretch softshell inserts and a high, lined collar. The detachable thermal liner adds warmth for cooler commutes.",
+    "source": "https://www.revzilla.com/motorcycle/alpinestars-zaca-v2-waterproof-jacket",
+    "retailer": "RevZilla",
+    "observedPriceCents": 37995,
+    "observedPriceMaxCents": 37995,
+    "checkedOn": "2026-12-20",
+    "colors": [
+      "Black",
+      "Black/White",
+      "Black/Red"
+    ],
+    "sizes": [
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "3201127-10-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "3201127-10-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "3201127-10-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "3201127-10-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "3201127-10-2XL"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "3201127-10-3XL"
+      },
+      {
+        "color": "Black",
+        "size": "4XL",
+        "mpn": "3201127-10-4XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "SM",
+        "mpn": "3201127-12-S"
+      },
+      {
+        "color": "Black/White",
+        "size": "MD",
+        "mpn": "3201127-12-M"
+      },
+      {
+        "color": "Black/White",
+        "size": "LG",
+        "mpn": "3201127-12-L"
+      },
+      {
+        "color": "Black/White",
+        "size": "XL",
+        "mpn": "3201127-12-XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "2XL",
+        "mpn": "3201127-12-2XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "3XL",
+        "mpn": "3201127-12-3XL"
+      },
+      {
+        "color": "Black/White",
+        "size": "4XL",
+        "mpn": "3201127-12-4XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "SM",
+        "mpn": "3201127-1030-S"
+      },
+      {
+        "color": "Black/Red",
+        "size": "MD",
+        "mpn": "3201127-1030-M"
+      },
+      {
+        "color": "Black/Red",
+        "size": "LG",
+        "mpn": "3201127-1030-L"
+      },
+      {
+        "color": "Black/Red",
+        "size": "XL",
+        "mpn": "3201127-1030-XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "2XL",
+        "mpn": "3201127-1030-2XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "3XL",
+        "mpn": "3201127-1030-3XL"
+      },
+      {
+        "color": "Black/Red",
+        "size": "4XL",
+        "mpn": "3201127-1030-4XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_10_ZACA_V2_WATERPROOF_JACKET_r1.jpg?v=1788447446&width=3840",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_10_ZACA_V2_WATERPROOF_JACKET_r2.jpg?v=1788447446&width=3840",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_10_ZACA_V2_WATERPROOF_JACKET_r3.jpg?v=1788447446&width=3840",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_10_ZACA_V2_WATERPROOF_JACKET_r4.jpg?v=1788447447&width=3840",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_10_ZACA_V2_WATERPROOF_JACKET_r5.jpg?v=1788447446&width=3840",
+        "color": "Black",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_1030_ZACA_V2_WATERPROOF_JACKET_r1.jpg?v=1788447725&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_1030_ZACA_V2_WATERPROOF_JACKET_r2.jpg?v=1788447726&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_1030_ZACA_V2_WATERPROOF_JACKET_r3.jpg?v=1788447726&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_1030_ZACA_V2_WATERPROOF_JACKET_r4.jpg?v=1788447726&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_1030_ZACA_V2_WATERPROOF_JACKET_r5.jpg?v=1788447726&width=3840",
+        "color": "Black/Red",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-red"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_12_ZACA_V2_WATERPROOF_JACKET_r1_84b79218-547b-4039-862f-d82671f0de58.jpg?v=1788447924&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_12_ZACA_V2_WATERPROOF_JACKET_r2_90428646-71c4-4873-a0f8-1899631eb0cc.jpg?v=1788447924&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_12_ZACA_V2_WATERPROOF_JACKET_r3_c0ac18ef-5576-46b8-bdd8-0a38204e1f9e.jpg?v=1788447924&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_12_ZACA_V2_WATERPROOF_JACKET_r4_8ead18d0-2825-4f49-9713-062e2e0b868c.jpg?v=1788447924&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-white"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/3201127_12_ZACA_V2_WATERPROOF_JACKET_r5_4e74b3f5-803a-43b0-9b5b-b0a3b7a6261f.jpg?v=1788447924&width=3840",
+        "color": "Black/White",
+        "view": "Alternate view",
+        "source": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket-black-white"
+      }
+    ]
+  }
+]

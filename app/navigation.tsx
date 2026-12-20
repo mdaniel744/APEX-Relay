@@ -48,6 +48,10 @@ function categoryLinks(k: string, products: Product[]) {
         (k === "helmets" && key === "motorcycle/helmets")) &&
       products.some((p) => p.cat === key),
   );
+  if (k === "motorcycle")
+    links.unshift(["motorcycle/jackets", "Motorcycle jackets"]);
+  if (k === "motorcycle" || k === "helmets")
+    links.push(["motorcycle/helmet-styles", "Motorcycle helmets by style"]);
   if (specials[k]) links.push(specials[k]);
   return links;
 }

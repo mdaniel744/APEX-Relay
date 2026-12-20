@@ -22,13 +22,15 @@ export const businessFields = z.object({
   address: z.string().trim().max(240),
 });
 export type PublicContact = z.infer<typeof businessFields>;
+export const interimAddress = "123 Example Street, Anytown, USA";
 export function publicContact(saved?: PublicContact): PublicContact {
   if (saved) return saved;
   return {
     company: process.env.APEX_PUBLIC_COMPANY?.trim() || "",
-    email: process.env.APEX_PUBLIC_EMAIL?.trim() || "",
+    email:
+      process.env.APEX_PUBLIC_EMAIL?.trim() || "support@apexrelaysports.com",
     phone: process.env.APEX_PUBLIC_PHONE?.trim() || "",
     hours: process.env.APEX_PUBLIC_HOURS?.trim() || "",
-    address: process.env.APEX_PUBLIC_ADDRESS?.trim() || "",
+    address: process.env.APEX_PUBLIC_ADDRESS?.trim() || interimAddress,
   };
 }

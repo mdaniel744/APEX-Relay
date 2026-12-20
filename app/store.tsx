@@ -40,6 +40,8 @@ import { remaining } from "../lib/cart";
 import { matchingBrands } from "../lib/brands";
 import { FeaturedBrands } from "./brand-guide";
 import { HelmetFinder, hasHelmets } from "./helmet-finder";
+import { type GearCard, requestPath, matchesRequest } from "../lib/sourcing";
+import { RequestShelf } from "./gear";
 import { Rating } from "./reviews";
 import { sizeLabel } from "../lib/size-options";
 const categories: [string, string][] = [
@@ -158,7 +160,13 @@ export function Logo() {
     </a>
   );
 }
-export function Header({ route }: { route: string }) {
+export function Header({
+  route,
+  gear = [],
+}: {
+  route: string;
+  gear?: GearCard[];
+}) {
   const { cart, open, all } = useStore(),
     [mobile, toggle] = useState(false),
     [q, type] = useState(""),
@@ -170,6 +178,10 @@ export function Header({ route }: { route: string }) {
     ? products.flatMap((p) => searchOffer(p, q) ?? []).slice(0, 5)
     : [];
   const count = cart.reduce((a, l) => a + l.qty, 0);
+  const requests =
+    q.trim().length > 1
+      ? gear.filter((item) => matchesRequest(item, q)).slice(0, 3)
+      : [];
   return (
     <header
       onKeyDown={(e) => {
@@ -232,6 +244,14 @@ export function Header({ route }: { route: string }) {
           {focus && !q.trim() && all.length > 0 && (
             <div className="suggest quick-search">
               <b>Shop by category</b>
+              <a href="/motorcycle/jackets">
+                Motorcycle jackets
+                <ChevronRight size={16} />
+              </a>
+              <a href="/motorcycle/helmet-styles">
+                Motorcycle helmets
+                <ChevronRight size={16} />
+              </a>
               {categories
                 .filter(([, route]) => all.some((p) => group(p, route)))
                 .map(([name, route]) => (
@@ -270,6 +290,24 @@ export function Header({ route }: { route: string }) {
                     {offerRange(p) && "From "}
                     {money(activePrice(p))}
                   </b>
+                </a>
+              ))}
+              {requests.map((item) => (
+                <a key={item.slug} href={requestPath(item)}>
+                  {item.photos[0] && (
+                    <img
+                      src={item.photos[0].url}
+                      referrerPolicy="no-referrer"
+                      alt=""
+                      onError={(e) =>
+                        (e.currentTarget.style.visibility = "hidden")
+                      }
+                    />
+                  )}
+                  <span>
+                    {item.brand} {item.model}
+                  </span>
+                  <small>By inquiry</small>
                 </a>
               ))}
               {brandMatches.map((b) => (
@@ -536,9 +574,11 @@ export function CatalogNotice({
 }
 export function Home({
   slides,
+  gear = [],
   unavailable = false,
 }: {
   slides: Slide[];
+  gear?: GearCard[];
   unavailable?: boolean;
 }) {
   const { all } = useStore(),
@@ -617,6 +657,7 @@ export function Home({
         </div>
       </div>
       <HelmetFinder products={all} />
+      <RequestShelf gear={gear} home />
       <section className="wrap section homeShowcase">
         <div className="row spread blockTitle">
           <h2>Track essentials</h2>
@@ -742,8 +783,8 @@ export function Footer({ details }: { details: PublicContact }) {
       <div className="wrap footergrid">
         <div>
           <Logo />
-          <p>Motorsport equipment for drivers, riders and pit crews.</p>
           <ContactDetails details={details} />
+          <p>Motorsport equipment for drivers, riders and pit crews.</p>
           <a className="footerContact" href="/contact">
             <MessagesSquare size={18} /> Contact customer care
           </a>
@@ -752,6 +793,8 @@ export function Footer({ details }: { details: PublicContact }) {
         {Object.entries({
           Equipment: {
             "All equipment": "shop",
+            "Motorcycle jackets": "motorcycle/jackets",
+            "Motorcycle helmets": "motorcycle/helmet-styles",
             "Helmet finder": hasHelmets(all) ? "#helmet-finder" : "helmets",
             "Build a radio kit": "communications/kit-builder",
             Brands: "brands",

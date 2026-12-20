@@ -5,7 +5,19 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { paymentOptions } from "../../lib/payment-options";
 import { salesTaxRates } from "../../lib/payments";
-import { origin, publicStore } from "../../lib/publication";
+import { origin, publicStore, searchEnabled } from "../../lib/publication";
+import { GearCollection } from "../gear";
+import { GearDetail } from "../gear-detail";
+import {
+  gearByRoute,
+  compactCards,
+  gearCards,
+  gearIn,
+  collectionInfo,
+  inquiryMeta,
+} from "../../lib/gear-data";
+import { requestCategory } from "../../lib/sourcing";
+import { withGallery } from "../../lib/gallery";
 import {
   routeMeta,
   breadcrumbSchema,
@@ -25,7 +37,7 @@ import { Detail, Kit } from "../product";
 import { Listing, Compare, Crumbs } from "../collections";
 import { Checkout, Orders, Contact } from "../orders";
 import { Admin } from "../admin";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 export const dynamic = "force-dynamic";
 type Props = {
   params: Promise<{ path?: string[] }>;
@@ -44,6 +56,15 @@ function toQuery(params: Awaited<Props["searchParams"]>) {
 }
 export async function generateMetadata({ params, searchParams }: Props) {
   const k = routeName((await params).path);
+  const meta = inquiryMeta(
+    origin((await headers()).get("host")),
+    k,
+    Object.keys(await searchParams).some((key) =>
+      ["brand", "q", "type", "color", "size"].includes(key),
+    ),
+    searchEnabled(),
+  );
+  if (meta) return meta;
   const { products, policies, catalogSource } = await store();
   if (
     catalogSource === "unavailable" &&
@@ -137,8 +158,14 @@ export default async function Page({ params, searchParams }: Props) {
     delete safe.evidence;
     return safe;
   });
-  const p = products.find((v) => "products/" + v.slug === k);
-  if (!p) {
+  const found = products.find((v) => "products/" + v.slug === k);
+  const p = found ? withGallery(found) : undefined;
+  const special = gearByRoute.get(k);
+  const categoryKey = special ? requestCategory(special) : k;
+  const section = Object.hasOwn(collectionInfo, categoryKey)
+    ? collectionInfo[categoryKey as keyof typeof collectionInfo]
+    : undefined;
+  if (!p && !section) {
     const destination = ecomDestination(k, products);
     if (destination) permanentRedirect(destination);
   }
@@ -149,7 +176,7 @@ export default async function Page({ params, searchParams }: Props) {
   )
     notFound();
   const page = Number(query.page || 1);
-  const category = listPath(k) && k !== "search";
+  const category = !section && listPath(k) && k !== "search";
   const isFiltered = Object.keys(query).some(
     (key) =>
       !["page", "gclid", "fbclid"].includes(key) && !key.startsWith("utm_"),
@@ -168,35 +195,72 @@ export default async function Page({ params, searchParams }: Props) {
   )
     notFound();
   const brand = brandFor(k);
-  const schema = p
-    ? [productSchema(p, products, base, reviews[p.slug]), breadcrumbSchema(base, k, p)]
-    : brand
+  const schema = section
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            ["Home", ""],
+            [section.name, categoryKey],
+            ...(special ? [[special.brand + " " + special.model, k]] : []),
+          ].map(([name, path], i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            item: base + "/" + path,
+          })),
+        },
+      ]
+    : p
       ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "Brand",
-            name: brand.name,
-            description: brand.description,
-            url: base + "/" + k,
-            ...(brand.logo ? { logo: base + brand.logo } : {}),
-          },
-          breadcrumbSchema(base, k),
+          productSchema(p, products, base, reviews[p.slug]),
+          breadcrumbSchema(base, k, p),
         ]
-      : category && !isFiltered
-        ? [listSchema(base, k, products, page), breadcrumbSchema(base, k)]
-        : !k
-          ? [
-              {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                name: "Apex Relay",
-                url: base + "/",
-              },
-            ]
-          : k.startsWith("guides/")
-            ? [breadcrumbSchema(base, k)]
-            : [];
+      : brand
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "Brand",
+              name: brand.name,
+              description: brand.description,
+              url: base + "/" + k,
+              ...(brand.logo ? { logo: base + brand.logo } : {}),
+            },
+            breadcrumbSchema(base, k),
+          ]
+        : category && !isFiltered
+          ? [listSchema(base, k, products, page), breadcrumbSchema(base, k)]
+          : !k
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "WebSite",
+                  name: "Apex Relay",
+                  url: base + "/",
+                },
+              ]
+            : k.startsWith("guides/")
+              ? [breadcrumbSchema(base, k)]
+              : [];
   function contents() {
+    if (special)
+      return (
+        <GearDetail
+          gear={special}
+          initialColor={query.color}
+          initialSize={query.size}
+        />
+      );
+    if (section)
+      return (
+        <GearCollection
+          items={gearIn(k)}
+          title={section.name}
+          description={section.description}
+          initial={query}
+        />
+      );
     if (
       !products.length &&
       (k === "shop" ||
@@ -207,7 +271,7 @@ export default async function Page({ params, searchParams }: Props) {
     if (p)
       return (
         <Detail
-          p={p}
+          p={withGallery(found!, true)}
           reviews={reviews[p.slug] ?? []}
           id={
             query.variant ||
@@ -282,7 +346,23 @@ export default async function Page({ params, searchParams }: Props) {
     if (k === "guides/" + guide && Object.hasOwn(guides, guide))
       return <TextPage k={guide} text={guides[guide]} />;
     if (listPath(k) && (k === "search" || products.some((p) => group(p, k))))
-      return <Listing route={k} initial={query} />;
+      return (
+        <Listing
+          route={k}
+          initial={query}
+          gear={
+            [
+              "search",
+              "shop",
+              "motorcycle",
+              "motorcycle/helmets",
+              "helmets",
+            ].includes(k)
+              ? gearCards
+              : []
+          }
+        />
+      );
     notFound();
   }
   const available = slides.filter((slide) =>
@@ -299,15 +379,34 @@ export default async function Page({ params, searchParams }: Props) {
           dangerouslySetInnerHTML={{ __html: jsonForHtml(item) }}
         />
       ))}
-      <Header route={k} />
+      <Header route={k} gear={compactCards} />
       <main id="main">
         {k ? (
           <div className="wrap inside">
-            <Crumbs route={k} p={p} />
+            {section ? (
+              <nav aria-label="Breadcrumb" className="gear-trail">
+                <a href="/">Home</a>
+                <ChevronRight size={14} aria-hidden="true" />
+                {special ? (
+                  <>
+                    <a href={"/" + categoryKey}>{section.name}</a>
+                    <ChevronRight size={14} aria-hidden="true" />
+                    <span aria-current="page">
+                      {special.brand} {special.model}
+                    </span>
+                  </>
+                ) : (
+                  <span aria-current="page">{section.name}</span>
+                )}
+              </nav>
+            ) : (
+              <Crumbs route={k} p={p} />
+            )}
             {contents()}
           </div>
         ) : (
           <Home
+            gear={gearCards}
             slides={available}
             unavailable={catalogSource === "unavailable"}
           />

@@ -71,6 +71,7 @@ export type ListingUpdate = {
   slug: string;
   color: string;
   images: string[];
+  imageViews?: string[];
   editorial: Product["editorial"];
 };
 export type Variant = {
@@ -87,6 +88,7 @@ export type Product = {
   rating?: { count: number; average: number };
   selectedSku?: string;
   images?: string[];
+  imageViews?: string[];
   slug: string;
   brand: string;
   name: string;
@@ -140,6 +142,7 @@ export function selectOffer(p: Product, v: Variant): Product {
     name,
     desc,
     images,
+    imageViews: v.listing.imageViews,
     editorial,
     color,
     price: v.price,
@@ -756,6 +759,8 @@ export const titleFor = (k: string) =>
   (
     {
       shop: "All equipment",
+        "motorcycle/jackets": "Motorcycle jackets",
+        "motorcycle/helmet-styles": "Motorcycle helmets by style",
       cart: "Shopping cart",
       contact: "Contact us",
       about: "About Apex Relay",

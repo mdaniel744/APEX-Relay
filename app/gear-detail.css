@@ -1,0 +1,205 @@
+.gear-detail {
+  align-items: start;
+}
+.gear-detail .pdp-photos {
+  max-width: 100%;
+  align-self: start;
+}
+.gear-detail .gallery > .photo {
+  padding: 0;
+}
+.gear-detail .gallery .photo > img {
+  width: 94%;
+  height: 94%;
+  mix-blend-mode: normal;
+}
+.gear-detail .thumbs .photo img {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+}
+.gear-detail .thumbs .photo[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.gear-detail .thumbs .photo:focus-visible {
+  outline-color: #248acb;
+}
+.gear-detail .thumbs {
+  margin-top: 5px;
+}
+.gear-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.gear-caption strong {
+  color: var(--rust);
+  font-weight: 620;
+}
+.gear-detail .gear-empty {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  color: var(--muted);
+  background: var(--soft);
+  padding: 22px;
+  min-height: clamp(180px, 34vw, 400px);
+  border-radius: 5px;
+  text-align: center;
+}
+.gear-detail .gear-empty p {
+  font-size: 14px;
+}
+.gear-detail dialog:has(.gear-lightbox) {
+  width: min(875px, 96vw);
+}
+.gear-detail .modalbody > .row h2 {
+  font-size: clamp(18px, 2.2vw, 27px);
+  overflow-wrap: anywhere;
+}
+.gear-detail .gear-lightbox-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+.gear-detail .gear-lightbox-tools .photo-steps {
+  position: static;
+  background: var(--soft);
+  box-shadow: none;
+}
+.gear-detail .gear-lightbox-tools .icon {
+  margin-left: auto;
+}
+.gear-enlarged {
+  height: min(64dvh, 820px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  background: var(--soft);
+  border-radius: 4px;
+}
+.gear-enlarged img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gear-enlarged[data-zoom="true"] {
+  touch-action: auto;
+}
+.gear-enlarged[data-zoom="true"] img {
+  width: 200%;
+  height: 200%;
+  max-width: none;
+}
+.gear-choice {
+  color: var(--muted);
+  font-size: 14px;
+  margin-left: 8px;
+  overflow-wrap: anywhere;
+}
+.gear-detail .pdp-colors button {
+  flex: 0 1 auto;
+  min-height: 50px;
+  max-width: 100%;
+  padding: 5px 9px;
+  line-height: 1.3;
+}
+.gear-detail .pdp-colors button[aria-pressed="true"] {
+  background: var(--soft);
+}
+.gear-detail .pdp-colors button svg {
+  flex-shrink: 0;
+}
+.gear-detail .pdp-colors button > img {
+  padding: 0;
+  background: white;
+}
+.gear-detail .pdp-sizes .under {
+  font-size: 13px;
+  min-height: 28px;
+}
+.gear-detail .options button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.gear-selection {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.gear-inquiry {
+  display: grid;
+  gap: 10px;
+  background: var(--soft);
+  padding: clamp(14px, 1.65vw, 24px);
+  border-radius: 6px;
+}
+.gear-inquiry > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.gear-inquiry > div svg {
+  color: var(--rust);
+}
+.gear-inquiry p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.gear-inquiry .primary {
+  margin-top: 4px;
+  text-align: center;
+  gap: 10px;
+  padding-inline: 12px;
+}
+.gear-inquiry .primary svg {
+  flex-shrink: 0;
+}
+@media (min-width: 981px) and (min-height: 760px) {
+  .gear-detail .pdp-photos {
+    position: sticky;
+    top: 18px;
+  }
+  .gear-detail .gallery > .photo {
+    max-height: min(680px, calc(100dvh - 200px));
+  }
+}
+@media (max-width: 740px) {
+  .gear-detail {
+    gap: 18px;
+  }
+  .gear-detail .pdp-colors button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .gear-detail .pdp-colors button img {
+    width: 32px;
+    height: 32px;
+  }
+  .gear-detail .gear-inquiry .primary {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .gear-detail .gear-caption {
+    font-size: 12px;
+  }
+  .gear-detail .gear-enlarged {
+    height: 56dvh;
+  }
+}

@@ -3,7 +3,6 @@ import {
   type Product,
   activePrice,
   pathFor,
-  picture,
   leaves,
   nav,
   stock,
@@ -72,7 +71,7 @@ export function feed(items: Product[], preview = false) {
           tag("link", host + pathFor(p, v.id)) +
           tag("canonical_link", host + pathFor(p)) +
           tag("condition", "new") +
-          tag("image_link", host + picture(p.photo)) +
+          tag("image_link", new URL(productImages(p, items)[0], host).href) +
           productImages(p, items)
             .slice(1, 11)
             .map((src) => tag("additional_image_link", new URL(src, host).href))

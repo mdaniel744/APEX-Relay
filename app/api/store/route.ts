@@ -38,7 +38,7 @@ import {
   reviewOptions,
   submitReview,
 } from "../../../lib/reviews";
-import candidates from "../../../lib/helmet-candidates.json";
+import { candidates } from "../../../lib/gear-data";
 const address = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.email().max(180),

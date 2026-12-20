@@ -1,0 +1,2384 @@
+[
+  {
+    "slug": "agv-k1-s-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "2118394018027XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "2118394018027S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "2118394018027M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "2118394018027L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "2118394018027XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "21183940180272X"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "2118394018029XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "2118394018029S"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "2118394018029M"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "2118394018029L"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "2118394018029XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "21183940180292X"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "2118394018028XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "2118394018028S"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "2118394018028M"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "2118394018028L"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "2118394018028XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "21183940180282X"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/159c8c0c-2f1a-4100-8f51-4424fb5bcadd/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/e1571903-b88f-4bb2-a284-c149ff97e8d7/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/52d02394-a4b1-4530-b20b-95c849d1168b/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/70a4d433-518e-4319-89be-f709a5e2da4d/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/259d2dfe-d083-4e1e-b58a-9dbfb91eb025/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/e933c59b-f0a0-4f80-81a0-30fd70b68cb4/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/eede0fbd-0572-413a-aef4-b4c7bb159822/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/b41dfaca-8cea-494a-8ff7-0eddff197faf/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/f419c2af-68da-4755-9741-897e26db368c/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/5abb01f7-6070-4819-829c-b702e9ce2b58/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/888cfebd-16a8-4dcc-831f-8a11c0db74b7/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/cf402b86-4375-4e04-b102-2a56006b0f72/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/05cc17b5-ab05-4f2c-9846-32d67e301bd6/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/2f9dde55-195d-4267-98f3-2c512f287486/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/266e1033-718a-49d0-b302-8a9997e39bd6/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/8e25dff2-e33f-45a3-a9b1-b44ef242eda2/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/6479b8e4-4d0d-4656-93e2-ae7fd9f330b1/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/1f4076ee-34b7-4a83-80d1-648c44525d67/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/a879c9f1-b035-4425-91a2-b7975124d177/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/3755ce36-6444-4b2c-bcde-a79c9f4c47ea/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/8e6ab750-d051-46b9-ae01-3fafebc5eb82/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "agv-k6-s-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White",
+      "Nardo Grey"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "2118395016009XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "2118395016009S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "2118395016009M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "2118395016009L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "2118395016009XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "2118395016-009-XXL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "2118395016011XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "2118395016011S"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "2118395016011M"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "2118395016011L"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "2118395016011XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "21183950160112X"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "2118395016-010-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "2118395016010S"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "2118395016010M"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "2118395016010L"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "2118395016010XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "2118395016-010-XXL"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "XS",
+        "mpn": "2118395016-012-XS"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "SM",
+        "mpn": "2118395016012S"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "MD",
+        "mpn": "2118395016012M"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "LG",
+        "mpn": "2118395016012L"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "XL",
+        "mpn": "2118395016012XL"
+      },
+      {
+        "color": "Nardo Grey",
+        "size": "2XL",
+        "mpn": "2118395016-012-XXL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/c23b135a-1303-40ec-84bb-7d5007a82d32/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/80de93b7-80be-428b-9a94-be1458cd2bab/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/bfbfc6f8-e692-4c94-88ec-e9e26dc169ae/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/6e589358-911b-4c7f-8593-2e6dc22e7641/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/83801315-eb84-4599-89a3-e28f4428327d/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/c9d69ac5-4534-4b2f-a74e-034eb0ea2cca/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/15edab82-6f8e-44af-9c85-ef605d259946/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/6fc6b8f2-a85a-4993-a112-ec697339f26c/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/76332ec0-2034-4153-bf00-8378c9978b09/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/b7c09ebd-7b36-442c-8bd8-56880b558958/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/b4e3416e-ddcd-4402-9109-c68e702e769e/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/6a642274-f236-4326-bbc1-56658d9ffc59/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/9a6bf7a5-c290-4ff7-a612-bd15309e466f/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/d6b2b728-4daf-4328-bf9a-f38b5205de1d/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/1890c47c-29e3-4202-81d2-bd05842efe93/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/ef05c8a9-c9c2-49fe-b53e-58ecab519157/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/2c20d4f4-b1c4-48de-b0fa-170d9641de72/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/99ee257b-c6e3-49d0-9fc1-87f89593869e/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/59ca3d6c-aee1-4f3b-957b-14a0c5189615/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/86002c88-67b8-4db7-95f5-81a2309c0d9a/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/ae0a592e-e018-4ca4-91ca-0d2d5c2bf967/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/a2995bae-089f-4ed7-b196-723f83ce5f98/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/837bcc76-23d9-4382-9c2a-1cb9ca246e79/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/aebaadf8-0716-4b57-9145-8b3bf2d30da1/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/76b2a5be-f8c8-4b9f-9061-ff87dd95ddbb/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/3f44b5ee-dac0-4f1b-b810-32f7f0289e50/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/d147f69b-0851-4e39-a64a-d73339b565df/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      },
+      {
+        "url": "https://dainese-cdn.thron.com/api/v1/content-delivery/shares/lxnwxt/contents/624bcce8-9c7e-4f6f-9ba0-f490a4e3e445/image/image?format=webp&h=1920&q_auto=high&w=1920",
+        "color": "Nardo Grey",
+        "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-s-r7-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White",
+      "Grey"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "8202126-1180-XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "8202126-1180-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "8202126-1180-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "8202126-1180-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "8202126-1180-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "8202126-1180-2XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "8202126-110-XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "8202126-110-S"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "8202126-110-M"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "8202126-110-L"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "8202126-110-XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "8202126-110-2XL"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "8202126-2180-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "8202126-2180-S"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "8202126-2180-M"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "8202126-2180-L"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "8202126-2180-XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "8202126-2180-2XL"
+      },
+      {
+        "color": "Grey",
+        "size": "XS",
+        "mpn": "8202126-1635-XS"
+      },
+      {
+        "color": "Grey",
+        "size": "SM",
+        "mpn": "8202126-1635-S"
+      },
+      {
+        "color": "Grey",
+        "size": "MD",
+        "mpn": "8202126-1635-M"
+      },
+      {
+        "color": "Grey",
+        "size": "LG",
+        "mpn": "8202126-1635-L"
+      },
+      {
+        "color": "Grey",
+        "size": "XL",
+        "mpn": "8202126-1635-XL"
+      },
+      {
+        "color": "Grey",
+        "size": "2XL",
+        "mpn": "8202126-1635-2XL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_R3_cbfb3ef8-ceea-4d6a-b636-bec1cb7577c5.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Right side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_R1.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_FR.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_BA.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Rear three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_R2.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Left side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_R4.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1180_S_R7_SOLID_HELMET_ECE06_R5.png?v=1789985450&width=3840",
+        "color": "Black",
+        "view": "Top"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_R3_d9039545-9011-4366-bb6e-2b3c9f712b74.png?v=1788947058&width=3840",
+        "color": "Matte Black",
+        "view": "Right side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_R1.png?v=1788947058&width=3840",
+        "color": "Matte Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_FR.png?v=1788947058&width=3840",
+        "color": "Matte Black",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_BA.png?v=1788947059&width=3840",
+        "color": "Matte Black",
+        "view": "Rear three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_R2.png?v=1788947058&width=3840",
+        "color": "Matte Black",
+        "view": "Left side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_R4.png?v=1788947058&width=3840",
+        "color": "Matte Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_110_S_R7_SOLID_HELMET_ECE06_R5.png?v=1788947057&width=3840",
+        "color": "Matte Black",
+        "view": "Top"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_2180_S_R7_SOLID_HELMET_ECE06_FR.png?v=1788947096&width=3840",
+        "color": "White",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_2180_S_R7_SOLID_HELMET_ECE06_R4_9aa85f9a-a5e2-4f3b-bdcf-9153dd9cc50b.png?v=1788947096&width=3840",
+        "color": "White",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_2180_S_R7_SOLID_HELMET_ECE06_R5.png?v=1788947095&width=3840",
+        "color": "White",
+        "view": "Top"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_R3_a2120ac1-f898-43cb-94a6-3ce02c4d7d21.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Right side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_R1.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_FR.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_BA.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Rear three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_R2.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Left side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_R4.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8202026_1635_S_R7_SOLID_HELMET_ECE06_R5.png?v=1789458678&width=3840",
+        "color": "Grey",
+        "view": "Top"
+      }
+    ]
+  },
+  {
+    "slug": "alpinestars-sm3-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "8300326-1180-XS"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "8300326-1180-S"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "8300326-1180-M"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "8300326-1180-L"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "8300326-1180-XL"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "8300326-1180-XXL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "8300326-110-XS"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "8300326-110-S"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "8300326-110-M"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "8300326-110-L"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "8300326-110-XL"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "8300326-110-XXL"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "8300326-2180-XS"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "8300326-2180-S"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "8300326-2180-M"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "8300326-2180-L"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "8300326-2180-XL"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "8300326-2180-XXL"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-r3_s-m3-solid-helmet_7c39504b-f22c-42af-90a4-4e3aebd43ffd.png?v=1783761788&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-fr_s-m3-solid-helmet_42f08fdd-68f8-4ddf-8e47-2b3cd8d62158.png?v=1783761793&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-r2_s-m3-solid-helmet_bc4a6980-8115-4a3b-a8b4-ecdc55d9e39b.png?v=1783761796&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-r4_s-m3-solid-helmet_e1c590aa-1083-4e43-9976-747967f8541f.png?v=1783761799&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-ba_s-m3-solid-helmet_350852c8-af85-445b-b300-cb369933afa2.png?v=1783761802&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-r5_s-m3-solid-helmet_8de68e6f-d55f-48df-8a56-8281b96fd75e.png?v=1783761805&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-1180-r1_s-m3-solid-helmet_5c5c64dc-66b1-4bde-96ca-b28022ff5014.png?v=1783761807&width=3840",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-r3_s-m3-solid-helmet_a8e93664-6143-407d-92a2-9a1da9a988b1.png?v=1783761007&width=3840",
+        "color": "Matte Black",
+        "view": "Side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-fr_s-m3-solid-helmet_7fab49cd-920e-4c3d-8f7d-d2217f3da4e5.png?v=1783761011&width=3840",
+        "color": "Matte Black",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-r4_s-m3-solid-helmet_e9537188-7ada-4d20-b63b-92a452987c93.png?v=1783761014&width=3840",
+        "color": "Matte Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-ba_s-m3-solid-helmet_5ba9dc2a-663c-43a5-9911-debb671f79d9.png?v=1783761016&width=3840",
+        "color": "Matte Black",
+        "view": "Rear three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-r2_s-m3-solid-helmet_5489ed8c-4785-4c3f-8087-a3ffee08e23f.png?v=1783761019&width=3840",
+        "color": "Matte Black",
+        "view": "Side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-r5_s-m3-solid-helmet_68dd3ec0-3882-44d5-a94e-e9837bdd051b.png?v=1783761021&width=3840",
+        "color": "Matte Black",
+        "view": "Top"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-110-r1_s-m3-solid-helmet_534c8c16-0957-406e-8fbb-2b49687a397e.png?v=1783761024&width=3840",
+        "color": "Matte Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_r3_s-m3-solid-helmet_fdd000ca-edc4-433b-93e1-f6871647bf86.png?v=1783756615&width=3840",
+        "color": "White",
+        "view": "Side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_fr_s-m3-solid-helmet_b2d410d8-93fc-4df7-9ed0-aca55e9fec2b.png?v=1783756620&width=3840",
+        "color": "White",
+        "view": "Front three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_ba_s-m3-solid-helmet_5bd161aa-37f7-4c3f-8612-9772c548346a.png?v=1783756622&width=3840",
+        "color": "White",
+        "view": "Rear three-quarter"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_r4_s-m3-solid-helmet_313b317c-7a68-4b03-8c7e-91f99991860d.png?v=1783756624&width=3840",
+        "color": "White",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_r2_s-m3-solid-helmet_aafe67ac-44b6-46be-8dea-8e0082d0575e.png?v=1783756627&width=3840",
+        "color": "White",
+        "view": "Side"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_r5_s-m3-solid-helmet_58774745-f52f-4328-8f1a-63db2fe218d8.png?v=1783756629&width=3840",
+        "color": "White",
+        "view": "Top"
+      },
+      {
+        "url": "https://www.alpinestars.com/cdn/shop/files/8300426-2180_r1_s-m3-solid-helmet_c246bfd6-6c88-40f5-ae2b-be9859021b59.png?v=1783756631&width=3840",
+        "color": "White",
+        "view": "Front"
+      }
+    ]
+  },
+  {
+    "slug": "arai-contour-x-helmet",
+    "colors": [
+      "Black Frost",
+      "Diamond Black",
+      "Diamond White",
+      "Blue Frost",
+      "Light Grey"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black Frost",
+        "size": "XS",
+        "mpn": "0101-18318"
+      },
+      {
+        "color": "Black Frost",
+        "size": "SM",
+        "mpn": "0101-18319"
+      },
+      {
+        "color": "Black Frost",
+        "size": "MD",
+        "mpn": "0101-18320"
+      },
+      {
+        "color": "Black Frost",
+        "size": "LG",
+        "mpn": "0101-18321"
+      },
+      {
+        "color": "Black Frost",
+        "size": "XL",
+        "mpn": "0101-18322"
+      },
+      {
+        "color": "Black Frost",
+        "size": "2XL",
+        "mpn": "0101-18323"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "XS",
+        "mpn": "0101-18134"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "SM",
+        "mpn": "0101-18135"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "MD",
+        "mpn": "0101-18136"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "LG",
+        "mpn": "0101-18137"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "XL",
+        "mpn": "0101-18138"
+      },
+      {
+        "color": "Diamond Black",
+        "size": "2XL",
+        "mpn": "0101-18139"
+      },
+      {
+        "color": "Diamond White",
+        "size": "XS",
+        "mpn": "0101-18128"
+      },
+      {
+        "color": "Diamond White",
+        "size": "SM",
+        "mpn": "0101-18129"
+      },
+      {
+        "color": "Diamond White",
+        "size": "MD",
+        "mpn": "0101-18130"
+      },
+      {
+        "color": "Diamond White",
+        "size": "LG",
+        "mpn": "0101-18131"
+      },
+      {
+        "color": "Diamond White",
+        "size": "XL",
+        "mpn": "0101-18132"
+      },
+      {
+        "color": "Diamond White",
+        "size": "2XL",
+        "mpn": "0101-18133"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "XS",
+        "mpn": "0101-18603"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "SM",
+        "mpn": "0101-18604"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "MD",
+        "mpn": "0101-18605"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "LG",
+        "mpn": "0101-18606"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "XL",
+        "mpn": "0101-18607"
+      },
+      {
+        "color": "Blue Frost",
+        "size": "2XL",
+        "mpn": "0101-18608"
+      },
+      {
+        "color": "Light Grey",
+        "size": "XS",
+        "mpn": "0101-18199"
+      },
+      {
+        "color": "Light Grey",
+        "size": "SM",
+        "mpn": "0101-18200"
+      },
+      {
+        "color": "Light Grey",
+        "size": "MD",
+        "mpn": "0101-18201"
+      },
+      {
+        "color": "Light Grey",
+        "size": "LG",
+        "mpn": "0101-18202"
+      },
+      {
+        "color": "Light Grey",
+        "size": "XL",
+        "mpn": "0101-18203"
+      },
+      {
+        "color": "Light Grey",
+        "size": "2XL",
+        "mpn": "0101-18204"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_FLAT-BLACK_P.jpg",
+        "color": "Black Frost",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_FLAT-BLACK_B.jpg",
+        "color": "Black Frost",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_BLACK_P.jpg",
+        "color": "Diamond Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_BLACK_B.jpg",
+        "color": "Diamond Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_GLASS-WHITE_P.jpg",
+        "color": "Diamond White",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/QUANTIC_GLASS-WHITE_B.jpg",
+        "color": "Diamond White",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/CONTOUR-X_GLASS-BLUE-FLAT_P.jpg",
+        "color": "Blue Frost",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/CONTOUR-X_GLASS-BLUE-FLAT_B.jpg",
+        "color": "Blue Frost",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/CONTOUR-X_LIGHT-GRAY_P.jpeg",
+        "color": "Light Grey",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2023-01/CONTOUR-X_LIGHT-GRAY_B.jpeg",
+        "color": "Light Grey",
+        "view": "Rear"
+      }
+    ]
+  },
+  {
+    "slug": "arai-regent-x-helmet",
+    "colors": [
+      "Frost Black",
+      "White",
+      "Modern Grey",
+      "Aluminum Silver",
+      "Code Red",
+      "Code Yellow",
+      "Frost Gunmetal",
+      "Modern Ivory"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Frost Black",
+        "size": "XS",
+        "mpn": "0101-17723"
+      },
+      {
+        "color": "Frost Black",
+        "size": "SM",
+        "mpn": "0101-17724"
+      },
+      {
+        "color": "Frost Black",
+        "size": "MD",
+        "mpn": "0101-17725"
+      },
+      {
+        "color": "Frost Black",
+        "size": "LG",
+        "mpn": "0101-17726"
+      },
+      {
+        "color": "Frost Black",
+        "size": "XL",
+        "mpn": "0101-17727"
+      },
+      {
+        "color": "Frost Black",
+        "size": "2XL",
+        "mpn": "0101-17728"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "0101-17729"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "0101-17730"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "0101-17731"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "0101-17732"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "0101-17733"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "0101-17734"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "XS",
+        "mpn": "0101-17735"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "SM",
+        "mpn": "0101-17736"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "MD",
+        "mpn": "0101-17737"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "LG",
+        "mpn": "0101-17738"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "XL",
+        "mpn": "0101-17739"
+      },
+      {
+        "color": "Modern Grey",
+        "size": "2XL",
+        "mpn": "0101-17740"
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "XS",
+        "mpn": ""
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "SM",
+        "mpn": ""
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "MD",
+        "mpn": ""
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "LG",
+        "mpn": ""
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "XL",
+        "mpn": ""
+      },
+      {
+        "color": "Aluminum Silver",
+        "size": "2XL",
+        "mpn": ""
+      },
+      {
+        "color": "Code Red",
+        "size": "XS",
+        "mpn": "0101-17563"
+      },
+      {
+        "color": "Code Red",
+        "size": "SM",
+        "mpn": "0101-17564"
+      },
+      {
+        "color": "Code Red",
+        "size": "MD",
+        "mpn": "0101-17565"
+      },
+      {
+        "color": "Code Red",
+        "size": "LG",
+        "mpn": "0101-17566"
+      },
+      {
+        "color": "Code Red",
+        "size": "XL",
+        "mpn": "0101-17567"
+      },
+      {
+        "color": "Code Red",
+        "size": "2XL",
+        "mpn": "0101-17568"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "XS",
+        "mpn": "0101-17557"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "SM",
+        "mpn": "0101-17558"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "MD",
+        "mpn": "0101-17559"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "LG",
+        "mpn": "0101-17560"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "XL",
+        "mpn": "0101-17561"
+      },
+      {
+        "color": "Code Yellow",
+        "size": "2XL",
+        "mpn": "0101-17562"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "XS",
+        "mpn": "0101-17545"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "SM",
+        "mpn": "0101-17546"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "MD",
+        "mpn": "0101-17547"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "LG",
+        "mpn": "0101-17548"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "XL",
+        "mpn": "0101-17549"
+      },
+      {
+        "color": "Frost Gunmetal",
+        "size": "2XL",
+        "mpn": "0101-17550"
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "XS",
+        "mpn": ""
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "SM",
+        "mpn": ""
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "MD",
+        "mpn": ""
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "LG",
+        "mpn": ""
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "XL",
+        "mpn": ""
+      },
+      {
+        "color": "Modern Ivory",
+        "size": "2XL",
+        "mpn": ""
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_Black_Frost_F.jpg",
+        "color": "Frost Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_White_F.jpg",
+        "color": "White",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_ModernGray_F.jpg",
+        "color": "Modern Grey",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_CodeYellow_F.jpg",
+        "color": "Code Yellow",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_CodeRed_F.jpg",
+        "color": "Code Red",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2019-09/RegentX_GunMetallic_F.jpg",
+        "color": "Frost Gunmetal",
+        "view": "Front"
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2337/4781/arai_regent_x_helmet_modern_ivory_480x480.jpg",
+        "color": "Modern Ivory",
+        "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "arai-xd-5-helmet",
+    "colors": [
+      "Black",
+      "White",
+      "Silver",
+      "Black Frost",
+      "Quicksand",
+      "Sage"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": ""
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "0140-0406"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "0140-0407"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "0140-0408"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "0140-0409"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": ""
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "0140-0399"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "0140-0400"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "0140-0401"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "0140-0402"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "0140-0403"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": ""
+      },
+      {
+        "color": "Silver",
+        "size": "XS",
+        "mpn": "0140-0411"
+      },
+      {
+        "color": "Silver",
+        "size": "SM",
+        "mpn": "0140-0412"
+      },
+      {
+        "color": "Silver",
+        "size": "MD",
+        "mpn": "0140-0413"
+      },
+      {
+        "color": "Silver",
+        "size": "LG",
+        "mpn": "0140-0414"
+      },
+      {
+        "color": "Silver",
+        "size": "XL",
+        "mpn": "0140-0415"
+      },
+      {
+        "color": "Silver",
+        "size": "2XL",
+        "mpn": ""
+      },
+      {
+        "color": "Black Frost",
+        "size": "XS",
+        "mpn": "0140-0396"
+      },
+      {
+        "color": "Black Frost",
+        "size": "SM",
+        "mpn": "0140-0397"
+      },
+      {
+        "color": "Black Frost",
+        "size": "MD",
+        "mpn": "0140-0398"
+      },
+      {
+        "color": "Black Frost",
+        "size": "LG",
+        "mpn": "0140-0419"
+      },
+      {
+        "color": "Black Frost",
+        "size": "XL",
+        "mpn": "0140-0420"
+      },
+      {
+        "color": "Black Frost",
+        "size": "2XL",
+        "mpn": ""
+      },
+      {
+        "color": "Quicksand",
+        "size": "XS",
+        "mpn": ""
+      },
+      {
+        "color": "Quicksand",
+        "size": "SM",
+        "mpn": ""
+      },
+      {
+        "color": "Quicksand",
+        "size": "MD",
+        "mpn": ""
+      },
+      {
+        "color": "Quicksand",
+        "size": "LG",
+        "mpn": ""
+      },
+      {
+        "color": "Quicksand",
+        "size": "XL",
+        "mpn": ""
+      },
+      {
+        "color": "Sage",
+        "size": "XS",
+        "mpn": "0140-0417"
+      },
+      {
+        "color": "Sage",
+        "size": "SM",
+        "mpn": "0140-0418"
+      },
+      {
+        "color": "Sage",
+        "size": "MD",
+        "mpn": "0140-0392"
+      },
+      {
+        "color": "Sage",
+        "size": "LG",
+        "mpn": "0140-0393"
+      },
+      {
+        "color": "Sage",
+        "size": "XL",
+        "mpn": "0140-0394"
+      },
+      {
+        "color": "Sage",
+        "size": "2XL",
+        "mpn": ""
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/TOUR-X5_BLACK_P.jpg",
+        "color": "Black",
+        "view": "Front"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/XD-5_BLACK_B.jpg",
+        "color": "Black",
+        "view": "Rear"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/TOUR-X5_WHITE_P-web.jpg",
+        "color": "White",
+        "view": "Front"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/XD-5_WHITE_B.jpg",
+        "color": "White",
+        "view": "Rear"
+      },
+      {
+        "url": "https://www.revzilla.com/product_images/2336/7048/arai_xd5_helmet_silver_1800x1800.jpg",
+        "color": "Silver",
+        "view": ""
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/XD-5_ALUMINA-SILVER_B.jpg",
+        "color": "Silver",
+        "view": "Rear"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/TOUR-CROSS-V_FLAT-BLACK_P-web.jpg",
+        "color": "Black Frost",
+        "view": "Front"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/XD-5_FLAT-BLACK_B.jpg",
+        "color": "Black Frost",
+        "view": "Rear"
+      },
+      {
+        "url": "https://araiamericas.com/sites/default/files/2024-03/XD-5_EAGLE-GRAY_B.jpg",
+        "color": "Sage",
+        "view": "Rear"
+      }
+    ]
+  },
+  {
+    "slug": "bell-custom-500-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "White",
+      "Flake Emerald"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS",
+        "mpn": "7049161"
+      },
+      {
+        "color": "Black",
+        "size": "SM",
+        "mpn": "7049162"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "7049163"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "7049164"
+      },
+      {
+        "color": "Black",
+        "size": "XL",
+        "mpn": "7049165"
+      },
+      {
+        "color": "Black",
+        "size": "2XL",
+        "mpn": "7049166"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "7049167"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "7049168"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "7049169"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "7049170"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "7049171"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "7049172"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "7165895"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "7049174"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "7049175"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "7049176"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "7049177"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "7165896"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "XS",
+        "mpn": "7204428"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "SM",
+        "mpn": "7204429"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "MD",
+        "mpn": "7204430"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "LG",
+        "mpn": "7204431"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "XL",
+        "mpn": "7204432"
+      },
+      {
+        "color": "Flake Emerald",
+        "size": "2XL",
+        "mpn": "7204433"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://vault.widen.net/content/job13kvfrt?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/ionhdsl05e?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/0boczakdr0?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/jsmyd93jzd?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/9zkpe2qfub?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/s8wugitwnt?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/9jk0vgjhz9?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/fpx1fanygx?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/hclhw5ugp5?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/u36qcvygn6?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/ayvg3meplm?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/7whnw8oxzs?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/lubpxytmjx?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/dzb25egffr?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/vksecydfe2?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/9su3gf2que?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/pmzw5wlhv3?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/jbs0fyzurj?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/iu3ig0uvvf?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/qtutywc3tl?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/yw6nveuyw5?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/rcocz4gzdh?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/i7vw68s0dx?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/24ijdtmtpj?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/1uvwe1kskg?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/vb31a3bwp6?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/ccdaxadtvp?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/xa9exygakn?h=1500&w=1500",
+        "color": "Flake Emerald",
+        "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "bell-mx-9-adventure-mips-helmet",
+    "colors": [
+      "Matte Black",
+      "White"
+    ],
+    "sizes": [
+      "XS",
+      "SM",
+      "MD",
+      "LG",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "variants": [
+      {
+        "color": "Matte Black",
+        "size": "XS",
+        "mpn": "7209660"
+      },
+      {
+        "color": "Matte Black",
+        "size": "SM",
+        "mpn": "7136683"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "7136684"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "7136685"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL",
+        "mpn": "7136686"
+      },
+      {
+        "color": "Matte Black",
+        "size": "2XL",
+        "mpn": "7136714"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "7136715"
+      },
+      {
+        "color": "White",
+        "size": "XS",
+        "mpn": "7209661"
+      },
+      {
+        "color": "White",
+        "size": "SM",
+        "mpn": "7136703"
+      },
+      {
+        "color": "White",
+        "size": "MD",
+        "mpn": "7136704"
+      },
+      {
+        "color": "White",
+        "size": "LG",
+        "mpn": "7136705"
+      },
+      {
+        "color": "White",
+        "size": "XL",
+        "mpn": "7136706"
+      },
+      {
+        "color": "White",
+        "size": "2XL",
+        "mpn": "7136727"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://vault.widen.net/content/of6rsc5vxh?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/nxioshdnzk?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/kzia9rcxms?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/kzacotexni?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/zcl6cidg0u?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/skeim9i9t4?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/krotzrblag?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/x7rzioaymz?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/obkvkux3bh?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/oyktou837h?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/gaxfu3rbv3?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/xcbuzepdob?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/aki4jgj883?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/5zmbnaaf1k?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/jllqt4b8hv?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/ffrolwp7iq?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/o5zylktuvp?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/9gfglkyfuq?h=1500&w=1500",
+        "color": "White",
+        "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "bell-pit-boss-helmet",
+    "colors": [
+      "Black",
+      "Matte Black",
+      "Pearl White"
+    ],
+    "sizes": [
+      "XS-SM",
+      "MD",
+      "LG",
+      "XL-2XL",
+      "3XL"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "size": "XS-SM",
+        "mpn": "2033196"
+      },
+      {
+        "color": "Black",
+        "size": "MD",
+        "mpn": "2033197"
+      },
+      {
+        "color": "Black",
+        "size": "LG",
+        "mpn": "2033198"
+      },
+      {
+        "color": "Black",
+        "size": "XL-2XL",
+        "mpn": "2033199"
+      },
+      {
+        "color": "Black",
+        "size": "3XL",
+        "mpn": "7072768"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XS-SM",
+        "mpn": "2033200"
+      },
+      {
+        "color": "Matte Black",
+        "size": "MD",
+        "mpn": "2033201"
+      },
+      {
+        "color": "Matte Black",
+        "size": "LG",
+        "mpn": "2033202"
+      },
+      {
+        "color": "Matte Black",
+        "size": "XL-2XL",
+        "mpn": "2033203"
+      },
+      {
+        "color": "Matte Black",
+        "size": "3XL",
+        "mpn": "7072767"
+      },
+      {
+        "color": "Pearl White",
+        "size": "XS-SM",
+        "mpn": "7146322"
+      },
+      {
+        "color": "Pearl White",
+        "size": "MD",
+        "mpn": "7146323"
+      },
+      {
+        "color": "Pearl White",
+        "size": "LG",
+        "mpn": "7146324"
+      },
+      {
+        "color": "Pearl White",
+        "size": "XL-2XL",
+        "mpn": "7146325"
+      },
+      {
+        "color": "Pearl White",
+        "size": "3XL",
+        "mpn": "7153784"
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://vault.widen.net/content/u7eunqpxud?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/1eqnvjapz4?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/uazlh0eq11?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/jmmafyg3je?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/gxlkkojjvp?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/bkucnukzxn?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/iyojuszhxm?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/adt340oajl?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/y4y27crsno?h=1500&w=1500",
+        "color": "Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/nq2hj4rwmy?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/qfhvi9e3rv?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/v5rsfbmbgd?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/qfuidur2en?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/1tbcaxv6pe?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/9p3mkhg3bt?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/7ih2n0xe3w?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/asvhtn2zi4?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/4dqnzbjy6r?h=1500&w=1500",
+        "color": "Matte Black",
+        "view": ""
+      },
+      {
+        "url": "https://vault.widen.net/content/hi26vvockg?h=1500&w=1500",
+        "color": "Pearl White",
+        "view": ""
+      }
+    ]
+  }
+]

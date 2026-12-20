@@ -10,6 +10,7 @@ mkdir -p "$release"
 tar -xf "$2" -C "$release"
 cd "$release"
 npm ci --include=dev --include=optional --no-audit --no-fund --loglevel=error
+node scripts/prepare-gallery.mjs
 npm test | tail -10
 APEX_PACKAGE=standalone npm run build
 npm run check:indexing

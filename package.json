@@ -22,6 +22,7 @@
     "integration": "node tests/integration.mjs",
     "integration:ecom": "node --import tsx tests/ecom-store.mjs",
     "integration:reviews": "node tests/review-store.mjs",
+    "integration:gear": "node tests/inquiries.mjs",
     "e2e": "node tests/browser.mjs",
     "check:seo": "node tests/seo-crawl.mjs",
     "check:live": "node deploy/indexing.mjs",

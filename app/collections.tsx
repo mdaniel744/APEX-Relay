@@ -30,6 +30,8 @@ import {
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
 import { sizeLabel, sortSizes } from "../lib/size-options";
+import { type GearCard, matchesRequest } from "../lib/sourcing";
+import { RequestShelf } from "./gear";
 import {
   collectionContent,
   collectionGuide,
@@ -132,9 +134,11 @@ export function Crumbs({ route, p }: { route: string; p?: Product }) {
 export function Listing({
   route,
   initial,
+  gear = [],
 }: {
   route: string;
   initial: Params;
+  gear?: GearCard[];
 }) {
   const { all } = useStore();
   const [filters, set] = useState<Params>(initial);
@@ -487,6 +491,14 @@ export function Listing({
   const brand = brandFor(route);
   const heading = route === "search" && q ? "Results for “" + q + "”" : title;
   const guides = route === "search" && q.length >= 2 ? matchingBrands(q) : [];
+  const byRequest =
+    !filterCount &&
+    q &&
+    ["search", "shop", "motorcycle", "motorcycle/helmets", "helmets"].includes(
+      route,
+    )
+      ? gear.filter((item) => matchesRequest(item, q))
+      : [];
   return (
     <>
       <section className="collection-heading">
@@ -520,6 +532,18 @@ export function Listing({
           )}
         </div>
         {route !== "search" && <p>{description}</p>}
+        {["shop", "helmets", "motorcycle", "motorcycle/helmets"].includes(
+          route,
+        ) && (
+          <div className="request-links">
+            <a href="/motorcycle/helmet-styles">
+              Motorcycle helmets by style <ChevronRight size={15} />
+            </a>
+            <a href="/motorcycle/jackets">
+              Motorcycle jackets <ChevronRight size={15} />
+            </a>
+          </div>
+        )}
         {!!categories.length && (
           <nav
             className="browse-categories"
@@ -560,6 +584,7 @@ export function Listing({
           </label>
           <b aria-live="polite" aria-atomic="true">
             {count}
+            {byRequest.length > 0 && " + " + byRequest.length + " by inquiry"}
           </b>
         </div>
         <div className="browse-sort">
@@ -648,7 +673,7 @@ export function Listing({
                 <Card p={p} compare key={p.slug} />
               ))}
             </div>
-          ) : (
+          ) : byRequest.length ? null : (
             <div className="empty">
               <h3>No matching gear</h3>
               <p>
@@ -675,6 +700,9 @@ export function Listing({
                 View all products
               </a>
             </div>
+          )}
+          {page === 1 && byRequest.length > 0 && (
+            <RequestShelf gear={byRequest} />
           )}
           {pages > 1 && (
             <nav className="pages" aria-label="Product pages">
