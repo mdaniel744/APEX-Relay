@@ -259,7 +259,12 @@ export function routeMeta(
     description,
     verification:
       k === ""
-        ? { google: "GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk" }
+        ? {
+            google: [
+              "Z7RysG0iJs4HEqtqEg3iwLK8Qkhmv-RmgUkPXxyP6tw",
+              "GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk",
+            ],
+          }
         : undefined,
     alternates: { canonical: url },
     robots: visible

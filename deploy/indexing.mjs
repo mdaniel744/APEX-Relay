@@ -69,11 +69,23 @@ export async function auditIndexing(localBase = origin, local = fetch) {
       const head = html
         .split(/<body\b/i)[0]
         .match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
-      assert.match(
-        head ?? "",
-        /<meta name="google-site-verification" content="GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk"\s*\/?>/,
-        "Google verification tag missing from the homepage head",
+      const googleTags = Array.from(
+        (head ?? "").matchAll(
+          /<meta name="google-site-verification" content="([^"]+)"\s*\/?>/g,
+        ),
+        (match) => match[1],
       );
+      for (const token of [
+        "Z7RysG0iJs4HEqtqEg3iwLK8Qkhmv-RmgUkPXxyP6tw",
+        "GwjDWzh8ZodF-WWkICtU3oqItA6VnTWRbMTUio-iimk",
+      ]) {
+        assert.equal(
+          googleTags.filter((value) => value === token).length,
+          1,
+          "Expected exactly one homepage verification tag for " + token,
+        );
+      }
+      console.log("Both Google verification tags are in the homepage head.");
     }
     assert.equal(canonical(html), origin + path, path);
     assert.match(html, /<meta name="robots" content="index, follow"/, path);
