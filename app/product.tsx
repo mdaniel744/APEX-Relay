@@ -1094,7 +1094,7 @@ export function Detail({
           </a>
         </div>
       </section>
-      <CustomerReviews slug={p.slug} reviews={reviews} />
+      <CustomerReviews slug={p.slug} sku={v.id} reviews={reviews} />
       {chart && (
         <Modal
           title={

@@ -18,6 +18,8 @@ import {
   type SourcePhoto,
 } from "../lib/sourcing";
 import { Modal } from "./bag";
+import { CustomerReviews, Rating } from "./reviews";
+import { reviewSummary, type PublicReview } from "../lib/reviews";
 
 function Gallery({
   name,
@@ -262,10 +264,12 @@ function Gallery({
 
 export function GearDetail({
   gear,
+  reviews = [],
   initialColor = "",
   initialSize = "",
 }: {
   gear: RequestGear;
+  reviews?: PublicReview[];
   initialColor?: string;
   initialSize?: string;
 }) {
@@ -321,7 +325,8 @@ export function GearDetail({
     .filter(Boolean)
     .join(" · ")
     .slice(0, 180);
-  return (
+  const rating = reviewSummary(reviews);
+  const detailsPanel = (
     <div className="pdp gear-detail">
       <Gallery
         key={gear.slug + ":" + color}
@@ -339,6 +344,13 @@ export function GearDetail({
             {gear.type}
           </div>
           <h1 id="gear-title">{name}</h1>
+          <a className="review-jump" href="#reviews">
+            {rating.count ? (
+              <Rating rating={rating} />
+            ) : (
+              "Be the first to review"
+            )}
+          </a>
           <p>{gear.desc}</p>
         </div>
         {!!colors.length && (
@@ -432,5 +444,11 @@ export function GearDetail({
         </div>
       </section>
     </div>
+  );
+  return (
+    <>
+      {detailsPanel}
+      <CustomerReviews slug={gear.slug} sku="" reviews={reviews} />
+    </>
   );
 }

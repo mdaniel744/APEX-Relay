@@ -10,9 +10,15 @@ export type PublicReview = {
   title: string;
   body: string;
   created: number;
+  // Older reviews were all verified against an order. Guest entries opt out.
+  verified?: boolean;
 };
 export type Review = PublicReview & {
   orderId: string;
+  email?: string;
+  storeId?: string;
+  productPath?: string;
+  productName?: string;
   status: "pending" | "published" | "rejected";
 };
 export type ReviewOption = {
@@ -139,6 +145,81 @@ export function submitReview(
   return review;
 }
 
+export type ReviewTarget = {
+  slug: string;
+  sku: string;
+  name: string;
+  path: string;
+};
+export function submitProductReview(
+  s: ReviewState,
+  target: ReviewTarget,
+  storeId: string | undefined,
+  fields: Record<string, unknown>,
+): Review {
+  const rating = fields.rating;
+  if (
+    typeof rating !== "number" ||
+    !Number.isInteger(rating) ||
+    rating < 1 ||
+    rating > 5
+  )
+    throw Error("Choose a rating from 1 to 5 stars.");
+  const nickname = plainText(fields.name, "Name", 1, 80);
+  if (/[\r\n\t]/.test(nickname)) throw Error("Keep your name on one line.");
+  const body = plainText(fields.comment, "Comment", 1, 2000);
+  const email =
+    typeof fields.email === "string" ? fields.email.trim().toLowerCase() : "";
+  if (email.length > 254 || !/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email))
+    throw Error("Enter a valid email address.");
+  const now = Date.now();
+  // Make network retries idempotent without revealing the previous review's status.
+  const prior = s.reviews?.find(
+    (r) =>
+      r.verified === false &&
+      r.storeId === storeId &&
+      r.slug === target.slug &&
+      r.email === email &&
+      r.body === body &&
+      r.rating === rating &&
+      now - r.created < 86400000,
+  );
+  if (prior) return prior;
+  const review: Review = {
+    id: crypto.randomUUID(),
+    orderId: "",
+    verified: false,
+    storeId,
+    slug: target.slug,
+    sku: target.sku,
+    productName: target.name,
+    productPath: target.path,
+    created: now,
+    email,
+    nickname,
+    body,
+    rating,
+    title: "",
+    status: "pending",
+  };
+  (s.reviews ??= []).unshift(review);
+  return review;
+}
+
+function guestEligible(review: Review) {
+  return (
+    review.verified === false &&
+    !review.orderId &&
+    !!review.email &&
+    !!review.nickname.trim() &&
+    !!review.body.trim() &&
+    [review.nickname, review.body, review.title].every(safeReviewText) &&
+    Number.isInteger(review.rating) &&
+    review.rating >= 1 &&
+    review.rating <= 5
+  );
+}
+
 function eligible(order: Order | undefined, review: Review, product?: Product) {
   return (
     !!order &&
@@ -165,7 +246,11 @@ export function moderateReview(
   if (!review) throw Error("Review not found.");
   if (status === "published") {
     const order = s.orders.find((o) => o.id === review.orderId);
-    if (!eligible(order, review, model(s, review.sku)))
+    if (
+      review.verified === false
+        ? !guestEligible(review)
+        : !eligible(order, review, model(s, review.sku))
+    )
       throw Error("This purchase is no longer eligible for a review.");
   }
   review.status = status;
@@ -188,12 +273,24 @@ export function publicReviews(
   for (const r of s.reviews) {
     if (
       r.status !== "published" ||
-      !eligible(orders.get(r.orderId), r, models.get(r.sku))
+      (r.verified === false
+        ? r.storeId !== storeId || !guestEligible(r)
+        : !eligible(orders.get(r.orderId), r, models.get(r.sku)))
     )
       continue;
     const { id, sku, slug, rating, nickname, title, body, created } = r;
     const list = groups.get(slug) ?? [];
-    list.push({ id, sku, slug, rating, nickname, title, body, created });
+    list.push({
+      id,
+      sku,
+      slug,
+      rating,
+      nickname,
+      title,
+      body,
+      created,
+      ...(r.verified === false ? { verified: false } : {}),
+    });
     groups.set(slug, list);
   }
   for (const list of groups.values())

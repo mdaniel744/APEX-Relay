@@ -46,9 +46,58 @@ export function Rating({
   ) : null;
 }
 
+function RatingPicker({
+  rating,
+  rate,
+  busy,
+}: {
+  rating: number;
+  rate: (value: number) => void;
+  busy: boolean;
+}) {
+  const [hover, preview] = useState(0);
+  return (
+    <fieldset disabled={busy}>
+      <legend>Your rating</legend>
+      <div
+        className="review-picker"
+        onPointerLeave={() => preview(0)}
+        onKeyDown={() => preview(0)}
+      >
+        {[1, 2, 3, 4, 5].map((n) => (
+          <label
+            key={n}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse" && !busy) preview(n);
+            }}
+          >
+            <input
+              type="radio"
+              name="rating"
+              required
+              value={n}
+              checked={rating === n}
+              aria-label={n + (n === 1 ? " star" : " stars")}
+              onChange={() => {
+                preview(0);
+                rate(n);
+              }}
+            />
+            <Star
+              size={28}
+              aria-hidden
+              fill={(hover || rating) >= n ? "currentColor" : "none"}
+            />
+          </label>
+        ))}
+        <b aria-hidden>{hover || rating ? (hover || rating) + " / 5" : ""}</b>
+      </div>
+    </fieldset>
+  );
+}
+
 function WriteReview({ order, item }: { order: Purchase; item: ReviewOption }) {
   const [rating, rate] = useState(0);
-  const [hover, preview] = useState(0);
   const [busy, sending] = useState(false);
   const [error, report] = useState("");
   const [sent, confirm] = useState(false);
@@ -95,30 +144,7 @@ function WriteReview({ order, item }: { order: Purchase; item: ReviewOption }) {
     );
   return (
     <form className="review-form" onSubmit={submit}>
-      <fieldset disabled={busy}>
-        <legend>Your rating</legend>
-        <div className="review-picker" onMouseLeave={() => preview(0)}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <label key={n} onMouseEnter={() => preview(n)}>
-              <input
-                type="radio"
-                name="rating"
-                required
-                value={n}
-                checked={rating === n}
-                aria-label={n + (n === 1 ? " star" : " stars")}
-                onChange={() => rate(n)}
-              />
-              <Star
-                size={28}
-                aria-hidden
-                fill={(hover || rating) >= n ? "currentColor" : "none"}
-              />
-            </label>
-          ))}
-          <b aria-hidden>{hover || rating || "–"} / 5</b>
-        </div>
-      </fieldset>
+      <RatingPicker rating={rating} rate={rate} busy={busy} />
       <label>
         Public nickname
         <input
@@ -176,63 +202,103 @@ export function OrderReviews({ order }: { order: Purchase }) {
     </section>
   );
 }
-function ReviewAccess({ slug }: { slug: string }) {
-  const [shown, show] = useState(false);
-  const [orders, set] = useState<Purchase[]>();
-  const [err, report] = useState("");
-  const [busy, loading] = useState(false);
-  async function toggle() {
-    show(!shown);
-    if (shown || orders || busy) return;
-    loading(true);
+
+function ProductReviewForm({ slug, sku }: { slug: string; sku: string }) {
+  const [rating, rate] = useState(0);
+  const [busy, sending] = useState(false);
+  const [error, report] = useState("");
+  const [sent, confirm] = useState(false);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || sent) return;
+    const form = new FormData(event.currentTarget);
+    const comment = String(form.get("comment") ?? "").trim();
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    if (!rating) return report("Select a rating from 1 to 5 stars.");
+    if (!comment) return report("Please add a comment.");
+    if (!name) return report("Please enter your name.");
+    sending(true);
     report("");
     try {
-      const history = await ask<{ orders: Purchase[] }>("history");
-      set(
-        history.orders.filter((o) =>
-          o.reviewOptions?.some((r) => r.slug === slug),
-        ),
-      );
+      await ask("product-review", { slug, sku, rating, comment, name, email });
+      confirm(true);
     } catch (e) {
       report(message(e));
     } finally {
-      loading(false);
+      sending(false);
     }
   }
-  return (
-    <div className="review-access">
-      <button
-        className="secondary"
-        aria-expanded={shown}
-        aria-controls="review-access"
-        onClick={toggle}
-      >
-        {shown ? "Close" : "Write a review"}
-      </button>
-      <div id="review-access" hidden={!shown}>
-        {busy && <p role="status">Checking your purchases…</p>}
-        {err && <p role="alert">{err}</p>}
-        {orders?.map((o) => (
-          <div key={o.id}>
-            {orders.length > 1 && <b>Order {o.id}</b>}
-            <WriteReview
-              order={o}
-              item={o.reviewOptions!.find((r) => r.slug === slug)!}
-            />
-          </div>
-        ))}
-        {orders?.length === 0 && (
+  if (sent)
+    return (
+      <div role="status" className="review-panel review-notice">
+        <BadgeCheck size={23} aria-hidden />
+        <div>
+          <h3>Thank you for your review</h3>
           <p>
-            We couldn’t find a delivered purchase of this item in this browser.
-            Open the private tracking link on your receipt or{" "}
-            <a className="under" href="/orders/track">
-              check your orders
-            </a>{" "}
-            to review it after delivery.
+            Your review is pending approval. It will appear here once approved.
           </p>
-        )}
+        </div>
       </div>
-    </div>
+    );
+  return (
+    <form
+      method="post"
+      className="review-panel review-form"
+      aria-labelledby="write-review"
+      onSubmit={submit}
+      aria-busy={busy}
+    >
+      <h3 id="write-review" className="review-wide">
+        Write a review
+      </h3>
+      <RatingPicker rating={rating} rate={rate} busy={busy} />
+      <label className="review-wide">
+        Comment
+        <textarea
+          name="comment"
+          rows={3}
+          required
+          maxLength={2000}
+          disabled={busy}
+          placeholder="What did you like? What could be better?"
+        />
+      </label>
+      <label>
+        Name
+        <input
+          name="name"
+          required
+          autoComplete="name"
+          disabled={busy}
+          maxLength={80}
+        />
+      </label>
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          disabled={busy}
+          maxLength={254}
+          aria-describedby="review-privacy"
+        />
+      </label>
+      <small id="review-privacy" className="review-wide">
+        Your name and review will appear after approval. Your email stays
+        private.
+      </small>
+      {error && (
+        <p className="review-wide" role="alert">
+          {error}
+        </p>
+      )}
+      <button type="submit" className="primary review-wide" disabled={busy}>
+        {busy ? "Submitting…" : "Submit review"}
+      </button>
+    </form>
   );
 }
 function ReviewText({ review: r }: { review: PublicReview }) {
@@ -245,9 +311,11 @@ function ReviewText({ review: r }: { review: PublicReview }) {
       <p>{r.body}</p>
       <div className="review-byline">
         <b>{r.nickname}</b>
-        <span>
-          <BadgeCheck size={16} /> Verified purchase
-        </span>
+        {r.verified !== false && (
+          <span>
+            <BadgeCheck size={16} /> Verified purchase
+          </span>
+        )}
         <time dateTime={new Date(r.created).toISOString()}>
           {date.format(r.created)}
         </time>
@@ -258,9 +326,11 @@ function ReviewText({ review: r }: { review: PublicReview }) {
 export function CustomerReviews({
   reviews,
   slug,
+  sku,
 }: {
   reviews: PublicReview[];
   slug: string;
+  sku: string;
 }) {
   const [sort, change] = useState("recent");
   const { count, average, distribution } = reviewSummary(reviews);
@@ -300,12 +370,12 @@ export function CustomerReviews({
           </>
         ) : (
           <p>
-            No reviews yet. Bought this product? Share how it performed after
-            delivery.
+            No reviews yet. Be the first to share your experience with this
+            product.
           </p>
         )}
-        <ReviewAccess slug={slug} />
       </div>
+      <ProductReviewForm key={slug} slug={slug} sku={sku} />
       {count > 0 && (
         <div className="review-list">
           <label>
@@ -372,10 +442,11 @@ export function ReviewDesk({
           <a
             className="under"
             href={
+              r.productPath ||
               "/products/" + r.slug + "?variant=" + encodeURIComponent(r.sku)
             }
           >
-            {r.slug} · {r.sku}
+            {r.productName || r.slug} {r.sku && " · " + r.sku}
           </a>
           <ReviewText review={r} />
           <div className="row">

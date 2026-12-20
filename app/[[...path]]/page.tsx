@@ -248,6 +248,7 @@ export default async function Page({ params, searchParams }: Props) {
       return (
         <GearDetail
           gear={special}
+          reviews={reviews[special.slug] ?? []}
           initialColor={query.color}
           initialSize={query.size}
         />

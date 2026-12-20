@@ -97,6 +97,19 @@ function fetchFeed(list: PublicReview[], p = product()) {
   }));
 }
 
+test("guest reviews stay unverified in exports and raw contact fields are excluded", async () => {
+  const publicItem = { ...review(4), verified: false };
+  const privateItem = {
+    ...review(5),
+    email: "private@example.invalid",
+    verified: false,
+  };
+  const xml = await (await fetchFeed([publicItem, privateItem])).text();
+  assert(xml.includes("<is_verified_purchase>false</is_verified_purchase>"));
+  assert(xml.includes(publicItem.id));
+  assert(!xml.includes(privateItem.id) && !xml.includes(privateItem.email));
+});
+
 test("review export requires explicit opt-in, production settings and a dedicated login before any reads", async () => {
   const unexpected = async () => assert.fail("snapshot must remain unread");
   for (const key of Object.keys(env)) {

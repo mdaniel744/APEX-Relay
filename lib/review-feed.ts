@@ -54,7 +54,7 @@ function identifier(
 function validReview(r: PublicReview) {
   // Reject raw moderation records even if passed here via structural typing.
   return (
-    !("orderId" in r || "status" in r) &&
+    !("orderId" in r || "status" in r || "email" in r) &&
     /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(
       r.id,
     ) &&
@@ -70,7 +70,7 @@ function validReview(r: PublicReview) {
   );
 }
 
-// Full, unbiased snapshot of the same public, verified-purchase reviews as the
+// Full, unbiased snapshot of the same approved reviews as the
 // product pages. A sold-out offer can still have legitimate historical reviews.
 function reviewXml({ products, reviews }: ReviewSnapshot) {
   const origin = configuredOrigin();
@@ -113,7 +113,7 @@ function reviewXml({ products, reviews }: ReviewSnapshot) {
           "</product_ids>" +
           (name.trim() ? `<product_name>${name}</product_name>` : "") +
           `<product_url>${escapeXml(origin + pathFor(p, v.id))}</product_url>` +
-          "</product></products><is_verified_purchase>true</is_verified_purchase></review>",
+          `</product></products><is_verified_purchase>${r.verified !== false}</is_verified_purchase></review>`,
       );
     }
   }

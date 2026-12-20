@@ -37,8 +37,10 @@ import {
   moderateReview,
   reviewOptions,
   submitReview,
+  submitProductReview,
 } from "../../../lib/reviews";
-import { candidates } from "../../../lib/gear-data";
+import { candidates, requestGear } from "../../../lib/gear-data";
+import { requestPath } from "../../../lib/sourcing";
 const address = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.email().max(180),
@@ -161,7 +163,13 @@ export async function POST(req: NextRequest) {
       a = String(body.action);
     const key =
       (req.headers.get("x-real-ip") || (a === "login" ? "local" : owner)) +
-      (a === "login" ? "/login" : a === "checkout" ? "/checkout" : "/app");
+      (a === "login"
+        ? "/login"
+        : a === "checkout"
+          ? "/checkout"
+          : a === "product-review"
+            ? "/reviews"
+            : "/app");
     if (rate.size >= 10000) {
       for (const [id, stats] of rate)
         if (Date.now() - stats.start > 60000) rate.delete(id);
@@ -173,9 +181,76 @@ export async function POST(req: NextRequest) {
       stat.start = Date.now();
     }
     rate.set(key, stat);
+    if (a === "product-review" && stat.n >= 8)
+      return NextResponse.json(
+        { error: "Please wait a minute before submitting another review." },
+        {
+          status: 429,
+          headers: { "Retry-After": "60", "Cache-Control": "no-store" },
+        },
+      );
     if (++stat.n > (a === "login" ? 12 : a === "checkout" ? 20 : 350))
       throw Error("Too many requests. Try again shortly.");
     if (a === "session") return send({ ok: true });
+    if (a === "product-review") {
+      if (typeof body.slug !== "string" || typeof body.sku !== "string")
+        throw Error("Choose a valid product.");
+      if (
+        !z
+          .email()
+          .max(254)
+          .safeParse(typeof body.email === "string" ? body.email.trim() : "")
+          .success
+      )
+        throw Error("Enter a valid email address.");
+      const source = await catalogSource(true);
+      if (source.mode === "unavailable")
+        return NextResponse.json(
+          {
+            error:
+              "We couldn’t confirm this product. Please try again shortly.",
+          },
+          { status: 503 },
+        );
+      const storeId = source.mode === "ecom" ? source.data.storeId : undefined;
+      const gear =
+        body.sku === ""
+          ? requestGear.find((item) => item.slug === body.slug)
+          : undefined;
+      await transact((s) => {
+        const model = gear
+          ? undefined
+          : storefrontProducts(s, source).find(
+              (p) =>
+                p.slug === body.slug &&
+                p.variants.some((v) => v.id === body.sku),
+            );
+        if (!gear && !model)
+          throw Error("This product is no longer available for review.");
+        const target = gear
+          ? {
+              slug: gear.slug,
+              sku: "",
+              name: gear.brand + " " + gear.model,
+              path: requestPath(gear),
+            }
+          : {
+              slug: model!.slug,
+              sku: body.sku,
+              name: model!.name,
+              path:
+                "/products/" +
+                model!.slug +
+                "?variant=" +
+                encodeURIComponent(body.sku),
+            };
+        const prior = s.reviews?.length ?? 0;
+        const review = submitProductReview(s, target, storeId, body);
+        if (s.reviews!.length > prior)
+          audit(s, "Review received / " + review.id);
+      });
+      return send({ ok: true, status: "pending" });
+    }
     if (a === "login") {
       const code = safeName(body.code),
         level = same(code, adminKey())
