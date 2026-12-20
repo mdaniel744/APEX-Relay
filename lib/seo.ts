@@ -17,6 +17,7 @@ import { productContent } from "./product-content";
 import { collectionContent, PAGE_SIZE } from "./collections-content";
 import { guides, policies } from "./info";
 import { searchEnabled } from "./publication";
+import { reviewSummary, type PublicReview } from "./reviews";
 
 export const privateRoutes = new Set([
   "cart",
@@ -57,8 +58,15 @@ export function sizeText(p: Product, size: string) {
         ? p.system + " " + size
         : "Size " + size;
 }
-export function productSchema(p: Product, all: Product[], base: string) {
+export function productSchema(
+  p: Product,
+  all: Product[],
+  base: string,
+  reviews: PublicReview[] = [],
+) {
   const content = productContent(p);
+  const visible = reviews.filter((r) => r.slug === p.slug);
+  const { count, average } = reviewSummary(visible);
   const common = {
     description: summary(p),
     category: leaves[p.cat],
@@ -119,6 +127,29 @@ export function productSchema(p: Product, all: Product[], base: string) {
           hasVariant: variants,
         }
       : variants[0]),
+    ...(count > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: average,
+        reviewCount: count,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      review: visible.map((r) => ({
+        "@type": "Review",
+        "@id": base + pathFor(p) + "#review-" + r.id,
+        author: { "@type": "Person", name: r.nickname },
+        datePublished: new Date(r.created).toISOString().slice(0, 10),
+        ...(r.title && { name: r.title }),
+        reviewBody: r.body,
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: r.rating,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      })),
+    }),
   };
 }
 export function breadcrumbSchema(base: string, k: string, p?: Product) {

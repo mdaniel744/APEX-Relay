@@ -21,6 +21,7 @@
     "ecom:sync": "tsx scripts/ecom.ts --apply",
     "integration": "node tests/integration.mjs",
     "integration:ecom": "node --import tsx tests/ecom-store.mjs",
+    "integration:reviews": "node tests/review-store.mjs",
     "e2e": "node tests/browser.mjs",
     "check:seo": "node tests/seo-crawl.mjs",
     "check:live": "node deploy/indexing.mjs",

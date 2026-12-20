@@ -6,7 +6,10 @@ import { productContent } from "../lib/product-content";
 import { money, picture } from "../lib/catalog";
 import { ask, message } from "./request";
 import { policies } from "../lib/info";
+import { ProductResearch, type HelmetCandidate } from "./research";
+import { ReviewDesk } from "./reviews";
 type Panel = State & {
+  candidates: HelmetCandidate[];
   liveInventory?: { sku: string; name: string; price: number; stock: number }[];
   ecom?: {
     last?: SyncSummary;
@@ -133,7 +136,8 @@ export function Admin() {
           "Inventory",
           "Products",
           "Import",
-          ...(s.role === "admin" ? ["ECOM"] : []),
+          "Product research",
+          ...(s.role === "admin" ? ["ECOM", "Reviews"] : []),
           "Homepage",
           "Business details",
           "Policies",
@@ -174,6 +178,12 @@ export function Admin() {
         <b className="note" role="status">
           {msg}
         </b>
+      )}
+      {tab === "Product research" && s.role !== "support" && (
+        <ProductResearch candidates={s.candidates} />
+      )}
+      {tab === "Reviews" && s.role === "admin" && (
+        <ReviewDesk reviews={s.reviews ?? []} post={post} />
       )}
       {tab === "ECOM" && s.ecom && s.role === "admin" && (
         <section className="stack box">

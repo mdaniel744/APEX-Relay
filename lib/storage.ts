@@ -14,6 +14,7 @@ import {
   isVerified,
 } from "./publication";
 import { expire, type Order } from "./commerce";
+import { publicReviews, reviewSummary, type Review } from "./reviews";
 const dir = path.resolve(process.env.APEX_DATA_DIR || "data");
 type Ticket = {
   id: string;
@@ -30,6 +31,7 @@ export type State = {
   products: Product[];
   slides: Slide[];
   orders: Order[];
+  reviews?: Review[];
   tickets: Ticket[];
   policies: Record<string, string>;
   business?: PublicContact;
@@ -43,6 +45,7 @@ function baseState(): State {
     products: seed(),
     slides,
     orders: [],
+    reviews: [],
     tickets: [],
     policies: {},
     audit: [],
@@ -209,7 +212,19 @@ export function storefrontProducts(s: State, source: CatalogSource) {
 export async function snapshot() {
   const source = await catalogSource();
   return transact((s) => {
-    const products = storefrontProducts(s, source);
+    const reviews =
+      source.mode === "unavailable"
+        ? {}
+        : publicReviews(
+            s,
+            source.mode === "ecom" ? source.data.storeId : undefined,
+          );
+    const products = storefrontProducts(s, source).map((product) => {
+      const list = reviews[product.slug];
+      if (!list?.length) return product;
+      const { count, average } = reviewSummary(list);
+      return { ...product, rating: { count, average } };
+    });
     const revision =
       source.mode === "ecom"
         ? hash(
@@ -222,6 +237,7 @@ export async function snapshot() {
     return {
       catalogSource: source.mode,
       revision,
+      reviews,
       products,
       slides: s.slides,
       policies: s.policies,

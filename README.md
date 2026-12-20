@@ -123,11 +123,23 @@ npm run build
 npm run check:seo
 npm run check:indexing
 npm run integration
+npm run integration:ecom
+npm run integration:reviews
 npm run e2e
 npm run feed
 ```
 
 The included SEO crawl report covers the packaged baseline. Integration tests use temporary order storage. The Stripe tests use signed local events and stubbed network calls. A live processor payment has not been performed.
+
+## Reviews and product research
+
+Customers can review a product from a paid, delivered order in **Track order** or from the product page on the browser used for checkout. A receipt link lets a buyer open the eligible order on another device during the existing access window. Each purchase allows one review per model. Offline and test orders do not qualify. The store keeps review records in its usual transactional state.
+
+In **Store desk → Reviews**, check for personal information, spam, abuse and irrelevant material. Treat positive and negative ratings equally. A published review contributes to the visible average and structured data. The storefront checks the original purchase again before displaying the review. Refunds and returns can remove eligibility.
+
+Google Product Ratings uses a separate XML source. Leave it disabled until the store and products are verified and the account meets [Google's requirements](https://support.google.com/merchants/answer/14620705). To use scheduled HTTPS fetches, set `APEX_REVIEW_FEED_ENABLED=true` and a dedicated random `APEX_REVIEW_FEED_PASSWORD` of at least 32 characters in the server environment. Use the username `apex-relay` and that password for `/feeds/google/product-reviews.xml`. Keep the password out of URLs. An empty or disabled export returns HTTP 404. No reviews are automatically submitted to Google.
+
+**Store desk → Product research** lets catalog staff and administrators shortlist helmet models from Cycle Gear and RevZilla and export a sourcing worksheet. Retailer prices are observations. Confirm supplier terms, variants, identifiers, image rights, stock and retail prices before creating listings. This research list does not change ECOM or the public catalog.
 
 ## Automatic deployment
 

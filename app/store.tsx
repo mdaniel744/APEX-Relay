@@ -24,7 +24,7 @@ import {
   activePrice,
   stock,
   money,
-  search,
+  searchOffer,
   Product,
   Slide,
   group,
@@ -36,8 +36,12 @@ import type { PublicContact } from "../lib/business";
 import { MessagesSquare } from "lucide-react";
 import { Highlights } from "./highlights";
 import { useStore } from "./bag";
+import { remaining } from "../lib/cart";
 import { matchingBrands } from "../lib/brands";
 import { FeaturedBrands } from "./brand-guide";
+import { HelmetFinder, hasHelmets } from "./helmet-finder";
+import { Rating } from "./reviews";
+import { sizeLabel } from "../lib/size-options";
 const categories: [string, string][] = [
   ["Helmets", "helmets"],
   ["Racing suits", "driver-gear/suits"],
@@ -163,7 +167,7 @@ export function Header({ route }: { route: string }) {
     q.trim().length >= 2 ? matchingBrands(q).slice(0, 3) : [];
   const products = useDisplayOrder(all);
   const matches = q.trim()
-    ? products.filter((p) => search(p, q)).slice(0, 5)
+    ? products.flatMap((p) => searchOffer(p, q) ?? []).slice(0, 5)
     : [];
   const count = cart.reduce((a, l) => a + l.qty, 0);
   return (
@@ -225,7 +229,25 @@ export function Header({ route }: { route: string }) {
               <X size={16} />
             </button>
           )}
-          {q && focus && (
+          {focus && !q.trim() && all.length > 0 && (
+            <div className="suggest quick-search">
+              <b>Shop by category</b>
+              {categories
+                .filter(([, route]) => all.some((p) => group(p, route)))
+                .map(([name, route]) => (
+                  <a key={route} href={"/" + route}>
+                    {name}
+                    <ChevronRight size={16} />
+                  </a>
+                ))}
+              {hasHelmets(all) && (
+                <a href="/#helmet-finder">
+                  <Ruler size={17} /> Helmet finder
+                </a>
+              )}
+            </div>
+          )}
+          {q.trim() && focus && (
             <div className="suggest">
               {matches.map((p) => (
                 <a key={p.slug} href={pathFor(p, p.selectedSku)}>
@@ -240,6 +262,9 @@ export function Header({ route }: { route: string }) {
                       .startsWith(p.brand.toLowerCase() + " ")
                       ? p.name
                       : p.brand + " " + p.name}
+                    <small className="search-stock">
+                      {stock(p, all) > 0 ? "In stock" : "Sold out"}
+                    </small>
                   </span>
                   <b>
                     {offerRange(p) && "From "}
@@ -300,10 +325,19 @@ export function Card({
   p: Product;
   compare?: boolean;
 }) {
-  const { all, add, pick, compare: picks } = useStore(),
+  const { all, add, pick, compare: picks, cart, open, ready } = useStore(),
     available = stock(p, all) > 0,
+    single = p.variants.length === 1 && !p.components && available,
+    atLimit = single && remaining(cart, p.variants[0]) === 0,
     sale = (p.was || 0) > activePrice(p),
     content = productContent(p);
+  const availableSizes = Array.from(
+    new Set(
+      p.variants
+        .filter((v) => v.stock > 0 && v.size !== "One")
+        .map((v) => sizeLabel(p, v.size)),
+    ),
+  );
   return (
     <article className="productcard">
       <a href={pathFor(p, p.selectedSku)} title={content.title}>
@@ -320,6 +354,7 @@ export function Card({
         </div>
         <small>{p.brand}</small>
         <h3>{p.name}</h3>
+        <Rating rating={p.rating} />
         {(p.color || p.fit) && (
           <div className="muted">
             {[p.color, p.fit].filter(Boolean).join(" · ")}
@@ -329,6 +364,15 @@ export function Card({
           {offerRange(p) && "From "}
           {money(activePrice(p))} {sale && <del>{money(p.was!)}</del>}
         </div>
+        {available && !p.components && (
+          <div className="card-availability">
+            {availableSizes.length > 1
+              ? availableSizes.length + " sizes in stock"
+              : availableSizes.length
+                ? "In stock · " + availableSizes[0]
+                : "In stock"}
+          </div>
+        )}
       </a>
       <div className={"row spread cardfoot" + (compare ? "" : " direct")}>
         {compare && (
@@ -340,12 +384,15 @@ export function Card({
             {picks.includes(p.slug) ? "Added" : "Compare"}
           </button>
         )}
-        {p.variants.length === 1 && !p.components && available ? (
+        {single ? (
           <button
             className="strong"
-            onClick={() => add([{ id: p.variants[0].id, qty: 1 }])}
+            disabled={!ready}
+            onClick={
+              atLimit ? open : () => add([{ id: p.variants[0].id, qty: 1 }])
+            }
           >
-            Add to cart
+            {atLimit ? "View cart" : "Add to cart"}
           </button>
         ) : (
           <a href={pathFor(p, p.selectedSku)}>
@@ -564,6 +611,7 @@ export function Home({
           <FeaturedBrands />
         </div>
       </div>
+      <HelmetFinder products={all} />
       <section className="wrap section homeShowcase">
         <div className="row spread blockTitle">
           <h2>Track essentials</h2>
@@ -699,7 +747,7 @@ export function Footer({ details }: { details: PublicContact }) {
         {Object.entries({
           Equipment: {
             "All equipment": "shop",
-            "Helmet finder": "helmets",
+            "Helmet finder": hasHelmets(all) ? "#helmet-finder" : "helmets",
             "Build a radio kit": "communications/kit-builder",
             Brands: "brands",
             "Custom orders": "special-orders",

@@ -125,6 +125,7 @@ export default async function Page({ params, searchParams }: Props) {
   const base = origin((await headers()).get("host"));
   const {
     products: records,
+    reviews,
     catalogSource,
     revision,
     slides,
@@ -168,7 +169,7 @@ export default async function Page({ params, searchParams }: Props) {
     notFound();
   const brand = brandFor(k);
   const schema = p
-    ? [productSchema(p, products, base), breadcrumbSchema(base, k, p)]
+    ? [productSchema(p, products, base, reviews[p.slug]), breadcrumbSchema(base, k, p)]
     : brand
       ? [
           {
@@ -200,13 +201,14 @@ export default async function Page({ params, searchParams }: Props) {
       !products.length &&
       (k === "shop" ||
         (catalogSource === "unavailable" &&
-          (listPath(k) || k.startsWith("products/"))))
+          (k === "checkout" || listPath(k) || k.startsWith("products/"))))
     )
       return <CatalogNotice unavailable={catalogSource === "unavailable"} />;
     if (p)
       return (
         <Detail
           p={p}
+          reviews={reviews[p.slug] ?? []}
           id={
             query.variant ||
             p.selectedSku ||

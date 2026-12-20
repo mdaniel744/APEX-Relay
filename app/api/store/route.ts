@@ -33,6 +33,12 @@ import {
 import { cancel, move, quote, states, type Order } from "../../../lib/commerce";
 import { feed, problems } from "../../../lib/merchant";
 import { Product, byId } from "../../../lib/catalog";
+import {
+  moderateReview,
+  reviewOptions,
+  submitReview,
+} from "../../../lib/reviews";
+import candidates from "../../../lib/helmet-candidates.json";
 const address = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.email().max(180),
@@ -188,7 +194,12 @@ export async function POST(req: NextRequest) {
       return send(
         await transact(
           (s) => ({
-            orders: s.orders.filter((o) => o.owner === owner).map(view),
+            orders: s.orders
+              .filter((o) => o.owner === owner)
+              .map((o) => ({
+                ...view(o),
+                reviewOptions: reviewOptions(s, o),
+              })),
             tickets: s.tickets
               .filter((t) => t.owner === owner)
               .map((t) => ({ id: t.id, topic: t.topic, state: t.state })),
@@ -196,28 +207,35 @@ export async function POST(req: NextRequest) {
           false,
         ),
       );
-    if (a === "lookup" || a === "cancel" || a === "resume") {
-      const found = await transact((s) => {
-        const o = s.orders.find((o) => o.id === body.id);
-        if (
-          !o ||
-          (o.owner !== owner &&
-            !(
-              Date.now() - o.created < 2592000000 &&
-              same(safeName(body.token), access(o))
-            ))
-        )
-          throw Error(
-            "Order unavailable. Open the private order link from your receipt.",
-          );
-        if (a === "cancel") {
-          delete s.backup;
-          cancel(s.products, o);
-          audit(s, "Canceled " + o.id);
-          notice(s, o.address.email, "Cancellation " + o.id);
-        }
-        return o;
-      }, a === "cancel");
+    if (a === "lookup" || a === "cancel" || a === "resume" || a === "review") {
+      const { order: found, options } = await transact(
+        (s) => {
+          const o = s.orders.find((o) => o.id === body.id);
+          if (
+            !o ||
+            (o.owner !== owner &&
+              !(
+                Date.now() - o.created < 2592000000 &&
+                same(safeName(body.token), access(o))
+              ))
+          )
+            throw Error(
+              "Order unavailable. Open the private order link from your receipt.",
+            );
+          if (a === "cancel") {
+            delete s.backup;
+            cancel(s.products, o);
+            audit(s, "Canceled " + o.id);
+            notice(s, o.address.email, "Cancellation " + o.id);
+          }
+          if (a === "review") {
+            const review = submitReview(s, o, body.review);
+            audit(s, "Review received / " + review.id);
+          }
+          return { order: o, options: reviewOptions(s, o) };
+        },
+        a === "cancel" || a === "review",
+      );
       if (a === "resume") {
         if (
           found.method === "bank" ||
@@ -230,7 +248,7 @@ export async function POST(req: NextRequest) {
           throw Error("This order has no resumable online payment.");
         return send(await openCheckout(found));
       }
-      return send(view(found));
+      return send({ ...view(found), reviewOptions: options });
     }
     if (a === "ticket") {
       const t = ticket.parse(body),
@@ -392,6 +410,20 @@ export async function POST(req: NextRequest) {
         { error: "Staff access required" },
         { status: 403 },
       );
+    if (a === "moderate-review") {
+      if (role !== "admin")
+        return NextResponse.json(
+          { error: "Administrator access required." },
+          { status: 403 },
+        );
+      return send(
+        await transact((s) => {
+          const review = moderateReview(s, role, body.id, body.status);
+          audit(s, "Review " + review.status + " / " + review.id);
+          return { ok: true };
+        }),
+      );
+    }
     if (a === "ecom-sync") {
       if (role !== "admin")
         return NextResponse.json(
@@ -432,6 +464,9 @@ export async function POST(req: NextRequest) {
           return {
             role,
             liveInventory,
+            reviews: role === "admin" ? (s.reviews ?? []) : [],
+            candidates:
+              role === "admin" || role === "catalog" ? candidates : [],
             products: role !== "support" ? s.products : [],
             slides: s.slides,
             policies: s.policies,

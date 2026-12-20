@@ -1,0 +1,196 @@
+.browse-categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  margin: 14px -5px 0;
+  padding: 5px;
+}
+.browse-categories a {
+  flex: 1 0 178px;
+  max-width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  background: var(--soft);
+  border-bottom: 3px solid transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  scroll-snap-align: start;
+  scroll-margin: 5px;
+}
+.browse-categories a:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.browse-categories img {
+  object-fit: contain;
+  flex-shrink: 0;
+  width: 49px;
+  height: 49px;
+  mix-blend-mode: multiply;
+}
+.browse-categories small {
+  font-size: 12px;
+  font-weight: 450;
+  margin-top: 3px;
+}
+.browse-find {
+  display: contents;
+}
+.browse-sort {
+  display: flex;
+  gap: 12px;
+}
+.browse-sort .mobile {
+  padding: 0 14px;
+  border-radius: 4px;
+  background: var(--dark);
+  color: white;
+}
+.browse-sort .mobile:hover:not(:disabled) {
+  color: white;
+  background: var(--rust);
+}
+.browse-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.browse-price {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.browse-price input {
+  padding-inline: 8px;
+}
+.browse-price + p {
+  color: var(--rust);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.collection-filters {
+  grid-template-columns: minmax(0, 1fr);
+}
+.collection-filters > .check:has(+ .check) {
+  margin-bottom: 2px;
+}
+.collection-filters [data-facet="Size"] .facet-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 6px;
+  padding-block: 5px;
+}
+.collection-filters [data-facet="Size"] .check {
+  position: relative;
+  padding: 7px 8px;
+  gap: 5px;
+  border: 1px solid #bdc5cd;
+  border-radius: 4px;
+  font-weight: 550;
+  font-size: 13px;
+  min-height: 40px;
+}
+.collection-filters [data-facet="Size"] .check[data-long] {
+  grid-column: span 2;
+}
+.collection-filters [data-facet="Size"] input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+.collection-filters [data-facet="Size"] .check:has(:focus-visible) {
+  outline: 3px solid #248acb;
+  outline-offset: 1px;
+}
+.collection-filters [data-facet="Size"] .check:hover:has(:enabled) {
+  border-color: var(--ink);
+}
+.collection-filters [data-facet="Size"] .check:has(:checked) {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.collection-filters [data-facet="Size"] .check:has(:checked) small {
+  color: inherit;
+}
+.collection-filters [data-facet="Size"] .check:has(:disabled) {
+  background: var(--soft);
+  border-color: var(--line);
+}
+.collection-filters [data-facet="Size"] .check:has(:disabled) > span {
+  text-decoration: line-through;
+}
+@media (max-width: 980px) {
+  .browse-categories {
+    margin-right: calc(-1 * var(--pad));
+    padding-right: var(--pad);
+  }
+  .browse-categories a {
+    flex-basis: 160px;
+    gap: 7px;
+  }
+  .browse-categories img {
+    width: 40px;
+    height: 40px;
+  }
+  .collection-filters [data-facet="Size"] .check,
+  .collection-filters .check {
+    min-height: 44px;
+  }
+  .collection-apply {
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 700px) {
+  .inside .collection-toolbar.row {
+    display: contents;
+  }
+  .browse-find {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 0;
+  }
+  .browse-find .collection-query {
+    min-width: 0;
+    flex: 1;
+  }
+  .browse-find b {
+    white-space: nowrap;
+  }
+  .browse-sort {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 9px var(--pad);
+    margin: 0 calc(-1 * var(--pad)) 17px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    gap: 8px;
+  }
+  .browse-sort .mobile {
+    flex: 1;
+    white-space: nowrap;
+    padding-inline: 6px;
+  }
+  .browse-sort select {
+    width: 55%;
+    padding-inline: 8px;
+  }
+  .listing :focus-visible {
+    scroll-margin-top: 70px;
+  }
+}

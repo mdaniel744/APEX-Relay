@@ -35,6 +35,8 @@ import {
 import type { PublicContact } from "../lib/business";
 import { ContactDetails } from "./contact-details";
 import { ask, message } from "./request";
+import type { ReviewOption } from "../lib/reviews";
+import { OrderReviews } from "./reviews";
 
 type Totals = Omit<ReturnType<typeof quote>, "usage">;
 type Summary = Pick<
@@ -43,6 +45,7 @@ type Summary = Pick<
 > &
   Totals & {
     token: string;
+    reviewOptions?: ReviewOption[];
     method?: PaymentMethod;
     bank?: BankInstructions;
     processing?: boolean;
@@ -1138,6 +1141,7 @@ export function Orders({
                     {v.payment === "test" ? "· Test" : ""}
                   </small>
                   <small>{paymentName(v)}</small>
+                  {v.reviewOptions?.some(item => item.status === "available") && <small className="under">Review your gear</small>}
                 </div>
                 <b>{money(v.total)}</b>
                 <ArrowRight size={17} />
@@ -1289,6 +1293,7 @@ export function Orders({
             )}
           </div>
           {actionsError}
+          <OrderReviews key={o.id} order={o} />
           <div className="purchase-share">
             <h3>Keep this order handy</h3>
             <p>

@@ -18,8 +18,6 @@ import {
 } from "lucide-react";
 import {
   type Product,
-  type Variant,
-  type Line,
   activePrice,
   selectOffer,
   skuPrice,
@@ -35,8 +33,11 @@ import {
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
 import { delivery } from "../lib/commerce";
+import { canCheckout, lineKey, remaining } from "../lib/cart";
 import { Modal, useStore } from "./bag";
 import { Card } from "./store";
+import { CustomerReviews, Rating } from "./reviews";
+import type { PublicReview } from "../lib/reviews";
 
 function sizeLabel(p: Product, size: string) {
   if (size === "One") return "One size";
@@ -93,16 +94,6 @@ function fittingNote(p: Product) {
   if (p.cat.endsWith("/base-layers"))
     return "Measure your chest and sleeve length, then compare the size chart with your usual driving layers.";
   return "Compare your chest, waist, torso and inseam with the manufacturer’s chart for this suit. Check sleeve and leg length in your usual riding or driving position.";
-}
-
-// A SKU can be in the cart on its own and inside a set at the same time.
-function remaining(cart: Line[], v: Variant) {
-  const used = cart.reduce(
-    (n, line) =>
-      line.id === v.id || line.parts?.includes(v.id) ? n + line.qty : n,
-    0,
-  );
-  return Math.max(0, Math.min(v.stock, 20) - used);
 }
 
 export function Chart({ p }: { p: Product }) {
@@ -435,8 +426,8 @@ function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
   );
 }
 
-export function Detail({ p:model, id }: { p: Product; id: string }) {
-  const { add, all, pick, compare, cart, ready } = useStore();
+export function Detail({ p:model, id, reviews }: { p: Product; id: string; reviews:PublicReview[] }) {
+  const { add, all, pick, compare, cart, ready, open } = useStore();
   const [sel, choose] = useState(id);
   const [chart, setChart] = useState<Product | null>(null);
   const [requested, count] = useState(1);
@@ -461,6 +452,10 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
   );
   const qty = Math.min(requested, Math.max(1, available));
   const allowed = ready && inStock && fullSet && available >= qty;
+  const atLimit = ready && inStock && fullSet && available === 0;
+  const selection = { id: v.id, qty, ...(p.components ? { parts } : {}) };
+  const inCart =
+    atLimit && cart.find((line) => lineKey(line) === lineKey(selection));
   const hasVisor =
     !p.sourceModel &&
     !!p.fit &&
@@ -531,8 +526,7 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
   }
 
   function purchase(now: boolean) {
-    if (allowed)
-      add([{ id: v.id, qty, ...(p.components ? { parts } : {}) }], now);
+    if (allowed) add([selection], now);
   }
 
   return (
@@ -548,6 +542,9 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
               <a href={"/" + p.cat}>{leaves[p.cat]}</a>
             </div>
             <h1 id="product-name">{content.title}</h1>
+            <a className="review-jump" href="#reviews">
+              {p.rating ? <Rating rating={p.rating}/> : "Be the first to review"}
+            </a>
             <div className="pdp-identity row wrapitems">
               {p.color && <span>{p.color}</span>}
               {p.sourceModel && p.variants.length === 1 && v.size !== "One" && (
@@ -700,7 +697,7 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
                 >
                   <Minus />
                 </button>
-                <output aria-label="Quantity">{qty}</output>
+                <output aria-label="Quantity">{inCart ? inCart.qty : qty}</output>
                 <button
                   aria-label="Increase"
                   disabled={!inStock || !fullSet || qty >= available}
@@ -711,31 +708,40 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
               </div>
               <button
                 className="primary"
-                disabled={!allowed}
-                onClick={() => purchase(false)}
+                disabled={!allowed && !atLimit}
+                onClick={atLimit ? open : () => purchase(false)}
               >
                 <ShoppingCart size={18} />
-                {!inStock
-                  ? "Out of stock"
-                  : !fullSet
-                    ? "Choose sizes"
-                    : "Add to cart"}
+                {atLimit
+                  ? "View cart"
+                  : !inStock
+                    ? "Out of stock"
+                    : !fullSet
+                      ? "Choose sizes"
+                      : "Add to cart"}
               </button>
-              <button
-                className="secondary pdp-buy-now"
-                disabled={!allowed}
-                onClick={() => purchase(true)}
-              >
-                Buy now
-              </button>
+              {atLimit ? (
+                inCart && canCheckout(cart, all) && (
+                  <a className="secondary pdp-buy-now" href="/checkout">
+                    Checkout
+                  </a>
+                )
+              ) : (
+                <button
+                  className="secondary pdp-buy-now"
+                  disabled={!allowed}
+                  onClick={() => purchase(true)}
+                >
+                  Buy now
+                </button>
+              )}
             </div>
             <div aria-live="polite" className="pdp-status">
-              {inStock && !available ? (
+              {atLimit ? (
                 <p>
-                  Cart limit reached for this selection.{" "}
-                  <a href="/cart" className="under">
-                    View cart
-                  </a>
+                  {inCart
+                    ? `Already in your cart (quantity ${inCart.qty}).`
+                    : "Another item in your cart uses the remaining stock for this selection."}
                 </p>
               ) : qty > 1 ? (
                 <p>
@@ -876,6 +882,7 @@ export function Detail({ p:model, id }: { p: Product; id: string }) {
           </a>
         </div>
       </section>
+      <CustomerReviews slug={p.slug} reviews={reviews}/>
       {chart && (
         <Modal
           title={
@@ -999,7 +1006,7 @@ export function Kit() {
               {[1, 2, 3, 4].map((x) => (
                 <option
                   key={x}
-                  disabled={x > remaining(cart, crew.variants[0])}
+                  disabled={x > remaining(cart, variant(crew))}
                 >
                   {x}
                 </option>

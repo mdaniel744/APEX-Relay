@@ -766,3 +766,45 @@ a.deptTitle {
     display: initial;
   }
 }
+.search .quick-search {
+  padding: 16px 18px 10px;
+}
+.search .quick-search > b {
+  font-size: 13px;
+  color: var(--muted);
+}
+.search .quick-search a {
+  display: flex;
+  justify-content: space-between;
+  min-height: 42px;
+}
+.search .quick-search a:last-child {
+  border: 0;
+}
+.search .quick-search a[href="/#helmet-finder"] {
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--rust);
+  font-weight: 650;
+}
+.search-stock {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.productcard .card-availability {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #19634e;
+}
+.card-availability::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}

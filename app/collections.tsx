@@ -15,8 +15,9 @@ import { BrandMark } from "./brand-guide";
 import { matchingBrands, brandFor } from "../lib/brands";
 import {
   type Product,
+  type Variant,
   leaves,
-  search,
+  searchOffer,
   group,
   nav,
   stock,
@@ -25,9 +26,10 @@ import {
   money,
   pathFor,
   offerImage,
-  matchingOffer,
+  bestOffer,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
+import { sizeLabel, sortSizes } from "../lib/size-options";
 import {
   collectionContent,
   collectionGuide,
@@ -49,6 +51,8 @@ const params = new Set<string>([
   ...facets,
   "page",
   "available",
+  "onSale",
+  "min",
   "max",
   "order",
   "q",
@@ -56,23 +60,44 @@ const params = new Set<string>([
 const labelFor = (key: Facet) => (key === "tag" ? "Product tags" : key);
 const normalize = (value: string) =>
   value.trim().toLowerCase().replace(/\s+/g, " ");
-const sizes = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"];
 const collator = new Intl.Collator("en-US", {
   numeric: true,
   sensitivity: "base",
 });
-function sortOptions(key: Facet, a: string, b: string) {
-  if (key === "Size" && (sizes.includes(a) || sizes.includes(b))) {
-    return (
-      (sizes.includes(a) ? sizes.indexOf(a) : sizes.length) -
-      (sizes.includes(b) ? sizes.indexOf(b) : sizes.length)
-    );
-  }
-  return collator.compare(a, b);
+function colors(p: Product, v: Variant) {
+  return (v.listing?.color ?? p.color).split(" / ").filter(Boolean);
 }
-function sizeLabel(p: Product, size: string) {
-  if (p.system === "cm") return size + " cm";
-  return ["EU", "US"].includes(p.system) ? p.system + " " + size : size;
+function cents(value?: string) {
+  return value?.trim() && Number.isFinite(Number(value))
+    ? Math.max(0, Math.round(Number(value) * 100))
+    : undefined;
+}
+
+function categoryLinks(route: string, all: Product[], collection: Product[]) {
+  const helmet = route.startsWith("helmets") || route === "motorcycle/helmets";
+  const brand = route.startsWith("brands/");
+  const keys =
+    route === "shop"
+      ? Object.keys(nav)
+      : Object.keys(leaves).filter(
+          (key) =>
+            key !== route &&
+            (brand ||
+              key.startsWith(route + "/") ||
+              (route === "karting" && key === "helmets/karting") ||
+              (helmet &&
+                (key.startsWith("helmets/") || key === "motorcycle/helmets"))),
+        );
+  return keys.flatMap((key) => {
+    const products = (brand ? collection : all).filter((p) => group(p, key));
+    if (!products.length) return [];
+    const sample = products.find((p) => stock(p, all) > 0) ?? products[0];
+    const label = titleFor(key);
+    const href = brand
+      ? "/" + route + "?Category=" + encodeURIComponent(label)
+      : "/" + key;
+    return [{ label, href, image: offerImage(sample), count: products.length }];
+  });
 }
 
 export function Crumbs({ route, p }: { route: string; p?: Product }) {
@@ -114,14 +139,25 @@ export function Listing({
   const { all } = useStore();
   const [filters, set] = useState<Params>(initial);
   const [drawer, open] = useState(false);
-  const [tagQuery, setTagQuery] = useState("");
+  const [optionSearch, setOptionSearch] = useState<
+    Partial<Record<Facet, string>>
+  >({});
   const { title, description } = collectionContent(route, all);
-  const [guideLabel, guideUrl] = collectionGuide(route, all);
+  const [guideLabel, guideUrl] = collectionGuide(
+    route === "motorcycle/helmets" ? "helmets" : route,
+    all,
+  );
   const links = relatedCollections(route, all);
   const collection = useMemo(
     () => all.filter((p) => group(p, route)),
     [all, route],
   );
+  const categories = useMemo(
+    () => categoryLinks(route, all, collection),
+    [route, all, collection],
+  );
+  const hasRatings = collection.some((p) => p.rating?.count);
+  const hasSale = route !== "sale" && collection.some((p) => group(p, "sale"));
   const tags = useMemo(
     () => new Map(collection.map((p) => [p.slug, productContent(p).tags])),
     [collection],
@@ -148,8 +184,12 @@ export function Listing({
   const update = (key: string, value: string) =>
     change({ ...filters, [key]: value });
   function clear() {
-    setTagQuery("");
+    setOptionSearch({});
     change({ order: filters.order || "" });
+  }
+  function clearFilters() {
+    setOptionSearch({});
+    change({ order: filters.order || "", q: filters.q || "" });
   }
   const selected = (key: Facet) =>
     (filters[key] || "")
@@ -166,73 +206,82 @@ export function Listing({
         .join("|"),
     );
   const inStock = filters.available === "1" || filters.available === "true";
-  const max =
-    filters.max && Number.isFinite(Number(filters.max))
-      ? Math.max(0, Math.round(Number(filters.max) * 100))
-      : undefined;
+  const onSale = filters.onSale === "1";
+  const min = cents(filters.min);
+  const max = cents(filters.max);
   const q = filters.q?.trim() || "";
-  const matching = collection.filter((p) => !q || search(p, q));
+  const matching = q
+    ? collection.flatMap((p) => searchOffer(p, q) ?? [])
+    : collection;
   const get: Record<Facet, (p: Product) => string[]> = {
     Category: (p) => [leaves[p.cat]],
     Brand: (p) => [p.brand],
     Size: (p) =>
       p.variants
-        .filter((v) => v.size !== "One" && (!inStock || v.stock > 0))
+        .filter((v) => v.size !== "One")
         .map((v) => sizeLabel(p, v.size)),
-    Color: (p) => [
-      ...new Set(
-        p.variants.flatMap((v) =>
-          (v.listing?.color ?? p.color).split(" / ").filter(Boolean),
-        ),
-      ),
-    ],
+    Color: (p) => p.variants.flatMap((v) => colors(p, v)),
     Interface: (p) => p.fit.split("+").filter(Boolean),
     tag: (p) => tags.get(p.slug) || [],
   };
   const selectedFilters = facets.flatMap((key) =>
     selected(key).map((value) => ({ key, value })),
   );
-  const activeFacets = facets.filter((key) => selected(key).length > 0);
-  const pool = matching
-    .flatMap((p) => {
-      const offer = matchingOffer(
-        p,
-        (v) =>
-          (route !== "sale" || !!v.was) &&
-          (!inStock || v.stock > 0) &&
-          (max === undefined || v.price! <= max),
+  const activeFacets = facets.filter(
+    (key) => key !== "Size" && key !== "Color" && selected(key).length,
+  );
+  const matchSize = !!selected("Size").length;
+  const matchColor = !!selected("Color").length;
+  // Prices, stock, size and color must all match on the same SKU. Use the
+  // same variants for each facet count, ignoring only that facet's selection.
+  const pool = matching.flatMap((p) => {
+    if (inStock && stock(p, all) <= 0) return [];
+    const variants = p.variants.filter((v) => {
+      const price = v.price ?? activePrice(p);
+      const was = v.listing ? v.was : p.was;
+      return (
+        (!inStock || v.stock > 0) &&
+        (!(onSale || route === "sale") || (was ?? 0) > price) &&
+        (min === undefined || price >= min) &&
+        (max === undefined || price <= max)
       );
-      return offer ? [offer] : [];
-    })
-    .filter(
-      (p) =>
-        (!inStock || stock(p, all) > 0) &&
-        (max === undefined || activePrice(p) <= max),
-    );
-  const matches = (p: Product, skip?: Facet) =>
-    activeFacets.every((key) => {
-      if (key === skip || get[key](p).some((value) => checked(key, value)))
-        return true;
-      // Keep previously bookmarked, unitless size filters working.
-      if (key === "Size")
-        return p.variants.some(
-          (v) => (!inStock || v.stock) && checked(key, v.size),
-        );
-      return key === "Interface" && checked(key, p.fit);
     });
-  const filtered = pool.flatMap((p) => {
-    const offer = matchingOffer(
-      p,
+    return variants.length ? [{ p, variants }] : [];
+  });
+  function matchingVariants(
+    { p, variants }: (typeof pool)[number],
+    skip?: Facet,
+  ) {
+    if (
+      !activeFacets.every(
+        (key) =>
+          key === skip ||
+          get[key](p).some((value) => checked(key, value)) ||
+          (key === "Interface" && checked(key, p.fit)),
+      )
+    )
+      return [];
+    return variants.filter(
       (v) =>
-        (!selected("Size").length ||
+        // Keep previously bookmarked, unitless size filters working.
+        (!matchSize ||
+          skip === "Size" ||
           checked("Size", v.size) ||
           checked("Size", sizeLabel(p, v.size))) &&
-        (!selected("Color").length ||
-          (v.listing?.color ?? p.color)
-            .split(" / ")
-            .some((c) => checked("Color", c))),
+        (!matchColor ||
+          skip === "Color" ||
+          colors(p, v).some((c) => checked("Color", c))),
     );
-    return offer && matches(offer) ? [offer] : [];
+  }
+  const filtered = pool.flatMap((item) => {
+    const variants = matchingVariants(item);
+    if (!variants.length) return [];
+    const { p } = item;
+    if (!p.selectedSku && !matchSize) return [p];
+    const offer = bestOffer(p, variants);
+    return !offer.selectedSku && variants.length === 1
+      ? [{ ...offer, selectedSku: variants[0].id }]
+      : [offer];
   });
   if (filters.order === "low" || filters.order === "high")
     filtered.sort(
@@ -241,6 +290,16 @@ export function Listing({
     );
   if (filters.order === "az")
     filtered.sort((a, b) => collator.compare(a.name, b.name));
+  if (filters.order === "stock")
+    filtered.sort(
+      (a, b) => Number(stock(b, all) > 0) - Number(stock(a, all) > 0),
+    );
+  if (hasRatings && filters.order === "rating")
+    filtered.sort(
+      (a, b) =>
+        (b.rating?.average || 0) - (a.rating?.average || 0) ||
+        (b.rating?.count || 0) - (a.rating?.count || 0),
+    );
   const pages = Math.ceil(filtered.length / PAGE_SIZE);
   const page = Math.min(
     pages || 1,
@@ -250,7 +309,11 @@ export function Listing({
   const count =
     filtered.length + (filtered.length === 1 ? " product" : " products");
   const filterCount =
-    selectedFilters.length + Number(inStock) + Number(max !== undefined);
+    selectedFilters.length +
+    Number(inStock) +
+    Number(onSale) +
+    Number(min !== undefined) +
+    Number(max !== undefined);
   const controls = (
     <div className="controls collection-filters">
       <div className="row spread">
@@ -269,42 +332,101 @@ export function Listing({
         />
         In stock only
       </label>
+      {(hasSale || onSale) && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={onSale}
+            onChange={(e) => update("onSale", e.target.checked ? "1" : "")}
+          />
+          On sale
+        </label>
+      )}
+      <details open={min !== undefined || max !== undefined}>
+        <summary>
+          Price (USD) <ChevronDown size={15} />
+        </summary>
+        <div className="browse-price">
+          <label>
+            Minimum
+            <input
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              placeholder="$0"
+              value={filters.min || ""}
+              aria-label="Minimum price ($)"
+              onChange={(e) => update("min", e.target.value)}
+            />
+          </label>
+          <label>
+            Maximum
+            <input
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              placeholder="Any"
+              value={filters.max || ""}
+              aria-label="Maximum price ($)"
+              onChange={(e) => update("max", e.target.value)}
+            />
+          </label>
+        </div>
+        {min !== undefined && max !== undefined && min > max && (
+          <p role="alert">Minimum price must be at or below the maximum.</p>
+        )}
+      </details>
       {facets.map((key) => {
         const options = [...new Set(matching.flatMap(get[key]))]
           .filter(Boolean)
-          .sort((a, b) => sortOptions(key, a, b));
+          .sort(key === "Size" ? sortSizes : collator.compare);
         const picked = selected(key);
-        if (options.length < 2 && !picked.length) return null;
+        if (
+          !picked.length &&
+          (!options.length || (options.length === 1 && key !== "Size"))
+        )
+          return null;
         const totals = new Map<string, number>();
-        for (const product of pool) {
-          if (!matches(product, key)) continue;
-          for (const value of new Set(get[key](product)))
+        for (const item of pool) {
+          const variants = matchingVariants(item, key);
+          if (!variants.length) continue;
+          for (const value of new Set(get[key]({ ...item.p, variants })))
             totals.set(value, (totals.get(value) || 0) + 1);
         }
-        const searchTags = key === "tag" && options.length > 12;
-        const shown =
-          searchTags && tagQuery
-            ? options.filter((v) => normalize(v).includes(normalize(tagQuery)))
-            : options;
+        const query = optionSearch[key] || "";
+        const prompt =
+          key === "tag" ? "Find a product tag" : "Find a " + key.toLowerCase();
+        const shown = query
+          ? options.filter((v) => normalize(v).includes(normalize(query)))
+          : options;
         return (
           <details
             key={key}
             data-facet={key}
-            open={key === "Category" || key === "Size" || !!picked.length}
+            open={
+              key === "Size" ||
+              ((key === "Category" || key === "Brand") &&
+                options.length <= 8) ||
+              !!picked.length
+            }
           >
             <summary>
               {labelFor(key)}
               {picked.length ? " (" + picked.length + ")" : ""}
               <ChevronDown size={15} />
             </summary>
-            {searchTags && (
+            {(options.length > 10 || !!query) && (
               <input
                 className="tag-search"
                 type="search"
-                aria-label="Find a product tag"
-                placeholder="Find a tag"
-                value={tagQuery}
-                onChange={(e) => setTagQuery(e.target.value)}
+                aria-label={prompt}
+                placeholder={prompt}
+                value={query}
+                onChange={(e) =>
+                  setOptionSearch({ ...optionSearch, [key]: e.target.value })
+                }
               />
             )}
             <div className="facet-values">
@@ -312,7 +434,11 @@ export function Listing({
                 const n = totals.get(value) || 0;
                 const selectedValue = checked(key, value);
                 return (
-                  <label className="check" key={value}>
+                  <label
+                    className="check"
+                    key={value}
+                    data-long={value.length > 8 || undefined}
+                  >
                     <input
                       type="checkbox"
                       checked={selectedValue}
@@ -324,15 +450,17 @@ export function Listing({
                       }
                     />
                     <span>{value}</span>
-                    <small aria-hidden="true">{n}</small>
+                    <small>
+                      {n}
+                      <span className="browse-sr">
+                        {" "}
+                        {n === 1 ? "product" : "products"}
+                      </span>
+                    </small>
                   </label>
                 );
               })}
-              {!shown.length && (
-                <small>
-                  {searchTags ? "No matching tags" : "No matching options"}
-                </small>
-              )}
+              {!shown.length && <small>No matching options</small>}
               {picked
                 .filter(
                   (value) =>
@@ -352,28 +480,9 @@ export function Listing({
           </details>
         );
       })}
-      <label>
-        Maximum price ($)
-        <input
-          value={filters.max || ""}
-          type="number"
-          inputMode="decimal"
-          min="0"
-          step="0.01"
-          onChange={(e) => update("max", e.target.value)}
-          placeholder="Any price"
-        />
-      </label>
     </div>
   );
 
-  const sub = Object.keys(leaves).filter(
-    (key) =>
-      (key.startsWith(route + "/") ||
-        (route === "karting" && key === "helmets/karting") ||
-        route.startsWith("brands/")) &&
-      collection.some((p) => p.cat === key),
-  );
   const brand = brandFor(route);
   const heading = route === "search" && q ? "Results for “" + q + "”" : title;
   const guides = route === "search" && q.length >= 2 ? matchingBrands(q) : [];
@@ -399,7 +508,7 @@ export function Listing({
             <a className="primary" href="/communications/kit-builder">
               Build a radio kit <ArrowRight />
             </a>
-          ) : route.startsWith("motorcycle") ? (
+          ) : route === "motorcycle" || route === "motorcycle/suits" ? (
             <a className="arrow" href="/motorcycle/custom">
               Made to measure <ArrowRight size={17} />
             </a>
@@ -410,53 +519,70 @@ export function Listing({
           )}
         </div>
         {route !== "search" && <p>{description}</p>}
-        {!!sub.length && (
-          <nav className="pills" aria-label="Related categories">
-            {sub.map((key) => (
-              <a key={key} href={"/" + key}>
-                {leaves[key]}
+        {!!categories.length && (
+          <nav
+            className="browse-categories"
+            aria-label={
+              route === "shop" ? "Shop by department" : "Related categories"
+            }
+          >
+            {categories.map(({ href, label, image, count }) => (
+              <a key={href} href={href}>
+                <img alt="" src={image} width="56" height="56" loading="lazy" />
+                <span>
+                  {label}
+                  <small>
+                    {count} {count === 1 ? "product" : "products"}
+                  </small>
+                </span>
               </a>
             ))}
           </nav>
         )}
       </section>
       <div className="toolbar row spread collection-toolbar">
-        <label className="collection-query">
-          <Search size={17} aria-hidden="true" />
-          <input
-            aria-label="Search this collection"
-            placeholder={
-              route === "search" || route === "shop"
-                ? "Search all equipment"
-                : "Search this collection"
-            }
-            type="search"
-            maxLength={100}
-            value={filters.q || ""}
-            onChange={(e) => update("q", e.target.value)}
-          />
-        </label>
-        <button
-          className="mobile"
-          onClick={() => open(true)}
-          aria-haspopup="dialog"
-        >
-          <SlidersHorizontal size={17} /> Filters
-          {filterCount ? " (" + filterCount + ")" : ""}
-        </button>
-        <b aria-live="polite" aria-atomic="true">
-          {count}
-        </b>
-        <select
-          aria-label="Sort products"
-          value={filters.order || ""}
-          onChange={(e) => update("order", e.target.value)}
-        >
-          <option value="">Featured</option>
-          <option value="low">Price, low to high</option>
-          <option value="high">Price, high to low</option>
-          <option value="az">Name, A to Z</option>
-        </select>
+        <div className="browse-find">
+          <label className="collection-query">
+            <Search size={17} aria-hidden="true" />
+            <input
+              aria-label="Search this collection"
+              placeholder={
+                route === "search" || route === "shop"
+                  ? "Search all equipment"
+                  : "Search this collection"
+              }
+              type="search"
+              maxLength={100}
+              value={filters.q || ""}
+              onChange={(e) => update("q", e.target.value)}
+            />
+          </label>
+          <b aria-live="polite" aria-atomic="true">
+            {count}
+          </b>
+        </div>
+        <div className="browse-sort">
+          <button
+            className="mobile"
+            onClick={() => open(true)}
+            aria-haspopup="dialog"
+          >
+            <SlidersHorizontal size={17} /> Filters
+            {filterCount ? " (" + filterCount + ")" : ""}
+          </button>
+          <select
+            aria-label="Sort products"
+            value={filters.order || ""}
+            onChange={(e) => update("order", e.target.value)}
+          >
+            <option value="">Featured</option>
+            {hasRatings && <option value="rating">Highest rated</option>}
+            <option value="stock">In stock first</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+            <option value="az">Name, A to Z</option>
+          </select>
+        </div>
       </div>
       <div className="listing">
         <aside aria-label="Filter products">{controls}</aside>
@@ -490,6 +616,19 @@ export function Listing({
                   In stock only <X size={13} />
                 </button>
               )}
+              {onSale && (
+                <button
+                  onClick={() => update("onSale", "")}
+                  data-filter="onSale"
+                >
+                  On sale <X size={13} />
+                </button>
+              )}
+              {min !== undefined && (
+                <button onClick={() => update("min", "")} data-filter="min">
+                  From {money(min)} <X size={13} />
+                </button>
+              )}
               {max !== undefined && (
                 <button onClick={() => update("max", "")} data-filter="max">
                   Up to {money(max)} <X size={13} />
@@ -511,11 +650,26 @@ export function Listing({
           ) : (
             <div className="empty">
               <h3>No matching gear</h3>
-              <p>Try another size, fewer filters or a shorter model number.</p>
-              <button className="under" onClick={clear}>
-                Clear filters
-              </button>
-              {" · "}
+              <p>
+                {matching.length
+                  ? "Try another size or remove a filter."
+                  : "Try a shorter model name or check your spelling."}
+              </p>
+              {(!!q || !!filterCount) && (
+                <>
+                  <button
+                    className="under"
+                    onClick={matching.length ? clearFilters : clear}
+                  >
+                    {matching.length
+                      ? "Clear filters"
+                      : filterCount
+                        ? "Clear all"
+                        : "Clear search"}
+                  </button>
+                  {" · "}
+                </>
+              )}
               <a className="under" href="/shop">
                 View all products
               </a>

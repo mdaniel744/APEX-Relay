@@ -16,6 +16,15 @@ import {
 import { productContent } from "../lib/product-content";
 import { delivery } from "../lib/commerce";
 import {
+  addToCart,
+  canCheckout,
+  lineKey,
+  maxQty,
+  merge,
+  remaining,
+  validLine,
+} from "../lib/cart";
+import {
   X,
   Minus,
   Plus,
@@ -37,23 +46,10 @@ export type Store = {
   pick: (slug: string) => void;
   warning: string;
   ready: boolean;
+  inventoryUnavailable: boolean;
 };
 export const Context = createContext<Store>(null!);
 export const useStore = () => useContext(Context);
-
-function validLine(value: unknown): value is Line {
-  if (!value || typeof value !== "object") return false;
-  const line = value as Line;
-  return (
-    typeof line.id === "string" &&
-    Number.isSafeInteger(line.qty) &&
-    line.qty >= 1 &&
-    line.qty <= 20 &&
-    (line.parts === undefined ||
-      (Array.isArray(line.parts) &&
-        line.parts.every((a) => typeof a === "string")))
-  );
-}
 
 export function useLocal<T>(k: string, empty: T) {
   const [data, set] = useState(empty),
@@ -148,54 +144,6 @@ export function Modal({
   );
 }
 
-function lineKey(l: Line) {
-  return JSON.stringify([l.id, l.parts || []]);
-}
-
-function merge(lines: Line[]) {
-  const merged = new Map<string, Line>();
-  for (const l of lines) {
-    const key = lineKey(l),
-      prev = merged.get(key);
-    if (prev) prev.qty += l.qty;
-    else merged.set(key, { ...l });
-  }
-  return Array.from(merged.values());
-}
-
-// A piece sold on its own and as part of a set draws on the same inventory.
-function remaining(
-  lines: Line[],
-  all: Product[],
-  sku: string,
-  except?: number,
-) {
-  const v = byId(all, sku)?.variants.find((x) => x.id === sku);
-  const used = lines.reduce(
-    (qty, l, i) =>
-      i !== except && (l.id === sku || l.parts?.includes(sku))
-        ? qty + l.qty
-        : qty,
-    0,
-  );
-  return Math.max(0, Math.min(20, v?.stock ?? 0) - used);
-}
-
-function maxQty(lines: Line[], all: Product[], i: number) {
-  const { id, parts = [] } = lines[i];
-  const p = byId(all, id);
-  if (
-    !p ||
-    p.status !== "Published" ||
-    (p.components?.length || 0) !== parts.length ||
-    parts.some((part, k) => byId(all, part)?.slug !== p.components?.[k])
-  )
-    return 0;
-  return Math.min(
-    ...[id, ...parts].map((sku) => remaining(lines, all, sku, i)),
-  );
-}
-
 export function CartEmpty() {
   return (
     <div className="empty purchase-empty">
@@ -248,7 +196,7 @@ function CartItem({
           onChange={(e) => onChange(e.target.value)}
         >
           {item.variants.map((opt) => {
-            const available = remaining(cart, all, opt.id, index);
+            const available = remaining(cart, opt, index);
             return (
               <option
                 key={opt.id}
@@ -374,7 +322,7 @@ function CartItem({
 }
 
 export function Bag({ close }: { close?: () => void }) {
-  const { cart, save, all, ready } = useStore();
+  const { cart, save, all, ready, inventoryUnavailable } = useStore();
   const [undo, setUndo] = useState<{
     before: Line[];
     after: Line[];
@@ -382,8 +330,7 @@ export function Bag({ close }: { close?: () => void }) {
   }>();
   const count = cart.reduce((n, l) => n + l.qty, 0);
   const freight = cart.some((l) => isFreightItem(byId(all, l.id)));
-  const valid =
-    cart.length <= 80 && cart.every((l, i) => l.qty <= maxQty(cart, all, i));
+  const valid = canCheckout(cart, all);
   const subtotal = cart.reduce((sum, l) => {
     const p = byId(all, l.id);
     return sum + (p ? skuPrice(p, l.id) * l.qty : 0);
@@ -427,6 +374,18 @@ export function Bag({ close }: { close?: () => void }) {
   );
   if (!ready) return <p role="status">Loading cart…</p>;
   if (!cart.length) return items;
+  if (inventoryUnavailable)
+    return (
+      <div className="stack">
+        <p role="status">
+          We couldn't check prices and stock. Your cart is saved. Please try
+          again in a moment.
+        </p>
+        <a className="secondary" href="/cart">
+          Reload cart
+        </a>
+      </div>
+    );
   const proceed = valid ? (
     <a className="primary full" href="/checkout">
       Guest checkout
@@ -584,18 +543,13 @@ export function StoreProvider({
       warn("Your cart is loading. Please try again.");
       return;
     }
-    const next = merge([...cart, ...lines]);
-    if (
-      next.length > 80 ||
-      next.some((l, i) => !validLine(l) || l.qty > maxQty(next, all, i))
-    ) {
-      warn(
-        "That quantity is unavailable. Review your cart or choose a different size.",
-      );
+    const result = addToCart(cart, lines, all);
+    if (!result.ok) {
+      warn(result.message);
       return;
     }
-    if (!save(next)) return;
-    if (checkout) {
+    if (!save(result.lines)) return;
+    if (checkout && canCheckout(result.lines, all)) {
       router.push("/checkout");
       return;
     }
@@ -623,6 +577,7 @@ export function StoreProvider({
         cart,
         save,
         ready,
+        inventoryUnavailable: revision === "unavailable",
         add,
         compare,
         pick,

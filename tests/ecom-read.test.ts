@@ -9,6 +9,7 @@ import { skuPrice, selectOffer, matchingOffer } from "../lib/catalog";
 import { productSchema } from "../lib/seo";
 import { feed } from "../lib/merchant";
 import { productContent } from "../lib/product-content";
+import { addToCart, canCheckout } from "../lib/cart";
 
 const id = "989e25d0-e2aa-44ec-81c5-1cf0a4c321b6";
 const state = initial();
@@ -59,6 +60,24 @@ async function data() {
   });
   return { d, offer, other };
 }
+test("every single-unit ECOM offer can be added exactly once and quoted", async () => {
+  const snapshot = await readCatalog(id, "test", request);
+  for (const offer of snapshot.offers) {
+    offer.status = "active";
+    offer.stock_quantity = 1;
+  }
+  const models = projectOffers(state.products, [], snapshot);
+  assert.ok(snapshot.offers.length > 0);
+  for (const { sku } of snapshot.offers) {
+    const line = { id: sku, qty: 1 };
+    const added = addToCart([], [line], models);
+    assert.ok(added.ok, sku);
+    assert.ok(canCheckout(added.lines, models), sku);
+    assert.equal(quote(models, added.lines, "10001", "NY").usage[sku], 1);
+    assert.equal(addToCart(added.lines, [line], models).ok, false, sku);
+  }
+});
+
 test("ECOM status and pricing apply per SKU across cards, quotes, schema and feed", async () => {
   const { d, offer, other } = await data();
   const models = projectOffers(state.products, [], d);
@@ -151,6 +170,29 @@ test("reservations are store scoped, released on cancellation and never change i
   expire([model], [order]);
   assert.equal(units(), 2);
   assert.deepEqual(model, original);
+});
+test("a held or sold last unit cannot be added again until released", async () => {
+  const { d, offer } = await data();
+  offer.stock_quantity = 1;
+  const cart = [{ id: offer.sku, qty: 1 }];
+  const order = {
+    ecomStoreId: id,
+    totals: quote(projectOffers([model], [], d), cart, "10001", "NY"),
+  } as Order;
+  for (const state of [
+    "Pending",
+    "Paid",
+    "Shipped",
+    "Canceled",
+    "Failed",
+    "Expired",
+  ]) {
+    const products = projectOffers([model], [{ ...order, state }], d);
+    const released = ["Canceled", "Failed", "Expired"].includes(state);
+    assert.equal(addToCart([], cart, products).ok, released, state);
+    assert.equal(canCheckout(cart, products), released, state);
+    assert.equal(offer.stock_quantity, 1);
+  }
 });
 test("invalid store, wrong tenant and failed reads are rejected", async () => {
   await assert.rejects(readCatalog("invalid", "test", request));

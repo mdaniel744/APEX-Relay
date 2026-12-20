@@ -84,6 +84,7 @@ export type Variant = {
   stock: number;
 };
 export type Product = {
+  rating?: { count: number; average: number };
   selectedSku?: string;
   images?: string[];
   slug: string;
@@ -816,4 +817,18 @@ export function search(p: Product, q: string) {
     .slice(0, 180)
     .split(/\s+/)
     .every((w) => s.includes(normalize(w)));
+}
+
+// An exact SKU search should show and link to that option, even if a
+// different option in the same family is cheaper or has more stock.
+export function searchOffer(p: Product, q: string): Product | undefined {
+  const query = q.trim().toLowerCase();
+  if (!query) return p;
+  const match = p.variants.find((v) => v.id.toLowerCase() === query);
+  if (match)
+    return selectOffer(
+      { ...p, selectedSku: match.id, variants: [match] },
+      match,
+    );
+  return search(p, q) ? p : undefined;
 }
