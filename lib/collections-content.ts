@@ -37,7 +37,7 @@ const copy: Record<string, Collection> = {
   "helmets/auto/full-face": {
     title: "Full-face racing helmets",
     description:
-      "Compare the Sol, Club and Carbon full-face helmets by finish, head circumference and the hinge code for replacement shields.",
+      "Filter full-face racing helmets by brand, finish and head circumference. Open a model to check the size options and matching shield.",
   },
   "helmets/auto/open-face": {
     title: "Open-face racing helmets",
@@ -47,22 +47,22 @@ const copy: Record<string, Collection> = {
   "helmets/karting": {
     title: "Kart racing helmets",
     description:
-      "Choose a kart helmet by head circumference, shell graphics and shield finish. Each K-series model uses its own hardware code.",
+      "Compare karting helmets by head circumference, shell graphics and shield finish. Check the exact helmet model when choosing replacement parts.",
   },
   "helmets/visors": {
     title: "Racing helmet visors & shields",
     description:
-      "Compare smoke, copper and blue mirror shields. Check the hinge code on your helmet before choosing a replacement visor.",
+      "Compare clear, mirrored and tinted racing shields. Match the shield to your helmet model and pivot hardware before ordering.",
   },
   "helmets/parts": {
     title: "Helmet cheek pads & parts",
     description:
-      "Find left and right cheek pad sets for V1, V2 and K1 helmets. Match the liner code and thickness to your original inserts.",
+      "Find cheek pads, air intakes and pivot kits by helmet brand. Check the model and pad thickness against your original parts.",
   },
   "driver-gear": {
     title: "Auto racing driver gear",
     description:
-      "Choose a racing suit, gloves, shoes and base layers separately, or start with a driver set and pick a different size for each piece.",
+      "Build your track outfit with a racing suit, gloves, shoes and base layers. Filter by brand, size and color to find gear in stock.",
   },
   "driver-gear/suits": {
     title: "Auto racing suits",
@@ -77,7 +77,7 @@ const copy: Record<string, Collection> = {
   "driver-gear/shoes": {
     title: "Auto racing shoes",
     description:
-      "Shop high-top race shoes by EU size and color. Compare heel shape, ankle straps and lacing details across the Shift and Heel ranges.",
+      "Compare racing shoes by heel shape, ankle coverage and closure. Filter by US or EU size to find the right pair for your next event.",
   },
   "driver-gear/base-layers": {
     title: "Racing base layers",
@@ -120,9 +120,9 @@ const copy: Record<string, Collection> = {
       "Find kart helmets, junior race suits, driving gloves and high-top shoes. Check the size system on each item before combining your kit.",
   },
   "karting/suits": {
-    title: "Junior karting suits",
+    title: "Karting suits",
     description:
-      "Shop junior kart racewear by size. Check the youth chart for the Track Junior suit and compare the measurements with the driver's own.",
+      "Browse adult and youth karting suits. Compare the size chart for each model with the driver’s measurements before choosing a size.",
   },
   "karting/gloves": {
     title: "Karting gloves",
@@ -132,12 +132,12 @@ const copy: Record<string, Collection> = {
   "karting/shoes": {
     title: "Kart racing shoes",
     description:
-      "Browse high-top kart shoes with an ankle tab. Select an EU size to check availability and compare the fit with your usual race footwear.",
+      "Browse kart shoes by US or EU size. Compare ankle support, fastening and sole profiles across the available models.",
   },
   motorcycle: {
     title: "Motorcycle racing gear",
     description:
-      "Browse one-piece leather suits and long-cuff motorcycle gloves. Explore stock sizes or request a fitting for a custom track suit.",
+      "Explore off-road helmets, one-piece leather suits and motorcycle gloves. Filter by size or request a fitting for a custom track suit.",
   },
   "motorcycle/suits": {
     title: "Motorcycle racing suits",
@@ -167,7 +167,7 @@ const copy: Record<string, Collection> = {
   "vehicle-safety/harnesses": {
     title: "Racing harnesses",
     description:
-      "Browse six-point racing harnesses with a central buckle. Check the belt layout against your seat and mounting points with your installer.",
+      "Compare racing harnesses by belt layout, buckle and expiry year. Confirm seat and mounting compatibility with your installer."
   },
   "brands/vector": {
     title: "Vector helmets & accessories",

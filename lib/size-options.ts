@@ -16,6 +16,13 @@ export function sortSizes(a: string, b: string) {
 }
 
 export function sizeLabel(p: Product, size: string) {
-  if (p.system === "cm") return size + " cm";
-  return ["EU", "US"].includes(p.system) ? p.system + " " + size : size;
+  if (size === "One") return "One size";
+  // Bell lists 57- and 57 as distinct options. Keep their SKUs separate.
+  if (p.system === "cm" && /^\d+-$/.test(size))
+    return size.slice(0, -1) + " minus";
+  if (p.system === "cm" && !/cm\b/i.test(size)) return size + " cm";
+  if (["EU", "US"].includes(p.system) && !/\b(US|EU)\b/.test(size))
+    return p.system + " " + size;
+  if (p.cat === "helmets/parts") return size.replace(/(\d)mm\b/, "$1 mm");
+  return size;
 }

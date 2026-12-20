@@ -14,6 +14,7 @@ import {
   money,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
+import { sizeLabel as sizeText } from "../lib/size-options";
 import { delivery } from "../lib/commerce";
 import {
   addToCart,
@@ -157,12 +158,6 @@ export function CartEmpty() {
   );
 }
 
-const sizeText = (p: Product, size: string) =>
-  p.system === "cm"
-    ? size + " cm"
-    : ["US", "EU"].includes(p.system)
-      ? p.system + " " + size
-      : size;
 
 function CartItem({
   line,

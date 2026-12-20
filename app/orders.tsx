@@ -37,6 +37,7 @@ import { ContactDetails } from "./contact-details";
 import { ask, message } from "./request";
 import type { ReviewOption } from "../lib/reviews";
 import { OrderReviews } from "./reviews";
+import { sizeLabel } from "../lib/size-options";
 
 type Totals = Omit<ReturnType<typeof quote>, "usage">;
 type Summary = Pick<
@@ -181,7 +182,7 @@ function OrderLines({
                 )}
                 <small>
                   {l.color}
-                  {l.size !== "One" ? " · " + l.size : ""}
+                  {l.size !== "One" ? " · " + (p ? sizeLabel(p, l.size) : l.size) : ""}
                 </small>
                 {l.parts.map((part, k) => (
                   <small key={k}>{part}</small>

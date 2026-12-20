@@ -267,6 +267,7 @@ export function Listing({
         (!matchSize ||
           skip === "Size" ||
           checked("Size", v.size) ||
+          (p.system === "cm" && checked("Size", v.size + " cm")) ||
           checked("Size", sizeLabel(p, v.size))) &&
         (!matchColor ||
           skip === "Color" ||
@@ -318,7 +319,7 @@ export function Listing({
     <div className="controls collection-filters">
       <div className="row spread">
         <b>{drawer ? count : "Filters"}</b>
-        {(filterCount > 0 || !!q) && (
+        {drawer && (filterCount > 0 || !!q) && (
           <button className="under" onClick={clear}>
             Clear all
           </button>

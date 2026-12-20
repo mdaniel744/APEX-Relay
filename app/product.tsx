@@ -38,15 +38,7 @@ import { Modal, useStore } from "./bag";
 import { Card } from "./store";
 import { CustomerReviews, Rating } from "./reviews";
 import type { PublicReview } from "../lib/reviews";
-
-function sizeLabel(p: Product, size: string) {
-  if (size === "One") return "One size";
-  if (p.system === "cm" && !/cm\b/i.test(size)) return size + " cm";
-  if ((p.system === "US" || p.system === "EU") && !/\b(US|EU)\b/.test(size))
-    return p.system + " " + size;
-  if (p.cat === "helmets/parts") return size.replace(/(\d)mm\b/, "$1 mm");
-  return size;
-}
+import { sizeLabel } from "../lib/size-options";
 
 function optionLabel(p: Product) {
   if (p.cat === "helmets/parts")
@@ -632,7 +624,7 @@ export function Detail({ p:model, id, reviews }: { p: Product; id: string; revie
                         sizeLabel(p, o.size) + (!o.stock ? " · Sold out" : "")
                       }
                     >
-                      {o.size}
+                      {o.size.endsWith("-") ? sizeLabel(p, o.size) : o.size}
                       {!o.stock && (
                         <span className="pdp-sr-only"> Sold out</span>
                       )}

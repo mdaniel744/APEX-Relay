@@ -367,7 +367,12 @@ export function Card({
         {available && !p.components && (
           <div className="card-availability">
             {availableSizes.length > 1
-              ? availableSizes.length + " sizes in stock"
+              ? availableSizes.length +
+                (p.cat.startsWith("communications/") ||
+                p.cat === "vehicle-safety/harnesses" ||
+                p.cat === "helmets/visors"
+                  ? " options in stock"
+                  : " sizes in stock")
               : availableSizes.length
                 ? "In stock · " + availableSizes[0]
                 : "In stock"}
