@@ -46,7 +46,6 @@ const hosts = new Set([
   "media.k-parts.nl",
   "medias.la-becanerie.com",
   "motoliberty.com",
-  "nextkarting.co.uk",
   "nipponpower.com",
   "rrmoto.pl",
   "shop.gpmotorcycles.com",
@@ -54,6 +53,8 @@ const hosts = new Set([
   "sklep.motormind.pl",
   "static.wixstatic.com",
   "store.drivenasa.com",
+  "thekartstore.com",
+  "vastqm.com",
   "vault.widen.net",
   "www.24helmets.de",
   "www.agracing.com",
@@ -63,9 +64,10 @@ const hosts = new Set([
   "www.bobsmotorcycles.com",
   "www.chromeburner.nl",
   "www.cyclegear.com",
+  "www.drakekart.com",
   "www.hmsmotorsport.com",
   "www.infinitymotorcycles.com",
-  "www.klim.com",
+  "www.jegs.com",
   "www.ls2usa.com",
   "www.mc-boden.se",
   "www.naps-jp.com",
@@ -203,7 +205,18 @@ async function fingerprint(data) {
     .raw()
     .timeout({ seconds: 4 })
     .toBuffer();
-  return digest(pixels);
+  return pixels;
+}
+// Catch slightly resized or recompressed copies of the original shot.
+function matchesExisting(pixels, prior) {
+  let difference = 0;
+  const threshold = 4 * 4 * pixels.length;
+  for (let i = 0; i < pixels.length; i++) {
+    const delta = pixels[i] - prior[i];
+    difference += delta * delta;
+    if (difference > threshold) return false;
+  }
+  return true;
 }
 async function atomicWrite(file, data) {
   const tmp = file + "." + process.pid + ".tmp";
@@ -249,7 +262,7 @@ for (const [slug, model] of models) {
   const original = await readFile(path.join(gear, slug + ".webp")).catch(
     () => null,
   );
-  if (original) model.images.add(await fingerprint(original));
+  if (original) model.existing = [await fingerprint(original)];
 }
 jobs.sort((a, b) => Number(b.cached) - Number(a.cached) || a.order - b.order);
 
@@ -281,8 +294,13 @@ async function processImage(job) {
     if (cache) await atomicWrite(path.join(cache, key), data);
   }
   const pixels = await fingerprint(data);
-  if (model.images.has(pixels)) return;
-  model.images.add(pixels);
+  if (
+    model.images.has(digest(pixels)) ||
+    model.existing?.some((prior) => matchesExisting(pixels, prior))
+  )
+    return;
+  model.images.add(digest(pixels));
+  model.existing?.push(pixels);
   const file = slug + "-" + digest(data).slice(0, 20) + ".webp";
   await atomicWrite(path.join(gear, file), data);
   local.set(url, "/gear/" + file);

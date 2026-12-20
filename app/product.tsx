@@ -519,6 +519,7 @@ function ColorPicker({
     option.image && (
       <img
         src={option.image}
+        aria-hidden="true"
         alt={option.name + " color preview"}
         title={option.name + " color option"}
         width={52}

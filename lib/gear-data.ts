@@ -3,7 +3,7 @@ import groupA from "./helmet-options-a.json";
 import groupB from "./helmet-options-b.json";
 import jackets from "./jacket-research.json";
 import moreJackets from "./jacket-extra.json";
-import { preparedPhoto } from "./gallery";
+import { preparedPhoto, preparedPhotos } from "./gallery";
 import {
   requestCategory,
   requestPath,
@@ -50,16 +50,12 @@ export const requestGear: RequestGear[] = candidates.map(
     colors,
     sizes,
     photos: photos
+      .filter((photo) => !preparedPhotos || !!preparedPhoto(photo))
       .map(({ url, color, view }) => ({
         url: preparedPhoto({ url, color, view }) || url,
         color,
         view,
-      }))
-      .sort(
-        (a, b) =>
-          Number(b.url.startsWith("/gear/")) -
-          Number(a.url.startsWith("/gear/")),
-      ),
+      })),
   }),
 );
 export const collectionInfo = {

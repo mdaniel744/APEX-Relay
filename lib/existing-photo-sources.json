@@ -44,17 +44,49 @@
   },
   {
     "slug": "arai-skv-r-karting-helmet",
-    "source": "https://nextkarting.co.uk/products/arai-gpv-r-fia-car-racing-helmet-fia-8859-2024-copy",
+    "source": "https://thekartstore.com/products/arai-skv-r-karting-helmet",
     "photos": [
       {
-        "url": "https://nextkarting.co.uk/cdn/shop/files/IMG_9696.jpg?v=1781186009",
+        "url": "https://thekartstore.com/cdn/shop/files/ari400801_d2_sep26_5.jpg?v=1796820205&width=1946",
         "color": "White",
-        "view": ""
+        "view": "",
+        "source": "https://thekartstore.com/products/arai-skv-r-karting-helmet"
       },
       {
-        "url": "https://nextkarting.co.uk/cdn/shop/files/IMG_9703.jpg?v=1781185962",
+        "url": "https://thekartstore.com/cdn/shop/files/ari400801_d5_sep26_5.jpg?v=1796820205&width=1946",
         "color": "White",
-        "view": ""
+        "view": "",
+        "source": "https://thekartstore.com/products/arai-skv-r-karting-helmet"
+      },
+      {
+        "url": "https://thekartstore.com/cdn/shop/files/ari400801_d7_sep26_5.jpg?v=1796820205&width=1946",
+        "color": "White",
+        "view": "",
+        "source": "https://thekartstore.com/products/arai-skv-r-karting-helmet"
+      },
+      {
+        "url": "https://thekartstore.com/cdn/shop/files/ari400801_d13_sep26_5.jpg?v=1796820205&width=1946",
+        "color": "White",
+        "view": "",
+        "source": "https://thekartstore.com/products/arai-skv-r-karting-helmet"
+      },
+      {
+        "url": "https://www.drakekart.com/7096-large_default/helmet-skv-r-arai.jpg",
+        "color": "White",
+        "view": "",
+        "source": "https://www.drakekart.com/en/caschi/2358-helmet-skv-r-arai.html"
+      },
+      {
+        "url": "https://www.drakekart.com/7097-large_default/helmet-skv-r-arai.jpg",
+        "color": "White",
+        "view": "",
+        "source": "https://www.drakekart.com/en/caschi/2358-helmet-skv-r-arai.html"
+      },
+      {
+        "url": "https://www.araiamericas.com/sites/default/files/2026-07/SKV-R_8878_P-WHITE.jpg",
+        "color": "White",
+        "view": "Side",
+        "source": "https://www.araiamericas.com/sk-6-technology"
       }
     ]
   },
@@ -491,6 +523,24 @@
         "url": "https://cdn11.bigcommerce.com/s-zz80yf09m/images/stencil/1280x1280/products/29786/115540/d67b-67a687bca0a0c__23920.1751911666.png?c=1",
         "color": "Black / Grey",
         "view": ""
+      }
+    ]
+  },
+  {
+    "slug": "g-force-rookie-youth-full-face-helmet",
+    "source": "https://vastqm.com/products/g-force-rookie-full-face-helmet-sfi24-1",
+    "photos": [
+      {
+        "url": "https://vastqm.com/cdn/shop/files/gfr3419bk_1.jpg?v=1750694887&width=1160",
+        "color": "Black",
+        "view": "",
+        "source": "https://vastqm.com/products/g-force-rookie-full-face-helmet-sfi24-1"
+      },
+      {
+        "url": "https://www.jegs.com/images/mini_750/400/471/471-3419bk.jpg",
+        "color": "Black",
+        "view": "",
+        "source": "https://www.jegs.com/i/g-force-471-3419bk-rookie-youth-racing-helmet-sfi-24-1-certified"
       }
     ]
   },

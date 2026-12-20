@@ -17,7 +17,7 @@ import {
   inquiryMeta,
 } from "../../lib/gear-data";
 import { requestCategory } from "../../lib/sourcing";
-import { withGallery } from "../../lib/gallery";
+import { withGallery, preparedPhotos } from "../../lib/gallery";
 import {
   routeMeta,
   breadcrumbSchema,
@@ -271,7 +271,7 @@ export default async function Page({ params, searchParams }: Props) {
     if (p)
       return (
         <Detail
-          p={withGallery(found!, true)}
+          p={preparedPhotos ? p : withGallery(found!, true)}
           reviews={reviews[p.slug] ?? []}
           id={
             query.variant ||

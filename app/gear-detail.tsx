@@ -353,6 +353,7 @@ export function GearDetail({
                   <button
                     type="button"
                     key={option}
+                    aria-label={option}
                     aria-pressed={option === color}
                     onClick={() => choose(option, size)}
                   >

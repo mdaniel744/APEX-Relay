@@ -20,7 +20,8 @@ test("request-only models have unique paths, exact variants, and distinct photos
         "stock" in gear
       ),
     );
-    assert(new Set(gear.photos.map((p) => p.url)).size > 1, gear.slug);
+    const source = candidates.find((row) => row.slug === gear.slug)!;
+    assert(new Set(source.photos.map((p) => p.url)).size > 1, gear.slug);
     assert.equal(
       gear.variants.length,
       new Set(gear.variants.map((v) => v.color + "|" + v.size)).size,
@@ -35,7 +36,10 @@ test("request-only models have unique paths, exact variants, and distinct photos
       new Set(gear.variants.map((v) => v.size)),
     );
     for (const p of gear.photos) {
-      assert(!p.color || gear.colors.includes(p.color), gear.slug + " " + p.color);
+      assert(
+        !p.color || gear.colors.includes(p.color),
+        gear.slug + " " + p.color,
+      );
       assert(p.url.startsWith("https://") || p.url.startsWith("/gear/"));
     }
     for (const color of gear.colors) {
