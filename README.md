@@ -128,3 +128,7 @@ npm run feed
 ```
 
 The included SEO crawl report covers the packaged baseline. Integration tests use temporary order storage. The Stripe tests use signed local events and stubbed network calls. A live processor payment has not been performed.
+
+## Automatic deployment
+
+Pushing to main deploys the store on the Namecheap VPS. GitHub calls https://www.apexrelaysports.com/deploy-hook, which nginx passes to the `apex-relay-webhook` pm2 process on 127.0.0.1:9014. After checking the signature it runs deploy/deploy.sh from the /var/www/apex-relay checkout. That script builds in the same unprivileged sandbox as deploy/namecheap.sh, stages /opt/apex-relay/releases/<commit>-<epoch>, backs up the order database, switches `current` and restarts apex-relay.service. If /api/health does not report a ready ECOM catalog, it switches back to the previous release. It keeps the four newest releases and logs to /var/log/apex-relay-deploy.log. To redeploy the live commit by hand, run `FORCE=1 bash /var/www/apex-relay/deploy/deploy.sh` as root.
