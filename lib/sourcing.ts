@@ -40,7 +40,7 @@ export type RequestGear = Pick<
   | "sizes"
   | "variants"
   | "photos"
->;
+> & { priceCents: number };
 
 export const uniqueLabels = (values: string[]) =>
   Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
@@ -82,7 +82,15 @@ export const requestPath = (item: Pick<RequestGear, "slug" | "cat">) =>
   "/" + requestCategory(item) + "/" + item.slug;
 export type GearCard = Pick<
   RequestGear,
-  "slug" | "cat" | "brand" | "model" | "type" | "colors" | "sizes" | "photos"
+  | "slug"
+  | "cat"
+  | "brand"
+  | "model"
+  | "type"
+  | "colors"
+  | "sizes"
+  | "photos"
+  | "priceCents"
 >;
 export function matchesRequest(item: GearCard, q: string) {
   const normalize = (value: string) =>

@@ -3,6 +3,7 @@ import groupA from "./helmet-options-a.json";
 import groupB from "./helmet-options-b.json";
 import jackets from "./jacket-research.json";
 import moreJackets from "./jacket-extra.json";
+import market from "./gear-market.json";
 import { preparedPhoto, preparedPhotos } from "./gallery";
 import {
   requestCategory,
@@ -25,6 +26,18 @@ export const candidates: GearCandidate[] = [
   ...moreJackets,
 ];
 
+const comparisons = new Map(Object.entries(market.quotes));
+function inquiryPrice(slug: string) {
+  const quotes = comparisons.get(slug);
+  if (!quotes?.length) throw Error("Missing US price comparison for " + slug);
+  const mean = quotes.reduce((total, q) => total + q.cents, 0) / quotes.length;
+  // One price per model, 3% below the sampled US mean, rounded to the nearest .99.
+  const cents = Math.round((mean * 0.97 + 1) / 100) * 100 - 1;
+  if (!Number.isSafeInteger(cents) || cents <= 0 || cents >= mean)
+    throw Error("Invalid inquiry price for " + slug);
+  return cents;
+}
+
 // The public selection omits retailer prices, supplier pages and research notes.
 // Inquiry models are never mixed into cart, checkout, stock or Merchant Center.
 export const requestGear: RequestGear[] = candidates.map(
@@ -41,6 +54,7 @@ export const requestGear: RequestGear[] = candidates.map(
     photos,
   }) => ({
     slug,
+    priceCents: inquiryPrice(slug),
     brand,
     model,
     cat,
@@ -62,7 +76,7 @@ export const collectionInfo = {
   [jacketPath]: {
     name: "Motorcycle jackets",
     description:
-      "Explore mesh, textile and leather motorcycle jackets. Choose your color and size, then ask us to confirm pricing and availability.",
+      "Compare prices on mesh, textile and leather motorcycle jackets. Choose your color and size to check availability.",
   },
   [helmetPath]: {
     name: "Motorcycle helmets by style",
@@ -74,8 +88,9 @@ export const gearByRoute = new Map(
   requestGear.map((g) => [requestPath(g).slice(1), g]),
 );
 export const gearCards: GearCard[] = requestGear.map(
-  ({ slug, brand, model, cat, type, colors, sizes, photos }) => ({
+  ({ slug, brand, model, cat, type, colors, sizes, photos, priceCents }) => ({
     slug,
+    priceCents,
     brand,
     model,
     cat,

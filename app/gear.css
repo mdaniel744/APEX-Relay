@@ -58,7 +58,10 @@
   color: var(--muted);
 }
 .gear-meta {
-  padding-bottom: 14px;
+  padding-bottom: 8px;
+}
+.gear-tile .price {
+  margin: auto 0 12px;
 }
 .gear-link {
   display: flex;
@@ -69,7 +72,6 @@
   font-size: 14px;
   font-weight: 650;
   padding: 12px 0 4px;
-  margin-top: auto;
   border-top: 1px solid var(--line);
 }
 .gear-link svg {
@@ -152,6 +154,13 @@
 }
 .gear-total {
   padding: 20px 0;
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gear-total select {
+  width: auto;
+  margin: 0;
   font-size: 14px;
 }
 .gear-total b {

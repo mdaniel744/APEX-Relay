@@ -25,6 +25,12 @@ export async function GET() {
           ).size,
         0,
       ),
+      pricedVariants: products.reduce(
+        (total, p) =>
+          total + p.variants.filter((v) => (v.price ?? p.price) > 0).length,
+        0,
+      ),
+      pricedInquiryModels: requestGear.filter((g) => g.priceCents > 0).length,
       inquiryModels: requestGear.length,
       inquiryVariants: requestGear.reduce((n, g) => n + g.variants.length, 0),
       inquiryModelsWithLocalGalleries: requestGear.filter(

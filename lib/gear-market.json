@@ -1,0 +1,186 @@
+{
+  "checkedOn": "2026-12-20",
+  "currency": "USD",
+  "quotes": {
+    "agv-k1-s-helmet": [
+      { "cents": 24900, "url": "https://www.cyclegear.com/gear/agv-k1-s-helmet" },
+      { "cents": 24900, "url": "https://www.agv.com/us/en/k1-s-black---motorbike-full-face-helmet-dot-e2206-2118394018027007.html" },
+      { "cents": 24900, "url": "https://www.teammotorcycle.com/products/agv-k1-s-solid-full-face-motorcycle-helmet" }
+    ],
+    "agv-k6-s-helmet": [
+      { "cents": 63900, "url": "https://www.revzilla.com/motorcycle/agv-k6-s-helmet" },
+      { "cents": 63900, "url": "https://www.agv.com/us/en/k6-s-black---motorbike-full-face-helmet-dot-e2206-2118395016009005.html" },
+      { "cents": 63900, "url": "https://www.teammotorcycle.com/products/agv-k6-s-solid-full-face-motorcycle-helmet" }
+    ],
+    "alpinestars-s-r7-helmet": [
+      { "cents": 67995, "url": "https://www.revzilla.com/motorcycle/alpinestars-s-r7-helmet" },
+      { "cents": 67995, "url": "https://www.alpinestars.com/products/s-r7-solid-helmet-black-matte" },
+      { "cents": 67995, "url": "https://www.bobscycle.com/street/mens-riding-gear/helmets/helmets/alpinestars-supertech-r7-helmet-matte-black.html" }
+    ],
+    "alpinestars-sm3-helmet": [
+      { "cents": 22995, "url": "https://www.revzilla.com/motorcycle/alpinestars-supertech-m3-helmet" },
+      { "cents": 22995, "url": "https://www.alpinestars.com/products/sm3-solid-helmet-ece06-dot-black-glossy" },
+      { "cents": 22995, "url": "https://www.ironpony.com/products/sm3-solid-helmet" }
+    ],
+    "arai-contour-x-helmet": [
+      { "cents": 83995, "url": "https://www.revzilla.com/motorcycle/arai-contour-x-helmet" },
+      { "cents": 83995, "url": "https://us.araiamericas.com/node/387" },
+      { "cents": 83995, "url": "https://factorysuperbike.com/products/arai-contour-x-black-frost-helmet" }
+    ],
+    "arai-regent-x-helmet": [
+      { "cents": 65995, "url": "https://www.revzilla.com/motorcycle/arai-regent-x-helmet" },
+      { "cents": 65995, "url": "https://araiamericas.com/node/303" },
+      { "cents": 65995, "url": "https://www.speedaddicts.com/motorcycle/arai-regent-x-white-helmet-rmru" }
+    ],
+    "arai-xd-5-helmet": [
+      { "cents": 92995, "url": "https://www.revzilla.com/motorcycle/arai-xd-5-helmet" },
+      { "cents": 92995, "url": "https://araiamericas.com/node/409" },
+      { "cents": 89995, "url": "https://ktmtwins.com/products/arai-xd-5-solid-helmet" }
+    ],
+    "bell-custom-500-helmet": [
+      { "cents": 17995, "url": "https://www.cyclegear.com/gear/bell-custom-500-helmet" },
+      { "cents": 17995, "url": "https://www.bellhelmets.com/product/ps-custom-500-solid-black-m/BL-7049163.html" },
+      { "cents": 17995, "url": "https://www.bobscycle.com/bell-custom-500-helmet-solid-black.html" }
+    ],
+    "bell-mx-9-adventure-mips-helmet": [
+      { "cents": 24995, "url": "https://www.cyclegear.com/gear/bell-mx-9-adventure-mips-helmet" },
+      { "cents": 24995, "url": "https://www.bellhelmets.com/product/ps-mx-9-adv-mips-solid-dot%2Fece-wht-l/BL-7136705.html" },
+      { "cents": 24995, "url": "https://www.motosport.com/bell-mx9-adventure-mips-helmet" }
+    ],
+    "bell-pit-boss-helmet": [
+      { "cents": 15995, "url": "https://www.cyclegear.com/gear/bell-pit-boss-helmet-solid" },
+      { "cents": 15995, "url": "https://www.bellhelmets.com/product/ps-pit-boss-matte-black-m/BL-2033201.html" },
+      { "cents": 14995, "url": "https://www.bobscycle.com/street/bell-pitboss-half-helmet-matte-black.html" }
+    ],
+    "bilt-apex-helmet": [
+      { "cents": 11999, "url": "https://www.cyclegear.com/gear/bilt-apex-helmet" },
+      { "cents": 11999, "url": "https://www.revzilla.com/motorcycle/bilt-apex-helmet" },
+      { "cents": 11999, "url": "https://www.jpcycles.com/product/bilt-apex-helmet" }
+    ],
+    "hjc-i91-modular-helmet": [
+      { "cents": 27999, "url": "https://www.cyclegear.com/gear/hjc-i91-modular-helmet" },
+      { "cents": 26999, "url": "https://helmetshop.com/products/i91-modular-helmet-solid" },
+      { "cents": 27999, "url": "https://eagleleather.com/products/i91-solid?variant=47124175978791" }
+    ],
+    "ls2-advant-x-solid-helmet": [
+      { "cents": 49998, "url": "https://www.cyclegear.com/gear/ls2-helmets-advant-x-solid-helmet" },
+      { "cents": 49998, "url": "https://www.ls2usa.com/products/advant-x" },
+      { "cents": 49998, "url": "https://www.bobscycle.com/ls2-advant-x-modular-helmet-white.html" }
+    ],
+    "schuberth-c5-helmet": [
+      { "cents": 79900, "url": "https://www.revzilla.com/motorcycle/schuberth-c5-helmet" },
+      { "cents": 76900, "url": "https://www.bobsmotorcycles.com/product/schuberth-c5-helmet-solid-colors/" },
+      { "cents": 79900, "url": "https://www.bobscycle.com/schuberth-c5-helmet-gloss-white.html" }
+    ],
+    "sedici-duale-helmet": [
+      { "cents": 26999, "url": "https://www.cyclegear.com/gear/sedici-duale-helmet" },
+      { "cents": 26999, "url": "https://www.revzilla.com/motorcycle/sedici-duale-helmet" },
+      { "cents": 26999, "url": "https://www.jpcycles.com/product/sedici-duale-helmet" }
+    ],
+    "sedici-strada-3-helmet": [
+      { "cents": 29999, "url": "https://www.cyclegear.com/gear/sedici-strada-3-helmet" },
+      { "cents": 29999, "url": "https://www.revzilla.com/motorcycle/sedici-strada-3-helmet" },
+      { "cents": 29999, "url": "https://www.jpcycles.com/product/sedici-strada-3-helmet" }
+    ],
+    "shoei-gt-air-3-helmet": [
+      { "cents": 77999, "url": "https://www.revzilla.com/motorcycle/shoei-gt-air-3-helmet" },
+      { "cents": 77999, "url": "https://shoei-helmets.com/products/gt-air-3.html" },
+      { "cents": 77999, "url": "https://www.bobscycle.com/shoei-gt-air-3-helmet-white.html" }
+    ],
+    "shoei-j-cruise-3-helmet": [
+      { "cents": 69999, "url": "https://www.revzilla.com/motorcycle/shoei-j-cruise-3-helmet" },
+      { "cents": 69999, "url": "https://shoei-helmets.com/products/j-cruise-3.html" },
+      { "cents": 69999, "url": "https://www.bobscycle.com/shoei-j-cruise-3-open-face-helmet-white.html" }
+    ],
+    "shoei-neotec-3-helmet": [
+      { "cents": 94999, "url": "https://www.revzilla.com/motorcycle/shoei-neotec-3-helmet" },
+      { "cents": 94999, "url": "https://shoei-helmets.com/products/neotec-3.html" },
+      { "cents": 94999, "url": "https://eagleleather.com/products/shoei-neotec-3-solid?variant=47898629439783" }
+    ],
+    "shoei-x-15-helmet": [
+      { "cents": 97999, "url": "https://www.revzilla.com/motorcycle/shoei-x-15-helmet" },
+      { "cents": 97999, "url": "https://shoei-helmets.com/products/x-fifteen.html" },
+      { "cents": 97999, "url": "https://www.bobscycle.com/shoei-x-15-helmet-white.html" }
+    ],
+    "revit-eclipse-2-jacket": [
+      { "cents": 19999, "url": "https://www.revzilla.com/motorcycle/revit-eclipse-2-jacket" },
+      { "cents": 19999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-eclipse-2-black" },
+      { "cents": 19999, "url": "https://www.sportbiketrackgear.com/revit-eclipse-2-jacket/" }
+    ],
+    "revit-eclipse-2-womens-jacket": [
+      { "cents": 19999, "url": "https://www.cyclegear.com/gear/revit-eclipse-2-womens-jacket" },
+      { "cents": 19999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-eclipse-2-ladies-sand" },
+      { "cents": 18999, "url": "https://beachmoto.com/products/revit-eclipse-2-ladies-jacket" }
+    ],
+    "revit-sand-5-h2o-jacket": [
+      { "cents": 56999, "url": "https://www.revzilla.com/motorcycle/revit-sand-5-h2o-jacket" },
+      { "cents": 56999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-sand-5-h2o-silver-anthracite" },
+      { "cents": 56999, "url": "https://beachmoto.com/products/revit-sand-5-h2o-jacket" }
+    ],
+    "revit-sand-5-h2o-womens-jacket": [
+      { "cents": 56999, "url": "https://www.cyclegear.com/gear/revit-sand-5-h2o-womens-jacket" },
+      { "cents": 56999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-sand-5-h2o-ladies-silver-anthracite" },
+      { "cents": 56999, "url": "https://motorcyclegear.com/products/revit-sand-5-h2o-for-women" }
+    ],
+    "revit-tornado-4-h2o-jacket": [
+      { "cents": 39999, "url": "https://www.revzilla.com/motorcycle/revit-tornado-4-h2o-jacket" },
+      { "cents": 39999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-tornado-4-h2o-silver-black" },
+      { "cents": 39999, "url": "https://motorcyclegear.com/products/revit-tornado-4-h2o-jacket" }
+    ],
+    "revit-airwave-4-jacket": [
+      { "cents": 28999, "url": "https://www.cyclegear.com/gear/revit-airwave-4-jacket" },
+      { "cents": 28999, "url": "https://revitsport.com/en-us/products/en-motorcycle-jacket-airwave-4-black-anthracite" },
+      { "cents": 28999, "url": "https://motorcyclegear.com/products/revit-airwave-4-jacket" }
+    ],
+    "alpinestars-andes-v4-drystar-jacket": [
+      { "cents": 32995, "url": "https://www.revzilla.com/motorcycle/alpinestars-andes-v4-drystar-jacket" },
+      { "cents": 32995, "url": "https://www.alpinestars.com/products/andes-v4-drystar-jacket-walnut-rust-black" },
+      { "cents": 32995, "url": "https://eagleleather.com/products/alpinestars-andes-v4-drystar-jacket?variant=52493572342055" }
+    ],
+    "alpinestars-gp-force-v2-airflow-leather-jacket": [
+      { "cents": 52995, "url": "https://www.cyclegear.com/gear/alpinestars-gp-force-v2-airflow-leather-jacket" },
+      { "cents": 52995, "url": "https://www.alpinestars.com/products/gp-force-v2-airflow-leather-jacket-black-metallic-blue" },
+      { "cents": 52995, "url": "https://www.5starcycles.com/products/alpinestars-gp-force-v2-airflow-leather-jacket" }
+    ],
+    "alpinestars-stella-faster-v3-leather-jacket": [
+      { "cents": 51495, "url": "https://www.alpinestars.com/collections/road-jackets/products/stella-faster-v3-leather-jacket-black-white" },
+      { "cents": 51495, "url": "https://www.revzilla.com/motorcycle/alpinestars-stella-faster-v3-leather-jacket" },
+      { "cents": 51495, "url": "https://www.speedaddicts.com/motorcycle/alpinestars-stella-faster-v3-black-leather-jacket" }
+    ],
+    "alpinestars-missile-v3-airflow-leather-jacket": [
+      { "cents": 74495, "url": "https://www.alpinestars.com/products/missile-v3-airflow-leather-jacket" },
+      { "cents": 74495, "url": "https://www.revzilla.com/motorcycle/alpinestars-missile-v3-airflow-leather-jacket" },
+      { "cents": 74495, "url": "https://www.cyclegear.com/gear/alpinestars-missile-v3-airflow-leather-jacket" }
+    ],
+    "alpinestars-t-sps-air-v2-jacket": [
+      { "cents": 21995, "url": "https://www.alpinestars.com/products/t-sps-air-v2-jacket" },
+      { "cents": 21995, "url": "https://www.revzilla.com/motorcycle/alpinestars-t-sps-air-v2-jacket" },
+      { "cents": 21995, "url": "https://www.extremesupply.com/collections/alpinestars/products/alpinestars-t-sps-air-v2-jacket" }
+    ],
+    "alpinestars-zaca-v2-waterproof-jacket": [
+      { "cents": 37995, "url": "https://www.alpinestars.com/products/zaca-v2-waterproof-jacket" },
+      { "cents": 37995, "url": "https://www.cyclegear.com/gear/alpinestars-zaca-v2-waterproof-jacket" },
+      { "cents": 37995, "url": "https://www.revzilla.com/motorcycle/alpinestars-zaca-v2-waterproof-jacket" }
+    ],
+    "dainese-air-frame-3-jacket": [
+      { "cents": 30900, "url": "https://www.dainese.com/us/en/air-frame-3-tex---mens-summer-motorcycle-jacket-in-fabric-2017300055948017.html" },
+      { "cents": 21630, "url": "https://www.revzilla.com/motorcycle/dainese-air-frame-3-jacket" },
+      { "cents": 21630, "url": "https://www.cyclegear.com/gear/dainese-air-frame-3-jacket" }
+    ],
+    "dainese-air-frame-3-womens-jacket": [
+      { "cents": 30900, "url": "https://www.dainese.com/us/en/air-frame-3-tex---womens-summer-motorcycle-jacket-in-fabric-2017300058318008.html" },
+      { "cents": 21630, "url": "https://www.revzilla.com/motorcycle/dainese-air-frame-3-womens-jacket" },
+      { "cents": 21630, "url": "https://www.cyclegear.com/gear/dainese-air-frame-3-womens-jacket" }
+    ],
+    "dainese-avro-5-tex-womens-jacket": [
+      { "cents": 34900, "url": "https://www.dainese.com/us/en/avro-5-tex---womens-motorcycle-jacket-in-fabric-2017300007691010.html" },
+      { "cents": 26175, "url": "https://www.revzilla.com/motorcycle/dainese-avro-5-womens-jacket" },
+      { "cents": 26175, "url": "https://www.cyclegear.com/gear/dainese-avro-5-womens-jacket" }
+    ],
+    "klim-marrakesh-jacket": [
+      { "cents": 41999, "url": "https://www.klim.com/products/marrakesh-jacket-3341-002" },
+      { "cents": 41999, "url": "https://www.cyclegear.com/gear/klim-marrakesh-jacket-2022" },
+      { "cents": 41999, "url": "https://www.speedaddicts.com/motorcycle/klim-marrakesh-winter-moss-jacket" }
+    ]
+  }
+}

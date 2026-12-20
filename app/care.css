@@ -140,10 +140,6 @@
   max-width: 35ch;
   white-space: pre-line;
 }
-.contactDetails .address-lines small {
-  font-size: 12px;
-  font-weight: 600;
-}
 .contactDetails svg {
   flex-shrink: 0;
 }

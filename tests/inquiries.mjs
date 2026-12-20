@@ -21,6 +21,16 @@ const categories = [
   ["/motorcycle/helmet-styles", helmets],
 ];
 const gear = [...jackets, ...helmets];
+const { quotes } = data("gear-market");
+function priceFor(slug) {
+  const peers = quotes[slug];
+  const average = peers.reduce((sum, q) => sum + q.cents, 0) / peers.length;
+  const cents = Math.round((average * 0.97 + 1) / 100) * 100 - 1;
+  return (cents / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+}
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "apex-inquiries-"));
 Object.assign(process.env, {
   APEX_DATA_DIR: dir,
@@ -89,7 +99,9 @@ async function page(route) {
   const html = await response.text();
   // Check both rendered markup and Next's serialized client props.
   assert(
-    !html.includes("observedPrice"),
+    !html.includes("observedPrice") &&
+      !html.includes("revitsport.com/") &&
+      !html.includes("gear-market.json"),
     "Retailer pricing exposed on " + route,
   );
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
@@ -105,8 +117,8 @@ async function page(route) {
 
 function inquiryOnly({ main, schemas }, route) {
   assert(
-    !/Add to cart|Buy now|href="\/checkout|\$[0-9]/i.test(main),
-    "Purchase or pricing exposed on " + route,
+    !/Add to cart|Buy now|href="\/checkout/i.test(main),
+    "Purchase controls exposed on " + route,
   );
   assert(
     !/"@type":"(?:Offer|AggregateOffer)"|"offers":/.test(
@@ -137,6 +149,10 @@ async function checkSelection(route, color, size) {
   const variant = await page(route + query);
   inquiryOnly(variant, route);
   assert(
+    variant.main.includes(priceFor(route.split("/").at(-1))),
+    "Missing selected price " + route,
+  );
+  assert(
     variant.main.includes("Available by inquiry"),
     "Missing inquiry status on " + route,
   );
@@ -162,7 +178,20 @@ try {
   const { visible } = await page("/");
   const footer = visible.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
   assert(footer?.includes('href="mailto:support@apexrelaysports.com"'));
-  assert(footer.includes("123 Example Street, Anytown, USA"));
+  const address = "3620 N Pacific Hwy, Medford, OR 97501";
+  assert(footer.includes(address));
+  assert(
+    !visible.includes("Anytown") && !visible.includes("Placeholder address"),
+  );
+  assert((await page("/contact")).main.includes(address));
+  for (const slug of [
+    "alpinestars-andes-v4-drystar-jacket",
+    "agv-k6-s-helmet",
+    "revit-eclipse-2-womens-jacket",
+    "bell-mx-9-adventure-mips-helmet",
+  ]) {
+    assert(visible.includes(priceFor(slug)), "Missing home price for " + slug);
+  }
   assert(!footer.includes('href="tel:'));
   for (const [route, items] of categories) {
     assert(
@@ -172,13 +201,48 @@ try {
     const collection = await page(route);
     inquiryOnly(collection, route);
     assert(items.length, "Empty sourcing list for " + route);
+    const cards = collection.main
+      .split('<article class="gear-tile">')
+      .slice(1)
+      .map((c) => c.split("</article>")[0]);
+    assert.equal(cards.length, items.length);
     for (const { slug } of items) {
+      const url = route + "/" + slug;
+      const card = cards.find((c) => c.includes('href="' + url + '"'));
+      const price = priceFor(slug);
+      assert(card?.includes(price), "Missing card price for " + slug);
+      const detail = await page(url);
+      inquiryOnly(detail, url);
       assert(
-        collection.main.includes('href="' + route + "/" + slug),
-        "Missing " + slug,
+        detail.main.includes('<strong class="price">' + price + "</strong>"),
+        "Missing price for " + slug,
+      );
+      assert(
+        detail.main.includes("Check availability"),
+        "Missing inquiry control on " + slug,
       );
     }
-    const result = await page("/search?q=" + encodeURIComponent(items[0].slug));
+    const sorted = await page(route + "?order=low");
+    const prices = Array.from(
+      sorted.main.matchAll(/<strong class="price">\$([\d.,]+)<\/strong>/g),
+      (m) => Number(m[1].replaceAll(",", "")),
+    );
+    assert.equal(prices.length, items.length);
+    assert.deepEqual(
+      prices,
+      [...prices].sort((a, b) => a - b),
+    );
+    const search = "/search?q=" + encodeURIComponent(items[0].slug);
+    const result = await page(search);
+    assert(result.main.includes(priceFor(items[0].slug)));
+    assert(
+      !(await page(search + "&max=1")).main.includes(
+        'href="' + route + "/" + items[0].slug,
+      ),
+    );
+    assert(
+      (await page(search + "&min=1")).main.includes(priceFor(items[0].slug)),
+    );
     assert(
       result.main.includes('href="' + route + "/" + items[0].slug),
       "Missing inquiry search result for " + route,

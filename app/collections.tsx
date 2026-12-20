@@ -492,13 +492,25 @@ export function Listing({
   const heading = route === "search" && q ? "Results for “" + q + "”" : title;
   const guides = route === "search" && q.length >= 2 ? matchingBrands(q) : [];
   const byRequest =
-    !filterCount &&
+    !selectedFilters.length &&
+    !inStock &&
+    !onSale &&
     q &&
     ["search", "shop", "motorcycle", "motorcycle/helmets", "helmets"].includes(
       route,
     )
-      ? gear.filter((item) => matchesRequest(item, q))
+      ? gear.filter(
+          (item) =>
+            matchesRequest(item, q) &&
+            (min === undefined || item.priceCents >= min) &&
+            (max === undefined || item.priceCents <= max),
+        )
       : [];
+  if (filters.order === "low" || filters.order === "high")
+    byRequest.sort(
+      (a, b) =>
+        (a.priceCents - b.priceCents) * (filters.order === "low" ? 1 : -1),
+    );
   return (
     <>
       <section className="collection-heading">

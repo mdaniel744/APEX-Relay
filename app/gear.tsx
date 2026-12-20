@@ -13,6 +13,7 @@ import {
   labeledView,
 } from "../lib/sourcing";
 import { sortSizes } from "../lib/size-options";
+import { money } from "../lib/catalog";
 
 function GearTile({
   item,
@@ -59,6 +60,7 @@ function GearTile({
           {item.colors.length} {item.colors.length === 1 ? "color" : "colors"} ·{" "}
           {item.sizes.length} {item.sizes.length === 1 ? "size" : "sizes"}
         </div>
+        <strong className="price">{money(item.priceCents)}</strong>
         <div className="gear-link">
           Check availability <ChevronRight size={15} />
         </div>
@@ -117,7 +119,14 @@ export function GearCollection({
   initial: Record<string, string>;
 }) {
   const [query, setQuery] = useState(initial);
-  const { brand = "", type = "", color = "", size = "", q = "" } = query;
+  const {
+    brand = "",
+    type = "",
+    color = "",
+    size = "",
+    q = "",
+    order = "",
+  } = query;
   const route = requestCategory(items[0]);
   const jackets = route === jacketPath;
   function update(next: Record<string, string>) {
@@ -147,6 +156,11 @@ export function GearCollection({
       (v) => (!color || v.color === color) && (!size || v.size === size),
     ),
   );
+  if (order === "low" || order === "high") {
+    results.sort(
+      (a, b) => (a.priceCents - b.priceCents) * (order === "low" ? 1 : -1),
+    );
+  }
   function dropdown(label: string, key: string, options: string[]) {
     return (
       <label>
@@ -221,11 +235,24 @@ export function GearCollection({
           <Layers size={17} /> {results.length}{" "}
           {results.length === 1 ? "model" : "models"}
         </b>
-        {(q || brand || color || type || size) && (
-          <button className="under" onClick={() => update({})}>
-            Clear filters
-          </button>
-        )}
+        <div className="row wrapitems">
+          {(q || brand || color || type || size) && (
+            <button className="under" onClick={() => update({ order })}>
+              Clear filters
+            </button>
+          )}
+          <select
+            aria-label="Sort models"
+            value={order}
+            onChange={(event) =>
+              update({ ...query, order: event.target.value })
+            }
+          >
+            <option value="">Featured</option>
+            <option value="low">Price low to high</option>
+            <option value="high">Price high to low</option>
+          </select>
+        </div>
       </div>
       {results.length ? (
         <section className="gear-grid" aria-label={title}>

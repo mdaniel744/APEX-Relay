@@ -18,6 +18,7 @@ import {
   type SourcePhoto,
 } from "../lib/sourcing";
 import { Modal } from "./bag";
+import { money } from "../lib/catalog";
 import { CustomerReviews, Rating } from "./reviews";
 import { reviewSummary, type PublicReview } from "../lib/reviews";
 
@@ -351,8 +352,12 @@ export function GearDetail({
               "Be the first to review"
             )}
           </a>
-          <p>{gear.desc}</p>
         </div>
+        <div className="row spread wrapitems">
+          <strong className="price">{money(gear.priceCents)}</strong>
+          <b className="pdp-stock">By inquiry</b>
+        </div>
+        <p>{gear.desc}</p>
         {!!colors.length && (
           <div className="pdp-colors">
             <b>Color</b> <span className="gear-choice">{color}</span>
@@ -432,14 +437,14 @@ export function GearDetail({
             Available by inquiry
           </div>
           <p>
-            We’ll confirm the price, availability and delivery estimate for your
-            selection before you order.
+            Choose a color and size. We'll confirm availability and estimated
+            delivery before you order.
           </p>
           <a
             className="primary"
             href={"/contact?topic=" + encodeURIComponent(topic)}
           >
-            Request price and availability <ArrowRight size={18} aria-hidden />
+            Check availability <ArrowRight size={18} aria-hidden />
           </a>
         </div>
       </section>

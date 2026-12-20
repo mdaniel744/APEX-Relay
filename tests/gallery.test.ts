@@ -1,11 +1,62 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { importedProducts } from "../lib/imported-products";
-import { candidates, requestGear } from "../lib/gear-data";
+import {
+  candidates,
+  requestGear,
+  gearCards,
+  compactCards,
+} from "../lib/gear-data";
+import market from "../lib/gear-market.json";
+import { publicContact } from "../lib/business";
 import { requestPath, optionsFor } from "../lib/sourcing";
 import { withGallery } from "../lib/gallery";
 import existing from "../lib/existing-photo-sources.json";
 
+test("inquiry prices use exact model comparisons and stay consistent across the storefront", () => {
+  const quotes = new Map(Object.entries(market.quotes));
+  assert.equal(market.currency, "USD");
+  assert.deepEqual(
+    new Set(quotes.keys()),
+    new Set(requestGear.map((g) => g.slug)),
+  );
+  for (const gear of requestGear) {
+    const sample = quotes.get(gear.slug)!;
+    assert.equal(sample.length, 3);
+    assert.equal(
+      new Set(sample.map((q) => new URL(q.url).hostname.replace(/^www\./, "")))
+        .size,
+      sample.length,
+    );
+    assert(sample.every((q) => Number.isSafeInteger(q.cents) && q.cents > 0));
+    const mean = sample.reduce((sum, q) => sum + q.cents, 0) / sample.length;
+    assert.equal(gear.priceCents % 100, 99);
+    assert(Math.abs(gear.priceCents - mean * 0.97) <= 50, gear.slug);
+    assert(gear.priceCents < mean);
+    for (const cards of [gearCards, compactCards]) {
+      assert.equal(
+        cards.find((c) => c.slug === gear.slug)?.priceCents,
+        gear.priceCents,
+      );
+    }
+  }
+});
+test("saved placeholder addresses are replaced without changing staff contact details", () => {
+  const saved = {
+    company: "Apex Relay",
+    email: "shop@example.com",
+    phone: "",
+    hours: "",
+    address: "123 Example Street, Anytown, USA",
+  };
+  const updated = publicContact(saved);
+  assert.deepEqual(updated, { ...saved, address: publicContact().address });
+  assert.notEqual(updated.address, saved.address);
+  assert.equal(
+    publicContact({ ...saved, address: "New office" }).address,
+    "New office",
+  );
+});
 test("request-only models have unique paths, exact variants, and distinct photos", () => {
   const paths = new Set<string>();
   for (const gear of requestGear) {

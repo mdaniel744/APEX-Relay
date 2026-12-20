@@ -1,4 +1,4 @@
-import { interimAddress, type PublicContact } from "../lib/business";
+import type { PublicContact } from "../lib/business";
 import { Mail, Phone, Clock3, MapPin } from "lucide-react";
 export function ContactDetails({ details }: { details: PublicContact }) {
   const { company, email, phone, hours, address } = details;
@@ -9,12 +9,7 @@ export function ContactDetails({ details }: { details: PublicContact }) {
       {address && (
         <span>
           <MapPin aria-hidden />
-          <span className="address-lines">
-            {address === interimAddress && (
-              <small>Placeholder address · No mail or returns</small>
-            )}
-            {address}
-          </span>
+          <span className="address-lines">{address}</span>
         </span>
       )}
       {email && (

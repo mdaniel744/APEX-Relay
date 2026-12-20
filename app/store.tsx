@@ -306,8 +306,9 @@ export function Header({
                   )}
                   <span>
                     {item.brand} {item.model}
+                    <small className="search-stock">By inquiry</small>
                   </span>
-                  <small>By inquiry</small>
+                  <b>{money(item.priceCents)}</b>
                 </a>
               ))}
               {brandMatches.map((b) => (
