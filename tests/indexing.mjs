@@ -35,7 +35,10 @@ Object.assign(process.env, {
   DATABASE_URL: "",
   APEX_GOOGLE_FEED: "false",
 });
-const { rows } = catalog.catalogPlan(storage.initial().products, storeId);
+const { rows, media } = catalog.catalogPlan(
+  storage.initial().products,
+  storeId,
+);
 for (const r of [...rows.products, ...rows.product_families])
   r.status = "active";
 for (const r of rows.products) r.stock_quantity = 1;
@@ -62,6 +65,57 @@ try {
   for (const p of rows.product_families)
     assert(paths.has("/products/" + p.slug), p.slug);
   for (const p of rows.products) assert(skus.has(p.sku), p.sku);
+
+  // Exercise the SKU links exported by ECOM as well as the model URLs in the sitemap.
+  const full = process.env.APEX_CHECK_OFFERS === "1";
+  const offers = full ? rows.products : rows.products.slice(0, 1);
+  const families = new Map(rows.product_families.map((p) => [p.id, p.slug]));
+  const google = { headers: { "user-agent": "Googlebot" }, redirect: "manual" };
+  for (const { slug, sku, family_id } of offers) {
+    const route = "/products/" + slug;
+    const res = await local(localBase + route, google);
+    await res.arrayBuffer();
+    assert.equal(res.status, 308, route);
+    const url = new URL(res.headers.get("location"), localBase);
+    assert.equal(url.origin, localBase);
+    assert.equal(url.pathname, "/products/" + families.get(family_id));
+    assert.equal(url.searchParams.get("variant"), sku);
+    const detail = await local(url, google);
+    const html = (await detail.text()).split("</head>")[0];
+    assert.equal(detail.status, 200, sku);
+    assert.doesNotMatch(
+      detail.headers.get("x-robots-tag") || "",
+      /noindex|none/i,
+    );
+    assert.match(html, /<meta name="googlebot" content="index, follow/, sku);
+    assert.doesNotMatch(html, /<meta name="(?:googlebot|robots)"[^>]*noindex/i);
+  }
+  const images = [...media.keys()].filter((key) => key.includes("/gear/"));
+  assert(images.length > 0);
+  const files = full ? images : images.slice(0, 1);
+  for (const key of files) {
+    const file = key
+      .slice(key.indexOf("/gear/"))
+      .replace(/-[a-f0-9]{16}\.webp$/, ".webp");
+    const image = await local(localBase + file, {
+      headers: { "user-agent": "Googlebot-Image" },
+      redirect: "manual",
+    });
+    assert.equal(image.status, 200, file);
+    assert.equal(image.headers.get("content-type"), "image/webp");
+    assert.doesNotMatch(
+      image.headers.get("x-robots-tag") || "",
+      /noindex|noimageindex|none/i,
+    );
+    assert(Buffer.from(await image.arrayBuffer()).equals(media.get(key)), file);
+  }
+  console.log(
+    "Checked",
+    offers.length,
+    "ECOM redirects and landing pages and",
+    files.length,
+    "local product images.",
+  );
 } catch (error) {
   console.error(String(error).slice(0, 680));
   process.exitCode = 1;

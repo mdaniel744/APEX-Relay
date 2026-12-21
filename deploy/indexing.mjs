@@ -26,7 +26,19 @@ export async function auditIndexing(localBase = origin, local = fetch) {
     "No ECOM products available",
   );
   const robots = await fetchPage("/robots.txt");
-  assert(robots.includes("Allow: /") && !/^Disallow: \/\s*$/im.test(robots));
+  const groups = robots
+    .trim()
+    .toLowerCase()
+    .split(/\r?\n\s*\r?\n/);
+  for (const agent of ["googlebot", "googlebot-image"]) {
+    const rules = groups.filter((group) =>
+      group.split(/\r?\n/).includes("user-agent: " + agent),
+    );
+    assert.equal(rules.length, 1, "Expected a robots.txt group for " + agent);
+    assert.match(rules[0], /^allow: \/$/m, agent);
+    assert.doesNotMatch(rules[0], /^disallow: *\S/m, agent);
+  }
+  assert(!/^Disallow: \/\s*$/im.test(robots));
   assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
   const sitemap = await fetchPage("/sitemap.xml");
   const urls = Array.from(
