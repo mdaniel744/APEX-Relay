@@ -62,7 +62,7 @@ const second = {
   comment: "The vents worked well throughout a long session.",
 };
 const jacket = {
-  slug: "revit-eclipse-2-jacket",
+  slug: "revit-tornado-4-h2o-jacket",
   sku: "",
   name: "Sam Tester",
   email: "sam-test@example.invalid",
@@ -251,6 +251,7 @@ try {
   await moderate(id, "rejected", "deleted");
   assert.deepEqual(await queue(), []);
 
+  await submit({ ...jacket, slug: "revit-eclipse-2-jacket" }, 400);
   await submit(jacket);
   const jacketId = await pending(jacket, inquiryPath);
   await page(inquiryPath);

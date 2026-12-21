@@ -12,6 +12,9 @@ import sharp from "sharp";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const gear = path.join(root, "public", "gear");
 const lib = path.join(root, "lib");
+const hidden = new Set(
+  JSON.parse(await readFile(path.join(lib, "hidden-gear.json"), "utf8")),
+);
 const cache = process.env.CACHE_DIRECTORY
   ? path.join(process.env.CACHE_DIRECTORY, "gallery-images")
   : null;
@@ -238,6 +241,7 @@ for (const name of sources) {
     },
   );
   for (const { slug, photos = [] } of JSON.parse(rows)) {
+    if (hidden.has(slug)) continue;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 150)
       throw Error("Invalid gallery slug");
     if (!models.has(slug))

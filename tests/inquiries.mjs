@@ -14,8 +14,12 @@ const data = (name) =>
       "utf8",
     ),
   );
-const helmets = data("helmet-candidates");
-const jackets = [...data("jacket-research"), ...data("jacket-extra")];
+const hidden = new Set(data("hidden-gear"));
+const published = ({ slug }) => !hidden.has(slug);
+const helmets = data("helmet-candidates").filter(published);
+const jackets = [...data("jacket-research"), ...data("jacket-extra")].filter(
+  published,
+);
 const categories = [
   ["/motorcycle/jackets", jackets],
   ["/motorcycle/helmet-styles", helmets],
@@ -185,14 +189,24 @@ try {
   );
   assert((await page("/contact")).main.includes(address));
   for (const slug of [
-    "alpinestars-andes-v4-drystar-jacket",
+    "revit-tornado-4-h2o-jacket",
     "agv-k6-s-helmet",
-    "revit-eclipse-2-womens-jacket",
+    "alpinestars-stella-faster-v3-leather-jacket",
     "bell-mx-9-adventure-mips-helmet",
   ]) {
     assert(visible.includes(priceFor(slug)), "Missing home price for " + slug);
   }
   assert(!footer.includes('href="tel:'));
+  for (const slug of hidden) {
+    const category = slug.endsWith("-helmet") ? "helmet-styles" : "jackets";
+    const url = "/motorcycle/" + category + "/" + slug;
+    assert(!visible.includes(url), "Hidden home listing " + slug);
+    const res = await fetch(base + url, { redirect: "manual" });
+    await res.arrayBuffer();
+    assert.equal(res.status, 404, url);
+    const search = await page("/search?q=" + encodeURIComponent(slug));
+    assert(!search.main.includes('href="' + url), "Hidden search hit " + slug);
+  }
   for (const [route, items] of categories) {
     assert(
       visible.includes('href="' + route + '"'),
@@ -250,9 +264,9 @@ try {
   }
 
   await checkSelection(
-    "/motorcycle/jackets/revit-eclipse-2-jacket",
-    "Tarmac",
-    "4XL",
+    "/motorcycle/jackets/revit-tornado-4-h2o-jacket",
+    "Sand/Black",
+    "3XL",
   );
   await checkSelection(
     "/motorcycle/helmet-styles/agv-k1-s-helmet",
@@ -260,7 +274,7 @@ try {
     "2XL",
   );
   const invalid = await page(
-    "/motorcycle/jackets/revit-eclipse-2-jacket?color=Black&size=bad-size",
+    "/motorcycle/jackets/revit-tornado-4-h2o-jacket?color=Sand%2FBlack&size=bad-size",
   );
   assert(
     invalid.main.includes("Sizing%20help") &&

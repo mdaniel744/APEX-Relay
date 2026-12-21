@@ -3,6 +3,7 @@ import groupA from "./helmet-options-a.json";
 import groupB from "./helmet-options-b.json";
 import jackets from "./jacket-research.json";
 import moreJackets from "./jacket-extra.json";
+import hiddenGear from "./hidden-gear.json";
 import market from "./gear-market.json";
 import { preparedPhoto, preparedPhotos } from "./gallery";
 import {
@@ -16,6 +17,8 @@ import {
 } from "./sourcing";
 
 const options = new Map([...groupA, ...groupB].map((row) => [row.slug, row]));
+// Keep the research records, but withdraw the entire model if any view shows a person.
+const hidden = new Set(hiddenGear);
 export const candidates: GearCandidate[] = [
   ...helmets.map((h) => {
     const row = options.get(h.slug);
@@ -24,7 +27,7 @@ export const candidates: GearCandidate[] = [
   }),
   ...jackets,
   ...moreJackets,
-];
+].filter(({ slug }) => !hidden.has(slug));
 
 const comparisons = new Map(Object.entries(market.quotes));
 function inquiryPrice(slug: string) {

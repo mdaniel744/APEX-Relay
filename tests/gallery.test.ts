@@ -8,17 +8,28 @@ import {
   compactCards,
 } from "../lib/gear-data";
 import market from "../lib/gear-market.json";
+import hiddenGear from "../lib/hidden-gear.json";
 import { publicContact } from "../lib/business";
 import { requestPath, optionsFor } from "../lib/sourcing";
 import { withGallery } from "../lib/gallery";
 import existing from "../lib/existing-photo-sources.json";
 
+test("models with people in their photos stay off all storefront surfaces", () => {
+  const hidden = new Set(hiddenGear);
+  for (const items of [candidates, requestGear, gearCards, compactCards]) {
+    for (const { slug } of items) assert(!hidden.has(slug), slug);
+  }
+  for (const item of candidates) {
+    for (const photo of item.photos)
+      assert.doesNotMatch(photo.view, /on (model|rider)/i, item.slug);
+  }
+});
 test("inquiry prices use exact model comparisons and stay consistent across the storefront", () => {
   const quotes = new Map(Object.entries(market.quotes));
   assert.equal(market.currency, "USD");
   assert.deepEqual(
     new Set(quotes.keys()),
-    new Set(requestGear.map((g) => g.slug)),
+    new Set([...hiddenGear, ...requestGear.map((g) => g.slug)]),
   );
   for (const gear of requestGear) {
     const sample = quotes.get(gear.slug)!;

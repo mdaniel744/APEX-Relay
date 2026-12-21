@@ -79,9 +79,9 @@ export function RequestShelf({
   if (!gear.length) return null;
   const picks = home
     ? [
-        "alpinestars-andes-v4-drystar-jacket",
+        "revit-tornado-4-h2o-jacket",
         "agv-k6-s-helmet",
-        "revit-eclipse-2-womens-jacket",
+        "alpinestars-stella-faster-v3-leather-jacket",
         "bell-mx-9-adventure-mips-helmet",
       ].flatMap((slug) => gear.find((g) => g.slug === slug) ?? [])
     : gear;
