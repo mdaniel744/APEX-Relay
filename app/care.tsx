@@ -2,6 +2,13 @@ import { ArrowRight, ChevronRight, Truck, Package, Timer } from "lucide-react";
 import { money, titleFor } from "../lib/catalog";
 import { delivery, deliveryDays, freeGroundMinimum } from "../lib/commerce";
 import { policies } from "../lib/info";
+import { ContactDetails } from "./contact-details";
+import type { PublicContact } from "../lib/business";
+import {
+  customerCheckout,
+  paymentOptions,
+  holdsOnly,
+} from "../lib/payment-options";
 
 function Rates() {
   const options = [
@@ -84,10 +91,43 @@ const links = [
   "privacy",
   "accessibility",
 ];
-export function CarePage({ k, override }: { k: string; override?: string }) {
+function currentPayments() {
+  if (holdsOnly())
+    return "You can reserve available equipment free of charge for 24 hours. Online purchases are temporarily unavailable.\n\nReservations\nA reservation does not complete a purchase. We release the items automatically when it expires. Please do not send money. Contact customer care if you need help.";
+  const methods = paymentOptions();
+  const list = [
+    methods.bank === "invoice" &&
+      "Bank transfer by invoice\nPlace your order in US dollars and download the invoice on the confirmation page. Our team will send transfer instructions separately to your checkout email. Include your order number as the reference. Payment must clear within five days. Check the deadline on your order and contact us if you have a question before transferring funds.",
+    methods.bank === "live" &&
+      "Bank transfer\nUse the account details on your private order confirmation page. Include your order number as the reference. Payment must clear before the deadline on your order.",
+    methods.card === "live" &&
+      "Credit or debit card\nAfter order review, continue to the secure payment page to complete your purchase.",
+    methods.crypto === "live" &&
+      "Cryptocurrency\nUse the secure payment provider’s page and check the currency, amount and network before paying.",
+  ].filter(Boolean);
+  if (!list.length)
+    return "Online ordering is temporarily unavailable. Contact customer care about existing orders or product availability. Do not send funds.";
+  return [
+    "Check your final total in US dollars, including shipping and applicable tax, before placing your order.",
+    ...list,
+    ...policies.payments.split("\n\n").slice(1),
+  ].join("\n\n");
+}
+export function CarePage({
+  k,
+  override,
+  contact,
+}: {
+  k: string;
+  override?: string;
+  contact: PublicContact;
+}) {
   const about = k === "about";
   const title = titleFor(k);
-  const custom = override?.trim();
+  const custom =
+    k === "payments" && customerCheckout()
+      ? currentPayments()
+      : override?.trim();
   const [intro, ...blocks] = (custom || policies[k]).split(/\r?\n\s*\n/);
   const [primary, url, secondary, link] = actions[k] || [
     "Contact us",
@@ -120,6 +160,20 @@ export function CarePage({ k, override }: { k: string; override?: string }) {
       <div className="careLayout">
         <div className="careBody">
           {k === "shipping" && <Rates />}
+          {["about", "terms", "privacy", "payments"].includes(k) && (
+            <section className="careText">
+              <h2>
+                {contact.company
+                  ? "Seller and customer care"
+                  : "Apex Relay customer care"}
+              </h2>
+              <ContactDetails details={contact} />
+              <p>
+                For a return, request shipping instructions before mailing an
+                item. The return destination can vary by product.
+              </p>
+            </section>
+          )}
           {blocks.map((block, i) => {
             const lines = block.split(/\r?\n/);
             const heading =

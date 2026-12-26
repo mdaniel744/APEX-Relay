@@ -93,6 +93,7 @@ function render(p: Product, id: string) {
     compare: [],
     ready: true,
     inventoryUnavailable: false,
+    holdsOnly: false,
     warning: "",
     save() {},
     add() {},

@@ -1,5 +1,11 @@
 export const policies: Record<string, string> = {
-  about: `Apex Relay is an online motorsport store for drivers, motorcycle riders and pit crews. Shop by discipline, compare models and check fit before you order.
+  about: `Apex Relay is an online motorsport store for drivers, motorcycle riders and pit crews. We handle questions about fit, orders, delivery and returns.
+
+How to shop
+Choose a size and color on an equipment page to see the price and availability for that option. Jackets and helmets marked “Check availability” are offered by inquiry. Their prices are estimates. Sending an inquiry does not place an order or collect payment.
+
+Brands and products
+We list the manufacturer so you can identify each model. Brand names do not imply sponsorship or endorsement. Confirm sizing, fit and current event requirements before ordering safety equipment.
 
 Start with your event
 A karting weekend and a road race can call for different helmets, clothing and equipment. Start in the department for your discipline, then check the exact model and standard against your event’s current rules.
@@ -52,24 +58,15 @@ Wrong, damaged or defective equipment
 Stop using the item and contact us promptly. Keep all packaging and take photos of the item, part number and shipping label. Describe the issue in the form and keep the photos until we request them. We cover return shipping and arrange a replacement at our expense or refund the affected item and applicable original shipping. For faults discovered later, see Warranty and product issues.
 
 Refunds
-Once the return arrives, we check its condition and contents against the request. We’ll explain any issue that affects approval. We issue approved refunds within five business days of inspection, including applicable tax. Card refunds go back to the original card. For bank or cryptocurrency orders we verify the repayment route with you before releasing funds. Never send card details, passwords or wallet recovery phrases in a request.
+Once the return arrives, we check its condition and contents against the request. We’ll explain any issue that affects approval. We issue approved refunds within five business days of inspection, including applicable tax. We return payments to the original payment method where possible. For bank transfers we verify repayment details before releasing funds. Never share banking passwords or login codes.
 Your bank or payment provider may need additional time to post the credit. If a refund is missing, contact us with the order and return references. This policy does not limit your rights under applicable law.`,
-  payments: `Review your order in US dollars and check the payment instructions for credit card, bank transfer or cryptocurrency before sending funds.
+  payments: `Check the total in US dollars and the payment method shown at checkout before placing your order.
 
-Order total and status
-Checkout lists the items, delivery cost, applicable taxes and total. Choose an available method and review the amount before submitting. Selecting a method or receiving an order number alone does not charge you. Check the order’s payment status before trying again.
-
-Credit card
-Use the secure payment page linked from your order when available. Enter your card information there. If you leave the page before payment completes, check your order status before making another attempt.
-
-Bank transfer
-Use the bank instructions on your order, include the order number as the transfer reference and send the exact amount shown. Allow time for your bank to complete the transfer. We confirm receipt before shipping.
-
-Cryptocurrency
-Use the checkout provider’s payment page for the current amount, supported currency, network and expiry time. Verify all four before authorizing a transfer. If the quote expires or a payment is pending, check the order and contact us before paying again.
+Order status
+Keep your order number and private tracking link. An order confirmation is separate from a payment receipt. We ship after payment is confirmed.
 
 Payment questions
-If instructions are unavailable, wait for confirmation before sending funds. Never share a full card number, security code, login code or wallet recovery phrase with support. Send the order reference and describe what you saw on the payment page.`,
+Contact customer care with your order number if you need help. Never send passwords or login codes to support.`,
   warranty: `Report a fault with your racing equipment, identify the exact model and find out which documents you need for a manufacturer warranty review.
 
 What coverage applies
@@ -86,7 +83,7 @@ Choosing equipment
 Review the model, selected size, color, quantity and included parts. Check event rules and the manufacturer’s fit and installation requirements before use. Product guides are a starting point. Consult a qualified fitter or installer for equipment that needs professional fitting.
 
 Orders and prices
-Prices are in US dollars. Review the delivery address, final total and available payment instructions before submitting. The order reference confirms receipt. Payment and dispatch are recorded separately. If an item becomes unavailable or we find a price error, we’ll contact you before substituting an item or changing the price. You may decline the change and receive a refund for any amount already paid for the canceled item.
+Prices are in US dollars. Review the delivery address, final total and payment terms before submitting. The order reference confirms receipt. Payment and dispatch are recorded separately. If an item becomes unavailable or we find a price error, we’ll contact you before substituting an item or changing the price. You may decline the change and receive a refund for any amount already paid for the canceled item.
 
 Changes and cancellations
 Send your order reference as soon as you need a change. We will check whether the order can still be amended before dispatch. For shipped orders, follow our returns process. For custom work, review the measurements, design, price and timeline in your quote before approving production.

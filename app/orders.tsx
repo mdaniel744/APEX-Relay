@@ -38,6 +38,7 @@ import { ask, message } from "./request";
 import type { ReviewOption } from "../lib/reviews";
 import { OrderReviews } from "./reviews";
 import { sizeLabel } from "../lib/size-options";
+import { deliveryWindow, downloadInvoice } from "../lib/invoice";
 
 type Totals = Omit<ReturnType<typeof quote>, "usage">;
 type Summary = Pick<
@@ -48,6 +49,8 @@ type Summary = Pick<
     token: string;
     reviewOptions?: ReviewOption[];
     method?: PaymentMethod;
+    invoiceSeller?: PublicContact;
+    billing?: Address;
     bank?: BankInstructions;
     processing?: boolean;
   };
@@ -88,6 +91,21 @@ function AddressForm({
   return (
     <div className="purchase-fields">
       {fields.map(([k, label, ac, max, min]) => {
+        if (billing && (k === "state" || k === "zip")) {
+          const region = k === "state";
+          return (
+            <label className={"purchase-field-" + k} key={k}>
+              {region ? "Region (optional)" : "Postal code (optional)"}
+              <input
+                name={"billing-" + k}
+                autoComplete={"billing " + ac}
+                maxLength={region ? 90 : 24}
+                value={a[k]}
+                onChange={(e) => update({ ...a, [k]: e.target.value })}
+              />
+            </label>
+          );
+        }
         const name = (billing ? "billing-" : "") + k;
         const complete = (billing ? "billing " : "shipping ") + ac;
         return (
@@ -125,10 +143,25 @@ function AddressForm({
           </label>
         );
       })}
-      <label className="purchase-field-country">
-        Country
-        <input readOnly value="United States" />
-      </label>
+      {billing ? (
+        <label className="purchase-field-address">
+          Country or territory
+          <input
+            name="billing-country"
+            required
+            minLength={2}
+            maxLength={90}
+            autoComplete="billing country-name"
+            value={a.country ?? ""}
+            onChange={(e) => update({ ...a, country: e.target.value })}
+          />
+        </label>
+      ) : (
+        <label className="purchase-field-country">
+          Country
+          <input readOnly value="United States" />
+        </label>
+      )}
     </div>
   );
 }
@@ -140,9 +173,9 @@ function AddressLines({ value: a }: { value: Address }) {
       {a.company && <span>{a.company}</span>}
       <span>{[a.address, a.extra].filter(Boolean).join(", ")}</span>
       <span>
-        {a.city}, {a.state} {a.zip}
+        {[a.city, a.state].filter(Boolean).join(", ")} {a.zip}
       </span>
-      <span>United States</span>
+      <span>{a.country || "United States"}</span>
     </address>
   );
 }
@@ -182,7 +215,9 @@ function OrderLines({
                 )}
                 <small>
                   {l.color}
-                  {l.size !== "One" ? " · " + (p ? sizeLabel(p, l.size) : l.size) : ""}
+                  {l.size !== "One"
+                    ? " · " + (p ? sizeLabel(p, l.size) : l.size)
+                    : ""}
                 </small>
                 {l.parts.map((part, k) => (
                   <small key={k}>{part}</small>
@@ -242,10 +277,13 @@ function orderMethod(o: Summary) {
   );
 }
 function paymentName(o: Summary) {
+  if (o.payment === "offline") return "Reservation";
   const method = orderMethod(o);
   return method ? paymentLabels[method] : "Payment not specified";
 }
 function paymentCopy(method: PaymentMethod, mode: PaymentMode) {
+  if (mode === "invoice")
+    return "Download your invoice after placing the order. Our team will email bank instructions separately. Payment must clear within five days. Shipping starts after confirmation.";
   if (mode === "offline") {
     const guidance = {
       bank: "Wait for confirmed bank details before transferring money.",
@@ -295,8 +333,8 @@ function PaymentChoices({
       {paymentChoices.map((method) => {
         const Icon = paymentIcons[method];
         const mode = methods[method];
-        const disabled = publicStore && mode !== "live";
-        const active = selected === method && !disabled;
+        if (publicStore && mode !== "live" && mode !== "invoice") return null;
+        const active = selected === method;
         return (
           <label key={method} className="purchase-pay-choice">
             <input
@@ -305,11 +343,8 @@ function PaymentChoices({
               required
               value={method}
               checked={active}
-              disabled={disabled}
               aria-label={paymentLabels[method]}
-              aria-describedby={
-                active || disabled ? "payment-hint-" + method : undefined
-              }
+              aria-describedby={active ? "payment-hint-" + method : undefined}
               onChange={() => choose(method)}
             />
             <span className="purchase-pay-icon">
@@ -317,11 +352,9 @@ function PaymentChoices({
             </span>
             <span>
               <b>{paymentLabels[method]}</b>
-              {(active || disabled) && (
+              {active && (
                 <small id={"payment-hint-" + method}>
-                  {disabled
-                    ? "Currently unavailable"
-                    : paymentCopy(method, mode)}
+                  {paymentCopy(method, mode)}
                 </small>
               )}
             </span>
@@ -454,10 +487,13 @@ export function Checkout({
   publicStore: boolean;
   taxRates?: Record<string, number>;
 }) {
-  const { cart, all, ready, save } = useStore();
+  const { cart, all, ready, save, holdsOnly } = useStore();
   const [selected, choose] = useState<PaymentMethod>(() =>
     publicStore
-      ? (paymentChoices.find((method) => methods[method] === "live") ?? "bank")
+      ? (paymentChoices.find(
+          (method) =>
+            methods[method] === "live" || methods[method] === "invoice",
+        ) ?? "bank")
       : methods.card === "offline"
         ? "bank"
         : "card",
@@ -465,7 +501,8 @@ export function Checkout({
   const mode = methods[selected];
   const hosted = selected !== "bank" && mode !== "offline";
   const PaymentIcon = paymentIcons[selected];
-  const unavailableMethod = publicStore && mode !== "live";
+  const unavailableMethod =
+    publicStore && !holdsOnly && mode !== "live" && mode !== "invoice";
   const [a, addr] = useState<Address>(blank),
     [b, bill] = useState<Address>(blank),
     [same, toggle] = useState(true),
@@ -510,6 +547,24 @@ export function Checkout({
   }, [cartSignature]);
   if (!ready) return <p role="status">Loading cart…</p>;
   if (!cart.length) return <CartEmpty />;
+  if (unavailableMethod)
+    return (
+      <section className="purchase-shell stack">
+        <h1>Ordering is temporarily unavailable</h1>
+        <p>
+          Your items are saved in this browser. Contact customer care for help
+          with availability. No payment or order has been taken.
+        </p>
+        <div className="row wrapitems">
+          <a className="primary" href="/contact?topic=Order">
+            Contact customer care
+          </a>
+          <a className="under" href="/cart">
+            Return to cart
+          </a>
+        </div>
+      </section>
+    );
   const isFreight = cart.some((l) => isFreightItem(byId(all, l.id)));
   const expedited = !isFreight && express;
   let totals: Totals | undefined,
@@ -528,7 +583,10 @@ export function Checkout({
   } catch (e) {
     reason = message(e);
   }
-  const unavailableTax = mode === "live" && !!a.state && !!totals?.taxPending;
+  const unavailableTax =
+    (mode === "live" || mode === "invoice") &&
+    !!a.state &&
+    !!totals?.taxPending;
   const overCryptoLimit =
     selected === "crypto" &&
     hosted &&
@@ -585,6 +643,10 @@ export function Checkout({
         fail("Enter a full name, street address and city for each address.");
         return;
       }
+      if (!same && (b.country?.trim().length ?? 0) < 2) {
+        fail("Enter your billing country or territory.");
+        return;
+      }
       if (isFreight && /p\.?\s*o\.?\s*box/i.test(a.address)) {
         fail(
           "Freight delivery needs a street address. Please replace the PO box.",
@@ -612,6 +674,7 @@ export function Checkout({
       method: selected,
       mode,
       agree: agreed,
+      holdOnly: holdsOnly,
     };
     try {
       if (localStorage.getItem("relay.bag") !== cartSignature)
@@ -651,7 +714,13 @@ export function Checkout({
     <section className="purchase-shell">
       <div className="purchase-title">
         <h1 tabIndex={-1} ref={heading}>
-          {reviewing ? "Review your order" : "Guest checkout"}
+          {holdsOnly
+            ? reviewing
+              ? "Review your reservation"
+              : "Reserve for 24 hours"
+            : reviewing
+              ? "Review your order"
+              : "Guest checkout"}
         </h1>
         <div aria-label="Checkout progress" className="purchase-steps">
           <a href="/cart">Cart</a>
@@ -668,6 +737,13 @@ export function Checkout({
           <span aria-current={reviewing ? "step" : undefined}>Review</span>
         </div>
       </div>
+      {holdsOnly && (
+        <p className="note">
+          This is a free 24-hour hold. Online purchases are temporarily
+          unavailable. We will release the items automatically when the hold
+          ends. Please do not send money.
+        </p>
+      )}
       {pending && (
         <p className="note">
           You have an order awaiting payment for these items.{" "}
@@ -723,29 +799,37 @@ export function Checkout({
                   </div>
                 )}
               </section>
-              <section>
-                <div className="row spread">
-                  <h2>Payment method</h2>
-                  <button
-                    id="change-payment"
-                    type="button"
-                    className="under"
-                    disabled={busy}
-                    onClick={() => changeStage("", true)}
-                  >
-                    Change
-                  </button>
-                </div>
-                <div className="purchase-pay-selected">
-                  <span className="purchase-pay-icon">
-                    <PaymentIcon size={21} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <b>{paymentLabels[selected]}</b>
-                    <small>{paymentCopy(selected, mode)}</small>
+              {!holdsOnly && (
+                <section>
+                  <div className="row spread">
+                    <h2>Payment method</h2>
+                    <button
+                      hidden={
+                        publicStore &&
+                        Object.values(methods).filter(
+                          (m) => m === "live" || m === "invoice",
+                        ).length <= 1
+                      }
+                      id="change-payment"
+                      type="button"
+                      className="under"
+                      disabled={busy}
+                      onClick={() => changeStage("", true)}
+                    >
+                      Change
+                    </button>
                   </div>
-                </div>
-              </section>
+                  <div className="purchase-pay-selected">
+                    <span className="purchase-pay-icon">
+                      <PaymentIcon size={21} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <b>{paymentLabels[selected]}</b>
+                      <small>{paymentCopy(selected, mode)}</small>
+                    </div>
+                  </div>
+                </section>
+              )}
             </>
           ) : (
             <>
@@ -835,24 +919,26 @@ export function Checkout({
                   )}
                 </section>
               )}
-              <section>
-                <h2 id="payment-title">Payment method</h2>
-                <PaymentChoices
-                  selected={selected}
-                  methods={methods}
-                  choose={(method) => {
-                    choose(method);
-                    fail("");
-                  }}
-                  publicStore={publicStore}
-                />
-              </section>
+              {!holdsOnly && (
+                <section>
+                  <h2 id="payment-title">Payment method</h2>
+                  <PaymentChoices
+                    selected={selected}
+                    methods={methods}
+                    choose={(method) => {
+                      choose(method);
+                      fail("");
+                    }}
+                    publicStore={publicStore}
+                  />
+                </section>
+              )}
             </>
           )}
         </div>
         <aside className="purchase-summary">
           <div className="row spread">
-            <h2>Order summary</h2>
+            <h2>{holdsOnly ? "Estimated cost" : "Order summary"}</h2>
             <a className="under" href="/cart">
               Edit cart
             </a>
@@ -864,17 +950,7 @@ export function Checkout({
               {reason}
             </p>
           )}
-          {!unavailableMethod && (
-            <PaymentSummary name={paymentLabels[selected]} />
-          )}
-          {unavailableMethod && (
-            <p className="error" role="alert">
-              Checkout is currently unavailable.{" "}
-              <a className="under" href="/support">
-                Contact support
-              </a>
-            </p>
-          )}
+          {!holdsOnly && <PaymentSummary name={paymentLabels[selected]} />}
           {overCryptoLimit && (
             <p className="error" role="alert">
               Cryptocurrency payments are limited to {money(CRYPTO_LIMIT_CENTS)}{" "}
@@ -884,7 +960,8 @@ export function Checkout({
           )}
           {unavailableTax && (
             <p role="alert" className="error">
-              Payment isn’t available for this state.{" "}
+              We can’t confirm tax for this delivery address. Your cart is
+              saved.{" "}
               <a className="under" href="/support">
                 Contact support
               </a>
@@ -897,8 +974,14 @@ export function Checkout({
             <label className="check purchase-consent">
               <input type="checkbox" required name="agree" />
               <span>
-                I’ve checked the items, sizes, delivery address and{" "}
-                {totals?.taxPending ? "amount before tax" : "order total"}.
+                {holdsOnly ? (
+                  "I understand this is a free reservation and no payment will be taken."
+                ) : (
+                  <>
+                    I’ve checked the items, sizes, delivery address and{" "}
+                    {totals?.taxPending ? "amount before tax" : "order total"}.
+                  </>
+                )}
               </span>
             </label>
           )}
@@ -918,12 +1001,16 @@ export function Checkout({
           >
             {reviewing && hosted && <LockKeyhole size={17} />}
             {busy
-              ? "Submitting order…"
-              : !reviewing
-                ? "Review order"
-                : !hosted
-                  ? "Place order"
-                  : "Continue to Stripe"}
+              ? "Submitting…"
+              : holdsOnly
+                ? reviewing
+                  ? "Reserve for 24 hours"
+                  : "Review reservation"
+                : !reviewing
+                  ? "Review order"
+                  : !hosted
+                    ? "Place order"
+                    : "Continue to Stripe"}
             {(!reviewing || !hosted) && <ArrowRight size={17} />}
           </button>
           {reviewing ? (
@@ -937,7 +1024,11 @@ export function Checkout({
               Back to delivery
             </button>
           ) : (
-            <small>Review your details before placing your order.</small>
+            <small>
+              {holdsOnly
+                ? "You can cancel your hold at any time."
+                : "Review your details before placing your order."}
+            </small>
           )}
         </aside>
       </form>
@@ -947,7 +1038,10 @@ export function Checkout({
 
 function statusName(o: Summary) {
   if (o.state === "Pending" && o.processing) return "Payment processing";
-  if (o.state === "Pending") return "Awaiting payment";
+  if (o.state === "Pending")
+    return o.payment === "offline"
+      ? "Reserved · no payment taken"
+      : "Awaiting payment";
   return o.state;
 }
 function statusTitle(o: Summary, done: boolean) {
@@ -959,7 +1053,8 @@ function statusTitle(o: Summary, done: boolean) {
     case "Failed":
       return "Payment failed";
     case "Pending":
-      return o.payment === "offline" || o.method === "bank"
+      if (o.payment === "offline") return "Reservation received";
+      return o.method === "bank"
         ? "Order received"
         : done || o.processing
           ? "Checking payment"
@@ -1083,7 +1178,8 @@ export function Orders({
     processOrder(false);
   }
   const pending = o?.state === "Pending",
-    bankTransfer = o?.method === "bank" && o.payment === "live",
+    invoice = o?.payment === "invoice",
+    bankTransfer = o?.method === "bank" && (o.payment === "live" || invoice),
     offline = o?.payment === "offline";
   const path = o
     ? resumePath(o.id) + "&token=" + encodeURIComponent(o.token)
@@ -1142,7 +1238,9 @@ export function Orders({
                     {v.payment === "test" ? "· Test" : ""}
                   </small>
                   <small>{paymentName(v)}</small>
-                  {v.reviewOptions?.some(item => item.status === "available") && <small className="under">Review your gear</small>}
+                  {v.reviewOptions?.some(
+                    (item) => item.status === "available",
+                  ) && <small className="under">Review your gear</small>}
                 </div>
                 <b>{money(v.total)}</b>
                 <ArrowRight size={17} />
@@ -1193,15 +1291,49 @@ export function Orders({
             {o.payment === "test" && (
               <p>Stripe test order. No real payment has been taken.</p>
             )}
+            {invoice && o.invoiceSeller && (
+              <div className="stack">
+                {pending && (
+                  <p>
+                    We’ll email your bank transfer instructions separately. Use{" "}
+                    <b>{o.id}</b> as your reference. Payment must clear by{" "}
+                    <b>{orderDate(o.expires, true)}</b>. If you’ve paid, wait
+                    for confirmation and do not send a second transfer.
+                  </p>
+                )}
+                {pending && <p>Estimated delivery in {deliveryWindow(o)}.</p>}
+                <div className="row wrapitems">
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => downloadInvoice(o)}
+                  >
+                    Download invoice
+                  </button>
+                  <a
+                    className="under"
+                    href={
+                      "mailto:" +
+                      o.invoiceSeller.email +
+                      "?subject=" +
+                      encodeURIComponent("Invoice " + o.id)
+                    }
+                  >
+                    Invoice help
+                  </a>
+                </div>
+              </div>
+            )}
             {pending && offline && (
               <p>
                 No payment has been taken. Your items are reserved until{" "}
-                <b>{orderDate(o.expires, true)}</b>. The store must confirm{" "}
-                {o.taxPending ? "tax and " : ""}payment before shipping.
+                <b>{orderDate(o.expires, true)}</b>. This hold expires
+                automatically. Please do not transfer funds.
               </p>
             )}
             {pending &&
               bankTransfer &&
+              !invoice &&
               (o.bank && !o.taxPending ? (
                 <TransferDetails bank={o.bank} order={o} />
               ) : (
@@ -1347,7 +1479,7 @@ export function Orders({
                 Request a return
               </a>
             )}
-            {pending && offline && !confirming && (
+            {pending && (offline || invoice) && !confirming && (
               <button
                 type="button"
                 className="under"
@@ -1357,9 +1489,12 @@ export function Orders({
               </button>
             )}
           </div>
-          {pending && offline && confirming && (
+          {pending && (offline || invoice) && confirming && (
             <div className="note stack">
               <b>Cancel this order and release all reserved items?</b>
+              {invoice && (
+                <p>If you already sent funds, contact customer care instead.</p>
+              )}
               <div className="row wrapitems">
                 <button
                   id="confirm-cancel"
@@ -1388,7 +1523,7 @@ export function Orders({
         <aside className="purchase-summary">
           <h2>Order summary</h2>
           <OrderLines data={o} />
-          <PaymentSummary name={paymentName(o)} />
+          {!offline && <PaymentSummary name={paymentName(o)} />}
         </aside>
       </div>
     </section>

@@ -16,6 +16,7 @@ import {
   confirmBankReceipt,
   settledForShipping,
   canOffer,
+  holdsOnly,
 } from "../../../lib/payment-options";
 import { CRYPTO_LIMIT_CENTS } from "../../../lib/commerce";
 import { isVerified } from "../../../lib/publication";
@@ -49,6 +50,7 @@ const address = z.object({
   city: z.string().trim().min(2).max(90),
   zip: z.string().regex(/^\d{5}(-\d{4})?$/),
   state: z.string().refine((x) => states.includes(x)),
+  country: z.literal("United States").optional(),
   company: z.string().max(100).optional(),
   phone: z
     .string()
@@ -65,12 +67,18 @@ const line = z.object({
 const check = z.object({
   lines: z.array(line).min(1).max(80),
   address,
-  billing: address.optional(),
+  billing: address
+    .extend({
+      country: z.string().trim().min(2).max(90).default("United States"),
+      state: z.string().trim().max(90).default(""),
+      zip: z.string().trim().max(24).default(""),
+    })
+    .optional(),
   express: z.boolean(),
   total: z.number().int().positive(),
   key: z.uuid(),
   method: z.enum(["card", "bank", "crypto"]),
-  mode: z.enum(["offline", "test", "live"]),
+  mode: z.enum(["offline", "test", "live", "invoice"]),
   agree: z.literal(true),
 });
 const ticket = z.object({
@@ -115,6 +123,10 @@ const view = (o: Order) => ({
   payment: o.payment,
   processing: !!o.pendingIntent,
   bank: bankInstructions(o),
+  ...(o.payment === "invoice" && {
+    invoiceSeller: o.invoiceSeller,
+    billing: o.billing || o.address,
+  }),
   expires: o.expires,
   state: o.state,
   tracking: o.tracking,
@@ -124,7 +136,8 @@ const view = (o: Order) => ({
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
   const methods = paymentOptions();
-  const hasLive = Object.values(methods).includes("live");
+  const hasLive =
+    Object.values(methods).includes("live") || methods.bank === "invoice";
   if (
     (origin && URL.parse(origin)?.host !== req.headers.get("host")) ||
     (hasLive && origin !== checkoutOrigin())
@@ -364,7 +377,13 @@ export async function POST(req: NextRequest) {
     if (a === "checkout") {
       const c = check.parse(body);
       const mode = methods[c.method];
-      if (c.mode !== mode || !canOffer(mode))
+      const hold =
+        holdsOnly() &&
+        c.method === "bank" &&
+        mode === "offline" &&
+        body.holdOnly === true &&
+        origin === checkoutOrigin();
+      if (c.mode !== mode || (!hold && !canOffer(mode)))
         throw Error(
           "Payment options changed. Refresh checkout before continuing.",
         );
@@ -403,6 +422,20 @@ export async function POST(req: NextRequest) {
           throw Error(
             "Your total changed. Refresh and review it before continuing.",
           );
+        if (mode === "invoice") {
+          if (
+            source.mode !== "ecom" ||
+            c.method !== "bank" ||
+            totals.taxPending
+          )
+            throw Error(
+              "We cannot issue an invoice for this destination. Contact the store.",
+            );
+          for (const id of Object.keys(totals.usage)) {
+            if (!byId(all, id)?.variants.find((v) => v.id === id && v.listing))
+              throw Error("Please refresh the store to confirm inventory.");
+          }
+        }
         if (mode === "live") {
           if (totals.taxPending)
             throw Error(
@@ -444,6 +477,9 @@ export async function POST(req: NextRequest) {
           requestHash,
           owner,
           payment: mode,
+          ...(mode === "invoice" && {
+            invoiceSeller: publicContact(s.business),
+          }),
           method: c.method,
           ...(c.method === "bank" && mode === "live"
             ? { bankFingerprint: bankFingerprint() }
@@ -462,12 +498,16 @@ export async function POST(req: NextRequest) {
           totals,
           refund: 0,
           state: "Pending",
-          policy: "checkout-v2",
+          policy: hold ? "reservation-v1" : "checkout-v2",
         };
         delete s.backup;
         s.orders.unshift(order);
         if (mode === "offline" || c.method === "bank")
-          notice(s, order.address.email, "Awaiting payment " + order.id);
+          notice(
+            s,
+            order.address.email,
+            (hold ? "Item hold " : "Awaiting payment ") + order.id,
+          );
         audit(s, "Pending " + c.method + " " + mode + " " + order.id);
         return order;
       });

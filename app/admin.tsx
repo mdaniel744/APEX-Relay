@@ -8,6 +8,7 @@ import { ask, message } from "./request";
 import { policies } from "../lib/info";
 import { ProductResearch, type HelmetCandidate } from "./research";
 import { ReviewDesk } from "./reviews";
+import { downloadInvoice } from "../lib/invoice";
 type Panel = State & {
   candidates: HelmetCandidate[];
   liveInventory?: { sku: string; name: string; price: number; stock: number }[];
@@ -683,6 +684,51 @@ export function Admin() {
             <p>
               {Object.values(o.address).join(" ")} · Refunded {money(o.refund)}
             </p>
+            {o.payment === "invoice" && o.invoiceSeller && (
+              <div className="row wrapitems">
+                <button
+                  className="secondary"
+                  type="button"
+                  onClick={() =>
+                    downloadInvoice({
+                      ...o,
+                      ...o.totals,
+                      billing: o.billing || o.address,
+                    })
+                  }
+                >
+                  Download invoice
+                </button>
+                {o.state === "Pending" && (
+                  <a
+                    className="under"
+                    href={
+                      "mailto:" +
+                      encodeURIComponent(o.address.email).replace("%40", "@") +
+                      "?subject=" +
+                      encodeURIComponent("Apex Relay • Invoice " + o.id) +
+                      "&body=" +
+                      encodeURIComponent(
+                        "Thank you for your order. Your invoice total is " +
+                          money(o.totals.total) +
+                          " USD. Please use " +
+                          o.id +
+                          " as the bank transfer reference.\n\n",
+                      )
+                    }
+                  >
+                    Prepare payment email
+                  </a>
+                )}
+                {o.state === "Pending" && (
+                  <small>
+                    Attach the invoice and add verified bank instructions before
+                    sending from the store mailbox. Verify receipt before
+                    shipping.
+                  </small>
+                )}
+              </div>
+            )}
             {o.totals.lines.map((l, i) => (
               <p key={i}>
                 {l.qty} × {l.id} {l.parts.join(" / ")}
@@ -721,7 +767,7 @@ export function Admin() {
             </p>
 
             {o.method === "bank" &&
-              o.payment === "live" &&
+              (o.payment === "live" || o.payment === "invoice") &&
               o.state === "Pending" &&
               s.role === "admin" && (
                 <details className="stack box">
@@ -784,17 +830,18 @@ export function Admin() {
                   </form>
                 </details>
               )}
-            {((o.payment === "live" &&
+            {(((o.payment === "live" || o.payment === "invoice") &&
               (o.method === "bank" ? !!o.bankReceipt : !!o.intent) &&
               (o.state === "Paid" || o.state === "Shipped")) ||
-              (o.payment === "offline" && o.state === "Pending")) &&
+              ((o.payment === "offline" || o.payment === "invoice") &&
+                o.state === "Pending")) &&
               s.role === "admin" && (
                 <form
                   className="row wrapitems"
                   onSubmit={(e) => {
                     const d = fields(e);
                     if (
-                      o.payment === "offline" &&
+                      (o.payment === "offline" || o.payment === "invoice") &&
                       !window.confirm(
                         "Cancel this unpaid order and release stock?",
                       )

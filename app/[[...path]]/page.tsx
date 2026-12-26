@@ -3,9 +3,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ecomDestination } from "../../lib/ecom-links";
 import { cache } from "react";
 import { headers } from "next/headers";
-import { paymentOptions } from "../../lib/payment-options";
+import {
+  paymentOptions,
+  customerCheckout,
+  holdsOnly,
+} from "../../lib/payment-options";
 import { salesTaxRates } from "../../lib/payments";
-import { origin, publicStore, searchEnabled } from "../../lib/publication";
+import { origin, searchEnabled } from "../../lib/publication";
 import { GearCollection } from "../gear";
 import { GearDetail } from "../gear-detail";
 import {
@@ -214,7 +218,7 @@ export default async function Page({ params, searchParams }: Props) {
       ]
     : p
       ? [
-          productSchema(p, products, base, reviews[p.slug]),
+          productSchema(p, products, base, reviews[p.slug], !holdsOnly()),
           breadcrumbSchema(base, k, p),
         ]
       : brand
@@ -238,6 +242,15 @@ export default async function Page({ params, searchParams }: Props) {
                   "@type": "WebSite",
                   name: "Apex Relay",
                   url: base + "/",
+                  publisher: {
+                    "@type": "OnlineStore",
+                    name: "Apex Relay",
+                    url: base + "/",
+                    ...(contact.company ? { legalName: contact.company } : {}),
+                    ...(contact.email ? { email: contact.email } : {}),
+                    ...(contact.address ? { address: contact.address } : {}),
+                    ...(contact.phone ? { telephone: contact.phone } : {}),
+                  },
                 },
               ]
             : k.startsWith("guides/")
@@ -293,9 +306,7 @@ export default async function Page({ params, searchParams }: Props) {
       return (
         <Checkout
           methods={paymentOptions()}
-          publicStore={
-            publicStore() || process.env.APEX_LIVE_PAYMENTS === "true"
-          }
+          publicStore={customerCheckout()}
           taxRates={salesTaxRates()}
         />
       );
@@ -342,7 +353,7 @@ export default async function Page({ params, searchParams }: Props) {
     if (["fit-guides", "special-orders"].includes(k))
       return <Directory k={k} />;
     if (Object.hasOwn(policies, k))
-      return <CarePage k={k} override={overrides[k]} />;
+      return <CarePage k={k} override={overrides[k]} contact={contact} />;
     const guide = k.split("/")[1];
     if (k === "guides/" + guide && Object.hasOwn(guides, guide))
       return <TextPage k={guide} text={guides[guide]} />;
@@ -372,7 +383,7 @@ export default async function Page({ params, searchParams }: Props) {
       : products.some((p) => group(p, slide.href.slice(1))),
   );
   return (
-    <StoreProvider all={products} revision={revision}>
+    <StoreProvider all={products} revision={revision} holdsOnly={holdsOnly()}>
       {schema.map((item, i) => (
         <script
           key={i}

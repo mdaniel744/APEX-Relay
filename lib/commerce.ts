@@ -18,15 +18,16 @@ export type Address = {
   city: string;
   state: string;
   zip: string;
+  country?: string;
   company?: string;
   phone?: string;
 };
-export type PaymentMode = "offline" | "test" | "live";
+export type PaymentMode = "offline" | "test" | "live" | "invoice";
 export const CRYPTO_LIMIT_CENTS = 1_000_000;
 export type PaymentMethod = "card" | "bank" | "crypto";
 export type PaymentOptions = {
   card: PaymentMode;
-  bank: "offline" | "live";
+  bank: "offline" | "live" | "invoice";
   crypto: PaymentMode;
 };
 export type BankInstructions = {
@@ -39,6 +40,7 @@ export type BankInstructions = {
 export type Order = {
   ecomStoreId?: string;
   method?: PaymentMethod;
+  invoiceSeller?: import("./business").PublicContact;
   bankFingerprint?: string;
   bankReceipt?: { referenceHash: string; recordedAt: number; amount: number };
 
@@ -212,7 +214,8 @@ export function finish(o: Order) {
 export function cancel(all: Product[], o: Order) {
   if (
     o.state !== "Pending" ||
-    o.payment !== "offline" ||
+    (o.payment !== "offline" && o.payment !== "invoice") ||
+    o.bankReceipt ||
     o.intent ||
     o.checkoutSession
   )

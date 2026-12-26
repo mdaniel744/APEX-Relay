@@ -4,6 +4,8 @@ import { bestOffer, type Product, type Variant } from "./catalog";
 import type { Order } from "./commerce";
 import { requiresVerifiedCatalog, isVerified } from "./publication";
 import { sizeText } from "./seo";
+import { checkGTIN } from "./channel";
+import { matchingPart } from "./merchant-options";
 
 export type RemoteOffer = {
   id: string;
@@ -16,6 +18,8 @@ export type RemoteOffer = {
   price: number | null;
   sale_price: number | null;
   stock_quantity: number;
+  gtin?: string | null;
+  mpn?: string | null;
   name?: string;
   description?: string;
   short_description?: string;
@@ -94,7 +98,7 @@ export async function readCatalog(
   const [offers, parents, seo] = await Promise.all([
     read<RemoteOffer>(
       "products",
-      "store_id,id,family_id,sku,slug,status,currency,price,sale_price,stock_quantity,name,description,short_description,attributes,images,image_alts,image_titles,meta_title,meta_description",
+      "store_id,id,family_id,sku,slug,status,currency,price,sale_price,stock_quantity,gtin,mpn,name,description,short_description,attributes,images,image_alts,image_titles,meta_title,meta_description",
       "id",
       { status: "eq.active", currency: "eq.USD" },
     ),
@@ -220,7 +224,15 @@ function makeVariant(
   const suffix = " · " + sizeText(p, v.size);
   const clean = (s: string) =>
     s.endsWith(suffix) ? s.slice(0, -suffix.length) : s;
-  const name = clean(textValue(r.name, p.name));
+  const cleanLabel = (s: string) => {
+    const label = s.replace(/ · Size (Expiry \d{4})$/, " · $1");
+    return clean(
+      p.cat.startsWith("communications/")
+        ? label.replace(" · Size ", " · ")
+        : label,
+    );
+  };
+  const name = cleanLabel(textValue(r.name, p.name));
   const desc = textValue(r.short_description, p.desc);
   const images = Array.isArray(r.images)
     ? r.images.filter(mediaUrl).slice(0, 20)
@@ -232,6 +244,11 @@ function makeVariant(
     price: discount ? sale : price,
     was: discount ? price : undefined,
     stock: Math.max(0, r.stock_quantity - held),
+    gtin: r.gtin && checkGTIN(r.gtin.trim()) ? r.gtin.trim() : undefined,
+    mpn:
+      r.mpn?.trim() && r.mpn.trim() !== v.id
+        ? r.mpn.trim()
+        : matchingPart(p, v.size, color),
     listing: {
       slug: typeof r.slug === "string" ? r.slug : "",
       name,
@@ -241,7 +258,7 @@ function makeVariant(
       editorial: {
         title: name,
         description: textValue(r.description, desc),
-        metaTitle: clean(textValue(r.meta_title, name)),
+        metaTitle: cleanLabel(textValue(r.meta_title, name)),
         metaDescription: textValue(r.meta_description, desc),
         imageTitle: textValue(r.image_titles?.[0], name),
         imageAlt: textValue(r.image_alts?.[0], name),

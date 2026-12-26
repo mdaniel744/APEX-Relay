@@ -7,7 +7,8 @@ import {
   finish,
 } from "./commerce";
 import { checkoutOrigin, cryptoMode, paymentMode } from "./payments";
-import { catalogVerified, publicStore } from "./publication";
+import { catalogVerified, configuredOrigin, publicStore } from "./publication";
+import { invoiceEnabled, linkedSeller } from "./seller";
 import { audit, notice, type State } from "./storage";
 
 const bankSchema = z.object({
@@ -53,17 +54,37 @@ function bankDestination(): BankInstructions | undefined {
   });
   return check.success ? check.data : undefined;
 }
+export function customerCheckout() {
+  return (
+    !!configuredOrigin() ||
+    publicStore() ||
+    process.env.APEX_LIVE_PAYMENTS === "true"
+  );
+}
 export function paymentOptions(): PaymentOptions {
+  if (invoiceEnabled())
+    return { bank: "invoice", card: "offline", crypto: "offline" };
   return {
     card: paymentMode(),
     bank: bankDestination() ? "live" : "offline",
     crypto: cryptoMode(),
   };
 }
+// Keep the existing 24-hour hold available until a real sales channel is ready.
+// A hold cannot be paid, invoiced, reconciled or shipped.
+export function holdsOnly() {
+  return (
+    linkedSeller() &&
+    !invoiceEnabled() &&
+    process.env.APEX_LIVE_PAYMENTS !== "true" &&
+    !publicStore()
+  );
+}
 export function canOffer(mode: string) {
   return (
     mode === "live" ||
-    (!publicStore() && process.env.APEX_LIVE_PAYMENTS !== "true")
+    (mode === "invoice" && invoiceEnabled()) ||
+    (!customerCheckout() && (mode === "test" || mode === "offline"))
   );
 }
 const digest = (s: string) => createHash("sha256").update(s).digest("hex");
@@ -86,7 +107,8 @@ export function bankInstructions(o: Order) {
 }
 export function settledForShipping(o: Order) {
   return (
-    o.payment === "live" &&
+    (o.payment === "live" ||
+      (o.payment === "invoice" && !!o.invoiceSeller && o.method === "bank")) &&
     (o.method === "bank"
       ? !!o.bankReceipt && o.bankReceipt.amount === o.totals.total
       : !!o.intent)
@@ -109,8 +131,10 @@ export function confirmBankReceipt(s: State, fields: unknown) {
   if (
     !order ||
     order.method !== "bank" ||
-    order.payment !== "live" ||
-    !order.bankFingerprint ||
+    !(
+      (order.payment === "live" && order.bankFingerprint) ||
+      (order.payment === "invoice" && order.invoiceSeller && order.ecomStoreId)
+    ) ||
     order.totals.taxPending ||
     order.intent ||
     order.checkoutSession ||

@@ -48,6 +48,7 @@ export type Store = {
   warning: string;
   ready: boolean;
   inventoryUnavailable: boolean;
+  holdsOnly: boolean;
 };
 export const Context = createContext<Store>(null!);
 export const useStore = () => useContext(Context);
@@ -328,7 +329,8 @@ function CartItem({
 }
 
 export function Bag({ close }: { close?: () => void }) {
-  const { cart, save, all, ready, inventoryUnavailable } = useStore();
+  const { cart, save, all, ready, inventoryUnavailable, holdsOnly } =
+    useStore();
   const [undo, setUndo] = useState<{
     before: Line[];
     after: Line[];
@@ -394,7 +396,7 @@ export function Bag({ close }: { close?: () => void }) {
     );
   const proceed = valid ? (
     <a className="primary full" href="/checkout">
-      Guest checkout
+      {holdsOnly ? "Reserve for 24 hours" : "Guest checkout"}
       <ArrowRight size={18} />
     </a>
   ) : (
@@ -494,11 +496,13 @@ export function CartPage() {
 }
 
 export function StoreProvider({
+  holdsOnly = false,
   revision,
   all,
   children,
 }: {
   all: Product[];
+  holdsOnly?: boolean;
   revision: string;
   children: React.ReactNode;
 }) {
@@ -583,6 +587,7 @@ export function StoreProvider({
         cart,
         save,
         ready,
+        holdsOnly,
         inventoryUnavailable: revision === "unavailable",
         add,
         compare,

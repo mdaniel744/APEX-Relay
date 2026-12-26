@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { sellerTaxRates } from "./seller";
 import {
   CRYPTO_LIMIT_CENTS,
   type Order,
@@ -11,7 +12,10 @@ import { type State, audit, notice, transact } from "./storage";
 
 export function salesTaxRates(): Record<string, number> {
   try {
-    const rates = JSON.parse(process.env.SALES_TAX_BPS || "{}");
+    const rates = {
+      ...sellerTaxRates(),
+      ...JSON.parse(process.env.SALES_TAX_BPS || "{}"),
+    };
     return Object.fromEntries(
       states
         .filter(

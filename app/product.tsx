@@ -581,7 +581,7 @@ export function Detail({
   id: string;
   reviews: PublicReview[];
 }) {
-  const { add, all, pick, compare, cart, ready, open } = useStore();
+  const { add, all, pick, compare, cart, ready, open, holdsOnly } = useStore();
   const [sel, choose] = useState(id);
   const [chart, setChart] = useState<Product | null>(null);
   const [requested, count] = useState(1);
@@ -759,12 +759,24 @@ export function Detail({
               {preview
                 ? "Local preview"
                 : inStock
-                  ? "In stock"
+                  ? holdsOnly
+                    ? "Available to reserve"
+                    : "In stock"
                   : p.date && Date.parse(p.date) > Date.now()
                     ? "Restock expected " + p.date.slice(0, 10)
                     : "Out of stock"}
             </b>
           </div>
+          {holdsOnly && (
+            <p>
+              Online payments are temporarily unavailable. Reserve items for 24
+              hours at no charge, or{" "}
+              <a href="/contact" className="under">
+                contact customer care
+              </a>
+              .
+            </p>
+          )}
           {preview && (
             <p className="pdp-preview">
               Prices and stock are for testing. Confirm availability before
@@ -933,7 +945,7 @@ export function Detail({
                 inCart &&
                 canCheckout(cart, all) && (
                   <a className="secondary pdp-buy-now" href="/checkout">
-                    Checkout
+                    {holdsOnly ? "Reserve" : "Checkout"}
                   </a>
                 )
               ) : (
@@ -942,7 +954,7 @@ export function Detail({
                   disabled={!allowed}
                   onClick={() => purchase(true)}
                 >
-                  Buy now
+                  {holdsOnly ? "Reserve" : "Buy now"}
                 </button>
               )}
             </div>
@@ -1125,7 +1137,7 @@ export function Detail({
 }
 
 export function Kit() {
-  const { all, add, cart, ready } = useStore();
+  const { all, add, cart, ready, holdsOnly } = useStore();
   const group = (key: string) =>
     all.filter(
       (item) => !item.sourceModel && item.cat === "communications/" + key,
@@ -1302,7 +1314,7 @@ export function Kit() {
             disabled={!canAdd}
             onClick={() => add(lines, true)}
           >
-            Buy now <ArrowRight size={17} />
+            {holdsOnly ? "Reserve" : "Buy now"} <ArrowRight size={17} />
           </button>
         </div>
       </div>

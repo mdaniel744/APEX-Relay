@@ -50,6 +50,11 @@ export function summary(p: Product) {
   return Array.from(new Set([p.desc, productContent(p).description])).join(" ");
 }
 export function sizeText(p: Product, size: string) {
+  if (
+    /^Expiry \d{4}$/.test(size) ||
+    (p.cat.startsWith("communications/") && size !== "One")
+  )
+    return size;
   return size === "One"
     ? ""
     : p.system === "cm"
@@ -63,6 +68,7 @@ export function productSchema(
   all: Product[],
   base: string,
   reviews: PublicReview[] = [],
+  canBuy = true,
 ) {
   const content = productContent(p);
   const visible = reviews.filter((r) => r.slug === p.slug);
@@ -86,7 +92,8 @@ export function productSchema(
   const variants = p.variants.map((v) => {
     const url = base + pathFor(p, v.id);
     const item = selectOffer(p, v);
-    const inStock = v.stock > 0 && (!p.components || stock(p, all) > 0);
+    const inStock =
+      canBuy && v.stock > 0 && (!p.components || stock(p, all) > 0);
     return {
       "@type": "Product",
       "@id": url + "#product",
@@ -104,9 +111,19 @@ export function productSchema(
         : {}),
       sku: v.id,
       url,
-      ...(v.size !== "One" ? { size: sizeText(p, v.size) } : {}),
-      ...(!p.demo && v.gtin ? { gtin: v.gtin } : {}),
-      ...(!p.demo && v.mpn ? { mpn: v.mpn } : {}),
+      ...(v.size.startsWith("Expiry ")
+        ? {
+            additionalProperty: {
+              "@type": "PropertyValue",
+              name: "Expiry year",
+              value: v.size.slice(7),
+            },
+          }
+        : v.size !== "One"
+          ? { size: sizeText(p, v.size) }
+          : {}),
+      ...((!p.demo || v.listing) && v.gtin ? { gtin: v.gtin } : {}),
+      ...((!p.demo || v.listing) && v.mpn ? { mpn: v.mpn } : {}),
       offers: {
         "@type": "Offer",
         url,
