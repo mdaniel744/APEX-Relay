@@ -121,7 +121,7 @@ async function page(route) {
 
 function inquiryOnly({ main, schemas }, route) {
   assert(
-    !/Add to cart|Buy now|href="\/checkout/i.test(main),
+    !/Buy now|href="\/checkout|Reserve for 24 hours/i.test(main),
     "Purchase controls exposed on " + route,
   );
   assert(
@@ -157,7 +157,7 @@ async function checkSelection(route, color, size) {
     "Missing selected price " + route,
   );
   assert(
-    variant.main.includes("Available by inquiry"),
+    variant.main.includes("By request") && variant.main.includes("Add to cart"),
     "Missing inquiry status on " + route,
   );
   assert(
@@ -232,8 +232,11 @@ try {
         "Missing price for " + slug,
       );
       assert(
-        detail.main.includes("Check availability"),
-        "Missing inquiry control on " + slug,
+        detail.main.includes("Add to cart") &&
+          !detail.main.includes("Check availability") &&
+          detail.main.includes("Estimated") &&
+          detail.main.includes("cannot be reserved or paid for online"),
+        "Missing request cart control or disclosure on " + slug,
       );
     }
     const sorted = await page(route + "?order=low");
@@ -308,9 +311,27 @@ try {
 
   const admin = client(),
     support = client();
+  const shopper = client();
+  const requested = {
+    kind: "Support",
+    email: "test@example.com",
+    topic: "Stock and price request · AGV K1 S Helmet + 1",
+    body: [
+      "Please confirm stock, final pricing and delivery for the following items.",
+      "1 × AGV K1 S Helmet | White | Size 2XL | agv-k1-s-helmet",
+      "2 × REV'IT! Tornado 4 H2O Jacket | Sand/Black | Size 3XL | revit-tornado-4-h2o-jacket",
+    ].join("\n"),
+  };
+  const confirmation = await shopper("ticket", requested);
+  const history = await shopper("history");
+  assert(history.tickets.some((row) => row.id === confirmation.id));
+  assert.deepEqual(history.orders, []);
   await client()("dashboard", {}, 403);
   await support("login", { code: process.env.APEX_SUPPORT_KEY });
   const limited = await support("dashboard");
+  const received = limited.tickets.find((row) => row.id === confirmation.id);
+  assert.equal(received?.state, "Received");
+  assert.equal(received?.body, requested.body);
   assert.deepEqual(limited.candidates, []);
   assert.deepEqual(limited.products, []);
   await admin("login", { code: process.env.APEX_ADMIN_KEY });

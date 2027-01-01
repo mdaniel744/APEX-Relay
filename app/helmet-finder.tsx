@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Ruler } from "lucide-react";
 import { offerImage, stock, type Product } from "../lib/catalog";
 import { sizeLabel, sortSizes } from "../lib/size-options";
+import { useStore } from "./bag";
 
 const types: Record<string, string> = {
   "helmets/auto/full-face": "Auto full-face",
@@ -25,6 +26,7 @@ export function hasHelmets(products: Product[]) {
 }
 
 export function HelmetFinder({ products }: { products: Product[] }) {
+  const { holdsOnly } = useStore();
   const [category, setCategory] = useState("");
   const [selection, setSelection] = useState("");
   const helmets = products.filter((p) => availableHelmet(p, products));
@@ -97,7 +99,7 @@ export function HelmetFinder({ products }: { products: Product[] }) {
         </label>
         <a className="primary" href={"/" + route + "?" + params}>
           <span aria-live="polite" aria-atomic="true">
-            View {matches.length} in stock
+            View {matches.length} {holdsOnly ? "to reserve" : "in stock"}
           </span>
           <ArrowRight size={19} aria-hidden="true" />
         </a>

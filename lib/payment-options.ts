@@ -70,8 +70,12 @@ export function paymentOptions(): PaymentOptions {
     crypto: cryptoMode(),
   };
 }
-// Keep the existing 24-hour hold available until a real sales channel is ready.
-// A hold cannot be paid, invoiced, reconciled or shipped.
+// A free hold is separate from a purchase for both SEO and the merchant feed.
+export function acceptsOrders() {
+  return Object.values(paymentOptions()).some(
+    (mode) => mode === "live" || mode === "invoice",
+  );
+}
 export function holdsOnly() {
   return (
     linkedSeller() &&

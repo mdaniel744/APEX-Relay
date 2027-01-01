@@ -4,9 +4,16 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import next from "next";
+// This crawl exercises the local demo catalog, including purchasable preview
+// variants. tests/indexing.mjs checks the linked, reservation-only catalog.
 Object.assign(process.env, {
   APEX_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), "relay-seo-")),
   APEX_ORIGIN: "",
+  APEX_ECOM_STORE_ID: "",
+  APEX_ECOM_ANON_KEY: "",
+  APEX_ECOM_REQUIRED: "0",
+  APEX_SEARCH_PREVIEW: "0",
+  APEX_INVOICE_ORDERS: "false",
   DATABASE_URL: "",
   APEX_PUBLIC_STORE: "false",
   APEX_CATALOG_VERIFIED: "false",
@@ -61,6 +68,14 @@ try {
       ),
       "stale preview text " + url,
     );
+    if (/\/motorcycle\/(?:helmet-styles|jackets)\/[^/]+$/.test(url)) {
+      assert.doesNotMatch(
+        html,
+        /product:price:|"@type":"(?:Aggregate)?Offer"/,
+        url,
+      );
+      assert.match(html, /"@type":"WebPage"/, url);
+    }
     if (!url.includes("/products/")) continue;
     assert(!titles.has(title), "duplicate title " + url);
     titles.add(title);

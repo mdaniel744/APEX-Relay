@@ -3,6 +3,7 @@ import { brandPath, brandFor, brands } from "./brands";
 import type { Metadata } from "next";
 import {
   type Product,
+  type Variant,
   activePrice,
   titleFor,
   stock,
@@ -14,6 +15,8 @@ import {
   leaves,
 } from "./catalog";
 import { productContent } from "./product-content";
+import { sizeLabel } from "./size-options";
+import { checkGTIN } from "./channel";
 import { collectionContent, PAGE_SIZE } from "./collections-content";
 import { guides, policies } from "./info";
 import { searchEnabled } from "./publication";
@@ -49,6 +52,103 @@ export function productImages(p: Product, all: Product[]) {
 export function summary(p: Product) {
   return Array.from(new Set([p.desc, productContent(p).description])).join(" ");
 }
+
+// A request or reservation with no review has no qualifying Product snippet
+// data. Describe the actual page and its photos without advertising a sale.
+export function productPageSchema(
+  base: string,
+  path: string,
+  name: string,
+  description: string,
+  images: string[],
+) {
+  const url = new URL(path, base).href;
+  const photos = [
+    ...new Set(images.filter(Boolean).map((src) => new URL(src, base).href)),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url + "#page",
+    url,
+    name,
+    description,
+    inLanguage: "en-US",
+    ...(photos.length > 0 && {
+      image: photos,
+      primaryImageOfPage: { "@type": "ImageObject", contentUrl: photos[0] },
+    }),
+  };
+}
+
+// ECOM stores some configuration choices in the size field. Keep the same
+// labels as the detail page, including Bell's distinct "57 minus" and "57 cm".
+function variantDetail(p: Product, v: Variant) {
+  if (v.size === "One") return;
+  if (/^Expiry \d{4}$/.test(v.size))
+    return { field: "Expiry year", value: v.size.slice(7), label: v.size };
+  const value = sizeLabel(p, v.size);
+  if (p.cat.startsWith("communications/"))
+    return { field: "Configuration", value, label: value };
+  return {
+    field: "Size",
+    value,
+    label: /^[A-Z0-9]{1,4}$/.test(value) ? "Size " + value : value,
+  };
+}
+function variantTitle(title: string, p: Product, v: Variant) {
+  const color = v.listing?.color || p.color;
+  const parts = [
+    !title.toLowerCase().includes(color.toLowerCase()) && color,
+    variantDetail(p, v)?.label,
+  ].filter(Boolean);
+  return parts.length ? title + " – " + parts.join(", ") : title;
+}
+
+function productSnippet(p: Product, v?: Variant) {
+  const { title, metaDescription } = productContent(p);
+  const colors = new Set(
+    p.variants.map((opt) => opt.listing?.color || p.color),
+  );
+  const sizes = new Set(p.variants.map((opt) => opt.size));
+  // Keep hand-written snippets and enrich the generated model descriptions.
+  const generated =
+    metaDescription === title + ". " + p.desc || metaDescription === p.desc;
+  const facts: string[] = [];
+  if (v) {
+    if (v.mpn && v.mpn !== v.id && (!p.demo || v.listing))
+      facts.push("Part " + v.mpn);
+  } else {
+    if (colors.size > 1) facts.push(colors.size + " colors");
+    else if (p.color && !title.toLowerCase().includes(p.color.toLowerCase()))
+      facts.push(p.color);
+    const first = p.variants[0] && variantDetail(p, p.variants[0]);
+    if (first) {
+      if (sizes.size === 1) facts.push(first.label);
+      else if (first.field !== "Size") facts.push(sizes.size + " options");
+      else if (p.system === "cm") facts.push(sizes.size + " sizes in cm");
+      else
+        facts.push([sizes.size, p.system, "sizes"].filter(Boolean).join(" "));
+    }
+  }
+  if (!generated && !v) return metaDescription;
+  const lead = v ? variantTitle(title, p, v) : title;
+  const detail = facts.length ? " (" + facts.join(", ") + ")" : "";
+  const body = generated ? p.desc : metaDescription;
+  const first = lead + detail + ".";
+  // Avoid slicing a spec, measurement or product name in the middle.
+  if ((first + " " + body).length <= 160) return first + " " + body;
+  if (v) {
+    const option = [p.color, variantDetail(p, v)?.label, ...facts]
+      .filter(Boolean)
+      .join(", ");
+    const compact = option + ". " + body;
+    if (option && compact.length <= 160) return compact;
+    return first;
+  }
+  return metaDescription;
+}
+
 export function sizeText(p: Product, size: string) {
   if (
     /^Expiry \d{4}$/.test(size) ||
@@ -73,85 +173,116 @@ export function productSchema(
   const content = productContent(p);
   const visible = reviews.filter((r) => r.slug === p.slug);
   const { count, average } = reviewSummary(visible);
+  const modelUrl = base + pathFor(p);
+  if (!canBuy && !count)
+    return productPageSchema(
+      base,
+      pathFor(p),
+      content.title,
+      summary(p),
+      productImages(p, all),
+    );
+  const colors = new Set(p.variants.map((v) => v.listing?.color || p.color));
+  const sizes = new Set(
+    p.variants
+      .map((v) => variantDetail(p, v))
+      .filter((opt) => opt?.field === "Size")
+      .map((opt) => opt?.value),
+  );
   const axes = [
-    ...(new Set(p.variants.map((v) => v.size)).size > 1
-      ? ["https://schema.org/size"]
-      : []),
-    ...(new Set(p.variants.map((v) => v.listing?.color || p.color)).size > 1
-      ? ["https://schema.org/color"]
-      : []),
+    ...(sizes.size > 1 ? ["https://schema.org/size"] : []),
+    ...(colors.size > 1 ? ["https://schema.org/color"] : []),
   ];
   const common = {
     description: summary(p),
     category: leaves[p.cat],
     brand: { "@type": "Brand", name: p.brand },
-    color: p.color,
+    ...(colors.size === 1 && p.color && { color: p.color }),
     image: productImages(p, all).map((src) => new URL(src, base).href),
     keywords: content.tags.join(", "),
   };
-  const variants = p.variants.map((v) => {
-    const url = base + pathFor(p, v.id);
-    const item = selectOffer(p, v);
-    const inStock =
-      canBuy && v.stock > 0 && (!p.components || stock(p, all) > 0);
-    return {
-      "@type": "Product",
-      "@id": url + "#product",
-      ...common,
-      name: [content.title, sizeText(p, v.size)].filter(Boolean).join(", "),
-      ...(v.listing
-        ? {
-            name: v.listing.name,
-            description: summary(item),
-            color: item.color,
-            image: productImages(item, all).map(
-              (src) => new URL(src, base).href,
-            ),
-          }
-        : {}),
-      sku: v.id,
-      url,
-      ...(v.size.startsWith("Expiry ")
-        ? {
-            additionalProperty: {
-              "@type": "PropertyValue",
-              name: "Expiry year",
-              value: v.size.slice(7),
-            },
-          }
-        : v.size !== "One"
-          ? { size: sizeText(p, v.size) }
-          : {}),
-      ...((!p.demo || v.listing) && v.gtin ? { gtin: v.gtin } : {}),
-      ...((!p.demo || v.listing) && v.mpn ? { mpn: v.mpn } : {}),
-      offers: {
-        "@type": "Offer",
-        url,
-        price: (skuPrice(p, v.id) / 100).toFixed(2),
-        priceCurrency: "USD",
-        itemCondition: "https://schema.org/NewCondition",
-        availability:
-          "https://schema.org/" + (inStock ? "InStock" : "OutOfStock"),
-        ...(p.was && p.end && p.end > Date.now() && p.was > p.price
-          ? { priceValidUntil: new Date(p.end).toISOString().slice(0, 10) }
-          : {}),
-      },
-    };
-  });
+  const variants = canBuy
+    ? p.variants.map((v) => {
+        const url = base + pathFor(p, v.id);
+        const item = selectOffer(p, v);
+        const detail = variantDetail(p, v);
+        const inStock = v.stock > 0 && (!p.components || stock(p, all) > 0);
+        return {
+          "@type": "Product",
+          "@id": url + "#product",
+          ...common,
+          name: variantTitle(v.listing?.name || content.title, p, v),
+          ...(v.listing
+            ? {
+                description: summary(item),
+                color: item.color,
+                image: productImages(item, all).map(
+                  (src) => new URL(src, base).href,
+                ),
+              }
+            : {}),
+          sku: v.id,
+          url,
+          ...(detail &&
+            (detail.field === "Size"
+              ? { size: detail.value }
+              : {
+                  additionalProperty: {
+                    "@type": "PropertyValue",
+                    name: detail.field,
+                    value: detail.value,
+                  },
+                })),
+          ...((!p.demo || v.listing) && v.gtin && checkGTIN(v.gtin)
+            ? { gtin: v.gtin }
+            : {}),
+          ...((!p.demo || v.listing) && v.mpn && v.mpn !== v.id
+            ? { mpn: v.mpn }
+            : {}),
+          offers: {
+            "@type": "Offer",
+            url,
+            price: (skuPrice(p, v.id) / 100).toFixed(2),
+            priceCurrency: "USD",
+            itemCondition: "https://schema.org/NewCondition",
+            availability:
+              "https://schema.org/" + (inStock ? "InStock" : "OutOfStock"),
+            ...(item.was &&
+            item.end &&
+            item.end > Date.now() &&
+            item.was > item.price
+              ? {
+                  priceValidUntil: new Date(item.end)
+                    .toISOString()
+                    .slice(0, 10),
+                }
+              : {}),
+          },
+        };
+      })
+    : [];
   return {
     "@context": "https://schema.org",
-    ...(variants.length > 1
+    ...(!canBuy
       ? {
-          "@type": "ProductGroup",
-          "@id": base + pathFor(p) + "#group",
+          "@type": "Product",
+          "@id": modelUrl + "#product",
           ...common,
-          url: base + pathFor(p),
+          url: modelUrl,
           name: content.title,
-          productGroupID: p.slug,
-          ...(axes.length && { variesBy: axes }),
-          hasVariant: variants,
         }
-      : variants[0]),
+      : variants.length > 1
+        ? {
+            "@type": "ProductGroup",
+            "@id": modelUrl + "#group",
+            ...common,
+            url: modelUrl,
+            name: content.title,
+            productGroupID: p.slug,
+            ...(axes.length && { variesBy: axes }),
+            hasVariant: variants,
+          }
+        : variants[0]),
     ...(count > 0 && {
       aggregateRating: {
         "@type": "AggregateRating",
@@ -250,6 +381,7 @@ export function routeMeta(
   q: Record<string, string>,
   p?: Product,
   overrides: Record<string, string> = {},
+  canBuy = true,
 ): Metadata {
   const collection = listPath(k);
   const page = collection ? Math.max(1, Math.trunc(Number(q.page) || 1)) : 1;
@@ -266,7 +398,9 @@ export function routeMeta(
   if (p && selected) p = selectOffer(p, selected);
   const content = p ? productContent(p) : null;
   const title =
-    (content?.metaTitle ||
+    ((p && selected && content
+      ? variantTitle(content.metaTitle, p, selected)
+      : content?.metaTitle) ||
       (brand && brand.name + " Equipment & Model Guide") ||
       listing?.title ||
       (k
@@ -274,7 +408,7 @@ export function routeMeta(
         : "Racing Helmets, Driver Gear & Motorsport Equipment")) +
     (page > 1 && !facets ? " | Page " + page : "");
   const raw =
-    content?.metaDescription ||
+    (p && productSnippet(p, selected)) ||
     brand?.description ||
     listing?.description ||
     staticDescriptions[k] ||
@@ -286,14 +420,14 @@ export function routeMeta(
     .replace(/\s+/g, " ")
     .trim();
   const description =
-    plainText.length <= 158
+    plainText.length <= 160
       ? plainText
       : plainText.replace(/^(.{80,157})\s.+$/, "$1…");
   const visible =
     searchEnabled() &&
     !privateRoutes.has(k) &&
     !facets &&
-    (!k.startsWith("products/") || !!p);
+    (!k.startsWith("products/") || (!!p && (!q.variant || !!selected)));
   const first = p || (collection ? cleanList(k, all, page)[0] : undefined);
   const images = brand?.logo
     ? [{ url: base + brand.logo, alt: brand.name + " logo" }]
@@ -337,7 +471,7 @@ export function routeMeta(
     openGraph: {
       title,
       description,
-      url,
+      url: selected && p ? base + pathFor(p, selected.id) : url,
       siteName: "Apex Relay",
       locale: "en_US",
       type: "website",
@@ -348,9 +482,13 @@ export function routeMeta(
       ? {
           keywords: content.tags,
           other: {
-            "product:price:amount": (activePrice(p) / 100).toFixed(2),
-            "product:price:currency": "USD",
             "product:brand": p.brand,
+            ...(canBuy && {
+              "product:price:amount": (
+                (selected ? skuPrice(p, selected.id) : activePrice(p)) / 100
+              ).toFixed(2),
+              "product:price:currency": "USD",
+            }),
           },
         }
       : {}),

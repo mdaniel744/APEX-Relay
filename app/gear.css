@@ -60,7 +60,17 @@
 .gear-meta {
   padding-bottom: 8px;
 }
-.gear-tile .price {
+.gear-estimate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.gear-estimate span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.gear-tile .gear-estimate {
   margin: auto 0 12px;
 }
 .gear-link {
@@ -118,10 +128,9 @@
 }
 .gear-filter {
   display: grid;
-  grid-template-columns: minmax(180px, 1.6fr) repeat(
-      3,
-      minmax(120px, 1fr)
-    ) minmax(100px, 0.75fr);
+  grid-template-columns:
+    minmax(180px, 1.6fr) repeat(3, minmax(120px, 1fr))
+    minmax(100px, 0.75fr);
   align-items: end;
   gap: 14px;
   padding: 20px;

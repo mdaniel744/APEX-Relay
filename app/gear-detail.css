@@ -144,19 +144,20 @@
 .gear-inquiry {
   display: grid;
   gap: 10px;
-  background: var(--soft);
-  padding: clamp(14px, 1.65vw, 24px);
-  border-radius: 6px;
 }
-.gear-inquiry > div {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 16px;
+.gear-inquiry .under {
+  justify-self: start;
+  font-size: 14px;
 }
-.gear-inquiry > div svg {
+.gear-selection.error {
   color: var(--rust);
+  font-weight: 650;
+}
+.request-badge {
+  background: var(--soft);
+  border-radius: 4px;
+  font-size: 13px;
+  padding: 6px 10px;
 }
 .gear-inquiry p {
   font-size: 14px;

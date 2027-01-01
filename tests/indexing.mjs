@@ -7,8 +7,13 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import catalog from "../lib/ecom-catalog.ts";
 import storage from "../lib/storage.ts";
+import seller from "../lib/seller.ts";
 
-import { origin, auditIndexing } from "../deploy/indexing.mjs";
+import {
+  origin,
+  auditIndexing,
+  checkVariantPage,
+} from "../deploy/indexing.mjs";
 const anonFixture = () =>
   [
     { alg: "HS256", typ: "JWT" },
@@ -22,7 +27,9 @@ const anonFixture = () =>
     .map((part) => Buffer.from(JSON.stringify(part)).toString("base64url"))
     .concat("test-only-signature")
     .join(".");
-const storeId = randomUUID();
+// Match the production tenant check. All catalog requests are served from
+// in-memory fixtures below and the only network destination is loopback.
+const storeId = seller.apexStoreId;
 Object.assign(process.env, {
   APEX_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), "apex-index-")),
   APEX_ECOM_STORE_ID: storeId,
@@ -30,6 +37,7 @@ Object.assign(process.env, {
   APEX_ORIGIN: origin,
   APEX_PUBLIC_STORE: "false",
   APEX_LIVE_PAYMENTS: "false",
+  APEX_INVOICE_ORDERS: "false",
   APEX_CATALOG_VERIFIED: "false",
   APEX_SEARCH_PREVIEW: "0",
   DATABASE_URL: "",
@@ -60,7 +68,11 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const localBase = "http://127.0.0.1:" + server.address().port;
 
 try {
-  const { paths, skus } = await auditIndexing(localBase, local);
+  const { paths, skus, bySku, checkout } = await auditIndexing(
+    localBase,
+    local,
+  );
+  assert.equal(checkout, false);
   assert(paths.has("/shop?page=2"));
   for (const p of rows.product_families)
     assert(paths.has("/products/" + p.slug), p.slug);
@@ -80,8 +92,10 @@ try {
     assert.equal(url.origin, localBase);
     assert.equal(url.pathname, "/products/" + families.get(family_id));
     assert.equal(url.searchParams.get("variant"), sku);
+    const row = bySku.get(sku);
+    assert.equal(url.pathname + url.search, row.path, sku);
     const detail = await local(url, google);
-    const html = (await detail.text()).split("</head>")[0];
+    const html = (await detail.text()).split("<script>self.__next_f")[0];
     assert.equal(detail.status, 200, sku);
     assert.doesNotMatch(
       detail.headers.get("x-robots-tag") || "",
@@ -89,6 +103,7 @@ try {
     );
     assert.match(html, /<meta name="googlebot" content="index, follow/, sku);
     assert.doesNotMatch(html, /<meta name="(?:googlebot|robots)"[^>]*noindex/i);
+    checkVariantPage(html, row, checkout);
   }
   const images = [...media.keys()].filter((key) => key.includes("/gear/"));
   assert(images.length > 0);

@@ -132,6 +132,53 @@
 .purchase-items {
   min-width: 0;
 }
+.request-only {
+  max-width: 700px;
+}
+.request-panel {
+  padding-top: 8px;
+  font-size: 14px;
+}
+.request-panel h3,
+.request-heading {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+.request-heading {
+  margin-top: 28px;
+}
+.request-panel p {
+  line-height: 1.5;
+}
+.request-price {
+  margin-top: 5px;
+  font-weight: 650;
+}
+.request-price small {
+  font-weight: 400;
+}
+.request-form {
+  display: grid;
+  background: var(--soft);
+  gap: 12px;
+  padding: 18px;
+  border-radius: 6px;
+  margin-block: 12px;
+}
+.request-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.request-form input {
+  background: white;
+  min-width: 0;
+  width: 100%;
+}
+.request-form small {
+  text-align: center;
+  line-height: 1.45;
+}
 .purchase-undo {
   background: var(--soft);
   padding: 14px 16px;

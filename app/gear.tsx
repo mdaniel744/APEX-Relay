@@ -60,9 +60,12 @@ function GearTile({
           {item.colors.length} {item.colors.length === 1 ? "color" : "colors"} ·{" "}
           {item.sizes.length} {item.sizes.length === 1 ? "size" : "sizes"}
         </div>
-        <strong className="price">{money(item.priceCents)}</strong>
+        <div className="gear-estimate">
+          <strong className="price">{money(item.priceCents)}</strong>{" "}
+          <span>Estimated</span>
+        </div>
         <div className="gear-link">
-          Check availability <ChevronRight size={15} />
+          Select options <ChevronRight size={15} />
         </div>
       </a>
     </article>
@@ -72,9 +75,11 @@ function GearTile({
 export function RequestShelf({
   gear,
   home = false,
+  relatedTitle,
 }: {
   gear: GearCard[];
   home?: boolean;
+  relatedTitle?: string;
 }) {
   if (!gear.length) return null;
   const picks = home
@@ -88,7 +93,10 @@ export function RequestShelf({
   return (
     <section className={home ? "wrap request-shelf" : "request-shelf"}>
       <div className="row spread blockTitle">
-        <h2>{home ? "Motorcycle gear by request" : "Available by inquiry"}</h2>
+        <h2>
+          {relatedTitle ||
+            (home ? "Motorcycle gear by request" : "Gear by request")}
+        </h2>
         <div className="request-links">
           <a href={"/" + jacketPath}>
             All jackets <ArrowRight size={16} />
@@ -191,7 +199,7 @@ export function GearCollection({
       <section className="gear-heading">
         <div className="eyebrow">
           <i />
-          Available by inquiry
+          Gear by request
         </div>
         <div className="row spread blockTitle">
           <h1>{title}</h1>

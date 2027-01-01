@@ -62,7 +62,7 @@ const copy: Record<string, Collection> = {
   "driver-gear": {
     title: "Auto racing driver gear",
     description:
-      "Build your track outfit with a racing suit, gloves, shoes and base layers. Filter by brand, size and color to find gear in stock.",
+      "Compare racing suits, gloves, shoes and base layers for the track. Filter driver gear by brand, size and color.",
   },
   "driver-gear/suits": {
     title: "Auto racing suits",

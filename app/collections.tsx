@@ -140,7 +140,10 @@ export function Listing({
   initial: Params;
   gear?: GearCard[];
 }) {
-  const { all } = useStore();
+  const { all, holdsOnly } = useStore();
+  const availabilityFilter = holdsOnly
+    ? "Available to reserve"
+    : "In stock only";
   const [filters, set] = useState<Params>(initial);
   const [drawer, open] = useState(false);
   const [optionSearch, setOptionSearch] = useState<
@@ -335,7 +338,7 @@ export function Listing({
           checked={inStock}
           onChange={(e) => update("available", e.target.checked ? "1" : "")}
         />
-        In stock only
+        {availabilityFilter}
       </label>
       {(hasSale || onSale) && (
         <label className="check">
@@ -615,7 +618,9 @@ export function Listing({
           >
             <option value="">Featured</option>
             {hasRatings && <option value="rating">Highest rated</option>}
-            <option value="stock">In stock first</option>
+            <option value="stock">
+              {holdsOnly ? "Available first" : "In stock first"}
+            </option>
             <option value="low">Price, low to high</option>
             <option value="high">Price, high to low</option>
             <option value="az">Name, A to Z</option>
@@ -651,7 +656,7 @@ export function Listing({
                   onClick={() => update("available", "")}
                   data-filter="available"
                 >
-                  In stock only <X size={13} />
+                  {availabilityFilter} <X size={13} />
                 </button>
               )}
               {onSale && (
@@ -781,7 +786,7 @@ export function Listing({
 }
 
 export function Compare() {
-  const { all, compare, pick } = useStore();
+  const { all, compare, pick, holdsOnly } = useStore();
   const items = all.filter((p) => compare.includes(p.slug));
   return (
     <>
@@ -829,7 +834,9 @@ export function Compare() {
                 Price: (p: Product) => money(activePrice(p)),
                 Finish: (p: Product) => p.color,
                 Interface: (p: Product) => p.fit || "Check with us",
-                "In stock": (p: Product) =>
+                [holdsOnly ? "Available to reserve" : "In stock"]: (
+                  p: Product,
+                ) =>
                   stock(p, all)
                     ? p.components
                       ? "Choose set sizes"

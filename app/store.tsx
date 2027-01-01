@@ -167,7 +167,7 @@ export function Header({
   route: string;
   gear?: GearCard[];
 }) {
-  const { cart, open, all } = useStore(),
+  const { cart, requestCount, open, all, holdsOnly } = useStore(),
     [mobile, toggle] = useState(false),
     [q, type] = useState(""),
     [focus, f] = useState(false);
@@ -177,7 +177,7 @@ export function Header({
   const matches = q.trim()
     ? products.flatMap((p) => searchOffer(p, q) ?? []).slice(0, 5)
     : [];
-  const count = cart.reduce((a, l) => a + l.qty, 0);
+  const count = cart.reduce((a, l) => a + l.qty, requestCount);
   const requests =
     q.trim().length > 1
       ? gear.filter((item) => matchesRequest(item, q)).slice(0, 3)
@@ -283,7 +283,11 @@ export function Header({
                       ? p.name
                       : p.brand + " " + p.name}
                     <small className="search-stock">
-                      {stock(p, all) > 0 ? "In stock" : "Sold out"}
+                      {stock(p, all) > 0
+                        ? holdsOnly
+                          ? "Available to reserve"
+                          : "In stock"
+                        : "Sold out"}
                     </small>
                   </span>
                   <b>
@@ -308,7 +312,7 @@ export function Header({
                     {item.brand} {item.model}
                     <small className="search-stock">By inquiry</small>
                   </span>
-                  <b>{money(item.priceCents)}</b>
+                  <b>Est. {money(item.priceCents)}</b>
                 </a>
               ))}
               {brandMatches.map((b) => (
@@ -338,7 +342,7 @@ export function Header({
           </a>
           <button
             onClick={open}
-            aria-label={"Shopping cart, " + count + " items"}
+            aria-label={`Shopping cart, ${count} ${count === 1 ? "item" : "items"}`}
           >
             <ShoppingBag />
             <span>Cart</span>
@@ -364,7 +368,16 @@ export function Card({
   p: Product;
   compare?: boolean;
 }) {
-  const { all, add, pick, compare: picks, cart, open, ready } = useStore(),
+  const {
+      all,
+      add,
+      pick,
+      compare: picks,
+      cart,
+      open,
+      ready,
+      holdsOnly,
+    } = useStore(),
     available = stock(p, all) > 0,
     single = p.variants.length === 1 && !p.components && available,
     atLimit = single && remaining(cart, p.variants[0]) === 0,
@@ -377,6 +390,19 @@ export function Card({
         .map((v) => sizeLabel(p, v.size)),
     ),
   );
+  const optionLabel =
+    p.cat.startsWith("communications/") ||
+    p.cat === "vehicle-safety/harnesses" ||
+    p.cat === "helmets/visors"
+      ? "options"
+      : "sizes";
+  const availability =
+    availableSizes.length > 1
+      ? `${availableSizes.length} ${optionLabel} ${holdsOnly ? "to reserve" : "in stock"}`
+      : [
+          holdsOnly ? "Available to reserve" : "In stock",
+          ...availableSizes,
+        ].join(" · ");
   return (
     <article className="productcard">
       <a href={pathFor(p, p.selectedSku)} title={content.title}>
@@ -404,18 +430,7 @@ export function Card({
           {money(activePrice(p))} {sale && <del>{money(p.was!)}</del>}
         </div>
         {available && !p.components && (
-          <div className="card-availability">
-            {availableSizes.length > 1
-              ? availableSizes.length +
-                (p.cat.startsWith("communications/") ||
-                p.cat === "vehicle-safety/harnesses" ||
-                p.cat === "helmets/visors"
-                  ? " options in stock"
-                  : " sizes in stock")
-              : availableSizes.length
-                ? "In stock · " + availableSizes[0]
-                : "In stock"}
-          </div>
+          <div className="card-availability">{availability}</div>
         )}
       </a>
       <div className={"row spread cardfoot" + (compare ? "" : " direct")}>

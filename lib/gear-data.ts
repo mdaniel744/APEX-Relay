@@ -6,6 +6,7 @@ import moreJackets from "./jacket-extra.json";
 import hiddenGear from "./hidden-gear.json";
 import market from "./gear-market.json";
 import { preparedPhoto, preparedPhotos } from "./gallery";
+import { requestModel } from "./request-cart";
 import {
   requestCategory,
   requestPath,
@@ -42,7 +43,7 @@ function inquiryPrice(slug: string) {
 }
 
 // The public selection omits retailer prices, supplier pages and research notes.
-// Inquiry models are never mixed into cart, checkout, stock or Merchant Center.
+// The cart collects requests separately from checkout, stock and Merchant Center.
 export const requestGear: RequestGear[] = candidates.map(
   ({
     slug,
@@ -75,16 +76,17 @@ export const requestGear: RequestGear[] = candidates.map(
       })),
   }),
 );
+export const requestModels = requestGear.map(requestModel);
 export const collectionInfo = {
   [jacketPath]: {
     name: "Motorcycle jackets",
     description:
-      "Compare prices on mesh, textile and leather motorcycle jackets. Choose your color and size to check availability.",
+      "Compare touring and leather motorcycle jackets by cut, construction and color. Add your size to the cart to request a stock and price confirmation.",
   },
   [helmetPath]: {
     name: "Motorcycle helmets by style",
     description:
-      "Compare full-face, modular, open-face and off-road motorcycle helmets. Choose a finish and size to request availability.",
+      "Compare full-face, modular, open-face and off-road motorcycle helmets. Add your size and finish to the cart to confirm stock and pricing.",
   },
 };
 export const gearByRoute = new Map(
@@ -119,8 +121,32 @@ export function inquiryMeta(
   const gear = gearByRoute.get(k);
   const category = collectionInfo[k as keyof typeof collectionInfo];
   if (!gear && !Object.hasOwn(collectionInfo, k)) return;
-  const title = gear ? gear.brand + " " + gear.model : category.name;
-  const description = gear ? gear.desc : category.description;
+  let title = category?.name;
+  let description = category?.description;
+  if (gear) {
+    const model = gear.model.replace(/ (Helmet|Jacket)$/i, "");
+    const style = model.toLowerCase().includes(gear.type.toLowerCase())
+      ? ""
+      : gear.type;
+    title = [
+      gear.brand,
+      model,
+      style,
+      gear.cat === jacketPath ? "Motorcycle Jacket" : "Motorcycle Helmet",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const features = gear.desc.split(/(?<=\.) /)[0];
+    const options =
+      gear.colors.length +
+      " colors and " +
+      gear.sizes.length +
+      " sizes by request.";
+    description =
+      features.length + options.length < 161
+        ? features + " " + options
+        : gear.desc;
+  }
   const cover = gear?.photos[0] || gearIn(k)[0]?.photos[0];
   const images = cover
     ? [

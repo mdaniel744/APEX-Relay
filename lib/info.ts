@@ -2,7 +2,7 @@ export const policies: Record<string, string> = {
   about: `Apex Relay is an online motorsport store for drivers, motorcycle riders and pit crews. We handle questions about fit, orders, delivery and returns.
 
 How to shop
-Choose a size and color on an equipment page to see the price and availability for that option. Jackets and helmets marked “Check availability” are offered by inquiry. Their prices are estimates. Sending an inquiry does not place an order or collect payment.
+Choose a size and color on the product page. You can add gear marked “By request” to your cart and send us your selections in one message. We’ll confirm stock, final pricing and delivery. These estimates are separate from the checkout total. Sending a request is free and does not place an order.
 
 Brands and products
 We list the manufacturer so you can identify each model. Brand names do not imply sponsorship or endorsement. Confirm sizing, fit and current event requirements before ordering safety equipment.

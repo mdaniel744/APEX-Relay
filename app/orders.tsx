@@ -487,7 +487,7 @@ export function Checkout({
   publicStore: boolean;
   taxRates?: Record<string, number>;
 }) {
-  const { cart, all, ready, save, holdsOnly } = useStore();
+  const { cart, all, ready, save, holdsOnly, requestCount } = useStore();
   const [selected, choose] = useState<PaymentMethod>(() =>
     publicStore
       ? (paymentChoices.find(
@@ -546,7 +546,21 @@ export function Checkout({
     };
   }, [cartSignature]);
   if (!ready) return <p role="status">Loading cart…</p>;
-  if (!cart.length) return <CartEmpty />;
+  if (!cart.length)
+    return requestCount ? (
+      <section className="purchase-shell stack">
+        <h1>Stock confirmation needed</h1>
+        <p>
+          Your selections are saved. Request pricing and availability from your
+          cart before ordering.
+        </p>
+        <a className="primary" href="/cart">
+          Return to cart
+        </a>
+      </section>
+    ) : (
+      <CartEmpty />
+    );
   if (unavailableMethod)
     return (
       <section className="purchase-shell stack">
@@ -750,6 +764,15 @@ export function Checkout({
           <a className="under" href={resumePath(pending)}>
             Return to payment
           </a>
+        </p>
+      )}
+      {requestCount > 0 && (
+        <p className="note">
+          Items marked “By request” are saved in{" "}
+          <a className="under" href="/cart">
+            your cart
+          </a>{" "}
+          and excluded from this total.
         </p>
       )}
       <form id="guest-checkout" className="purchase-layout" onSubmit={pay}>

@@ -90,6 +90,12 @@ function render(p: Product, id: string) {
   const store: Store = {
     all: [p],
     cart: [],
+    requestCount: 0,
+    requests: [],
+    addRequest() {},
+    saveRequests() {
+      return true;
+    },
     compare: [],
     ready: true,
     inventoryUnavailable: false,

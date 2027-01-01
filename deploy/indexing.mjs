@@ -1,5 +1,37 @@
 import assert from "node:assert/strict";
 export const origin = "https://www.apexrelaysports.com";
+const canonical = (html) =>
+  html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+function schemasFor(html) {
+  return Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    (m) => JSON.parse(m[1]),
+  );
+}
+function assertNoSale(html, path) {
+  assert.doesNotMatch(html, /product:price:|itemprop="offers"/, path);
+  assert.doesNotMatch(
+    JSON.stringify(schemasFor(html)),
+    /"offers":|"@type":"(?:Aggregate)?Offer"/,
+    path,
+  );
+}
+export function checkVariantPage(html, variant, checkout) {
+  const { path, sku, price } = variant;
+  assert.equal(canonical(html), origin + path.split("?")[0], sku);
+  assert.match(html, /<meta name="robots" content="index, follow"/, sku);
+  const main = html
+    .split("<main")[1]
+    ?.split("</main>")[0]
+    ?.replaceAll("<!-- -->", "");
+  assert(main?.includes("SKU " + sku), sku + " was not selected");
+  const dollars = (price / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+  assert(main.includes(dollars), sku + " missing price " + dollars);
+  if (!checkout) assertNoSale(html, path);
+}
 export async function auditIndexing(localBase = origin, local = fetch) {
   const fetchPage = async (path, privatePage = false) => {
     const res = await local(localBase + path, {
@@ -17,8 +49,6 @@ export async function auditIndexing(localBase = origin, local = fetch) {
     );
     return text.split("<script>self.__next_f")[0];
   };
-  const canonical = (html) =>
-    html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const health = JSON.parse(await fetchPage("/api/health", true));
   assert.equal(health.catalogSource, "ecom");
   assert(
@@ -71,9 +101,30 @@ export async function auditIndexing(localBase = origin, local = fetch) {
     health.visibleProducts,
     "Product count in sitemap",
   );
-  let first;
+  // Reservations have no Offer markup. Trace every public SKU independently
+  // through the same store-scoped source ECOM uses to generate the XML.
+  const { checkout, variants } = JSON.parse(
+    await fetchPage("/api/merchant/variants", true),
+  );
+  assert.equal(typeof checkout, "boolean");
+  assert.equal(variants.length, health.visibleVariants);
+  const bySku = new Map();
+  const families = new Set();
+  for (const v of variants) {
+    const family = v.path.split("?")[0];
+    assert.match(family, /^\/products\/[a-z0-9-]+$/);
+    assert(paths.has(family), v.path);
+    assert.equal(v.path, family + "?variant=" + encodeURIComponent(v.sku));
+    assert(!bySku.has(v.sku), v.sku);
+    assert(Number.isSafeInteger(v.price) && v.price > 0, v.sku);
+    assert.equal(typeof v.available, "boolean");
+    if (!checkout) assert.equal(v.available, false, v.sku);
+    bySku.set(v.sku, v);
+    families.add(family);
+  }
+  assert.equal(families.size, health.visibleProducts);
   const links = new Map();
-  const skus = new Set();
+  const offerSkus = new Set();
   const errors = [];
   for (const path of paths) {
     const html = await fetchPage(path);
@@ -130,13 +181,30 @@ export async function auditIndexing(localBase = origin, local = fetch) {
       targets.add(u.pathname + (page > 1 ? "?page=" + page : ""));
     }
     links.set(path, targets);
+    if (/^\/motorcycle\/(?:helmet-styles|jackets)\/[^/]+$/.test(path)) {
+      assertNoSale(html, path);
+      const page = schemasFor(html).find((s) => s["@type"] === "WebPage");
+      assert.equal(page?.url, origin + path);
+      assert(page.name && page.description && page.image?.length, path);
+    }
     if (path.startsWith("/products/")) {
-      const schemas = Array.from(
-        html.matchAll(
-          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
-        ),
-        (m) => JSON.parse(m[1]),
+      const schemas = schemasFor(html);
+      assert(
+        schemas.some((s) => s["@type"] === "BreadcrumbList"),
+        path,
       );
+      if (!checkout) {
+        assertNoSale(html, path);
+        const page = schemas.find((s) => s.url === origin + path);
+        assert(page?.name && page.description && page.image?.length, path);
+        assert(
+          page["@type"] === "WebPage" ||
+            (page["@type"] === "Product" &&
+              page.aggregateRating?.reviewCount > 0),
+          path,
+        );
+        continue;
+      }
       const item = schemas.find((s) =>
         ["Product", "ProductGroup"].includes(s["@type"]),
       );
@@ -149,10 +217,19 @@ export async function auditIndexing(localBase = origin, local = fetch) {
           ].includes(v.offers.availability),
           v.sku,
         );
-        first ??= { path, sku: v.sku };
+        const row = bySku.get(v.sku);
+        assert(row, v.sku);
+        assert.equal(v.offers.url, origin + row.path);
+        assert.equal(v.offers.priceCurrency, "USD");
+        assert.equal(v.offers.price, (row.price / 100).toFixed(2));
+        assert.equal(
+          v.offers.availability === "https://schema.org/InStock",
+          row.available,
+          v.sku,
+        );
         assert.equal(v.url, origin + path + "?variant=" + v.sku);
-        assert(!skus.has(v.sku));
-        skus.add(v.sku);
+        assert(!offerSkus.has(v.sku));
+        offerSkus.add(v.sku);
       }
     }
   }
@@ -191,11 +268,10 @@ export async function auditIndexing(localBase = origin, local = fetch) {
     [],
     "unlinked public pages",
   );
-  assert.equal(skus.size, health.visibleVariants);
-  const path = first.path;
-  const variant = await fetchPage(path + "?variant=" + first.sku);
-  assert.equal(canonical(variant), origin + path);
-  assert.match(variant, /<meta name="robots" content="index, follow"/);
+  assert.equal(offerSkus.size, checkout ? health.visibleVariants : 0);
+  const scanAll = localBase === origin && process.env.APEX_CHECK_OFFERS === "1";
+  for (const row of scanAll ? variants : variants.slice(0, 1))
+    checkVariantPage(await fetchPage(row.path), row, checkout);
   const filter = await fetchPage("/shop?available=1");
   assert.match(filter, /<meta name="robots" content="noindex, follow"/);
   assert.equal(canonical(filter), origin + "/shop");
@@ -205,12 +281,12 @@ export async function auditIndexing(localBase = origin, local = fetch) {
       " public URLs, " +
       health.visibleProducts +
       " active models, " +
-      skus.size +
-      " offers and " +
+      bySku.size +
+      " variants and " +
       privatePaths.length +
       " non-indexed utility pages.",
   );
 
-  return { paths, skus };
+  return { paths, skus: new Set(bySku.keys()), bySku, checkout };
 }
 if (import.meta.main) await auditIndexing();

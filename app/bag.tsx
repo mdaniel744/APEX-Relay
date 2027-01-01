@@ -17,6 +17,16 @@ import { productContent } from "../lib/product-content";
 import { sizeLabel as sizeText } from "../lib/size-options";
 import { delivery } from "../lib/commerce";
 import {
+  addRequestLine,
+  requestLines,
+  resolveRequests,
+  type RequestLine,
+  type RequestModel,
+  type RequestSelection,
+  type ResolvedRequest,
+} from "../lib/request-cart";
+import { RequestItems } from "./request-items";
+import {
   addToCart,
   canCheckout,
   lineKey,
@@ -39,6 +49,10 @@ import {
 
 export type Store = {
   all: Product[];
+  requests: ResolvedRequest[];
+  requestCount: number;
+  addRequest: (selection: RequestSelection) => void;
+  saveRequests: (lines: RequestLine[]) => boolean;
   cart: Line[];
   save: (lines: Line[]) => void;
   add: (lines: Line[], checkout?: boolean) => void;
@@ -329,8 +343,18 @@ function CartItem({
 }
 
 export function Bag({ close }: { close?: () => void }) {
-  const { cart, save, all, ready, inventoryUnavailable, holdsOnly } =
-    useStore();
+  const {
+    cart,
+    save,
+    all,
+    ready,
+    inventoryUnavailable,
+    holdsOnly,
+    requests,
+    saveRequests,
+  } = useStore();
+  const [receipt, received] = useState("");
+  const hasRequests = requests.length > 0;
   const [undo, setUndo] = useState<{
     before: Line[];
     after: Line[];
@@ -344,8 +368,32 @@ export function Bag({ close }: { close?: () => void }) {
     return sum + (p ? skuPrice(p, l.id) * l.qty : 0);
   }, 0);
   const shipping = delivery(subtotal, freight, false);
+  const requestGroup = (
+    <>
+      {receipt && (
+        <p role="status" className="purchase-undo">
+          Request {receipt} received. No order was placed. Keep this reference
+          for customer care.
+        </p>
+      )}
+      {hasRequests && (
+        <RequestItems
+          items={requests}
+          save={saveRequests}
+          received={received}
+          mixed={cart.length > 0}
+        />
+      )}
+    </>
+  );
   const items = (
     <div className="purchase-items">
+      {requestGroup}
+      {hasRequests && cart.length > 0 && (
+        <h3 className="request-heading">
+          {holdsOnly ? "Ready to reserve" : "Checkout items"}
+        </h3>
+      )}
       {undo && cart === undo.after && (
         <div className="purchase-undo" role="status">
           <span>{undo.name} removed</span>
@@ -377,14 +425,38 @@ export function Bag({ close }: { close?: () => void }) {
           }}
         />
       ))}
-      {ready && !cart.length && <CartEmpty />}
+      {ready && !cart.length && !hasRequests && !receipt && <CartEmpty />}
     </div>
   );
   if (!ready) return <p role="status">Loading cart…</p>;
-  if (!cart.length) return items;
+  if (!cart.length)
+    return hasRequests || receipt ? (
+      <div className={close ? "purchase-mini" : "request-only"}>
+        {items}
+        <div className="purchase-mini-base row spread">
+          {close ? (
+            <>
+              <a className="under" href="/cart">
+                View cart
+              </a>
+              <button type="button" className="under" onClick={close}>
+                Continue shopping
+              </button>
+            </>
+          ) : (
+            <a className="arrow" href="/shop">
+              <ArrowLeft size={16} /> Continue shopping
+            </a>
+          )}
+        </div>
+      </div>
+    ) : (
+      items
+    );
   if (inventoryUnavailable)
     return (
       <div className="stack">
+        {requestGroup}
         <p role="status">
           We couldn't check prices and stock. Your cart is saved. Please try
           again in a moment.
@@ -429,7 +501,9 @@ export function Bag({ close }: { close?: () => void }) {
         {items}
         <div className="purchase-mini-base">
           <div className="row spread" aria-live="polite">
-            <b>Subtotal ({count})</b>
+            <b>
+              {hasRequests ? "Excluding requests" : "Subtotal"} ({count})
+            </b>
             <b>{money(subtotal)}</b>
           </div>
           <small>Delivery and taxes calculated at checkout.</small>
@@ -455,7 +529,10 @@ export function Bag({ close }: { close?: () => void }) {
         </a>
       </div>
       <aside className="purchase-summary">
-        <h2>Order summary</h2>
+        <h2>{holdsOnly ? "Reservation summary" : "Order summary"}</h2>
+        {hasRequests && (
+          <small>Items awaiting confirmation are excluded.</small>
+        )}
         {valid && shippingNotice}
         <div className="purchase-totals" aria-live="polite">
           <div>
@@ -497,21 +574,53 @@ export function CartPage() {
 
 export function StoreProvider({
   holdsOnly = false,
+  requestModels,
   revision,
   all,
   children,
 }: {
   all: Product[];
+  requestModels: RequestModel[];
   holdsOnly?: boolean;
   revision: string;
   children: React.ReactNode;
 }) {
-  const [cart, persist, ready] = useLocal<Line[]>("relay.bag", []),
+  const [cart, persist, cartReady] = useLocal<Line[]>("relay.bag", []),
+    [rawRequests, persistRequests, requestsReady] = useLocal<RequestLine[]>(
+      "relay.requests",
+      [],
+    ),
     [compare, setCompare] = useLocal<string[]>("relay.compare", []),
     [open, show] = useState(false),
     [warning, warn] = useState("");
   const route = usePathname(),
     router = useRouter();
+  const ready = cartReady && requestsReady;
+  const requests = resolveRequests(rawRequests, requestModels);
+  const requestCount = requests.reduce((n, row) => n + row.qty, 0);
+  function saveRequests(lines: RequestLine[]) {
+    const resolved = resolveRequests(lines, requestModels);
+    if (resolved.length !== lines.length) {
+      warn("Choose a listed color and size for this model.");
+      return false;
+    }
+    if (!persistRequests(requestLines(resolved))) {
+      warn("Enable browser storage to save your cart, then try again.");
+      return false;
+    }
+    warn("");
+    return true;
+  }
+  function addRequest(selection: RequestSelection) {
+    if (!ready) return warn("Your cart is loading. Please try again.");
+    try {
+      if (saveRequests(addRequestLine(requests, selection))) show(true);
+    } catch (error) {
+      warn(
+        error instanceof Error ? error.message : "Could not save this item.",
+      );
+    }
+  }
   useEffect(() => {
     if (revision === "local" || route === "/admin" || route === "/checkout")
       return;
@@ -585,6 +694,10 @@ export function StoreProvider({
       value={{
         all,
         cart,
+        requests,
+        requestCount,
+        addRequest,
+        saveRequests,
         save,
         ready,
         holdsOnly,

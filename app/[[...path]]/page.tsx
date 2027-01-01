@@ -5,15 +5,17 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import {
   paymentOptions,
+  acceptsOrders,
   customerCheckout,
   holdsOnly,
 } from "../../lib/payment-options";
 import { salesTaxRates } from "../../lib/payments";
 import { origin, searchEnabled } from "../../lib/publication";
-import { GearCollection } from "../gear";
+import { GearCollection, RequestShelf } from "../gear";
 import { GearDetail } from "../gear-detail";
 import {
   gearByRoute,
+  requestModels,
   compactCards,
   gearCards,
   gearIn,
@@ -28,6 +30,7 @@ import {
   jsonForHtml,
   listSchema,
   productSchema,
+  productPageSchema,
 } from "../../lib/seo";
 import { PAGE_SIZE } from "../../lib/collections-content";
 import { snapshot } from "../../lib/storage";
@@ -86,6 +89,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
     toQuery(await searchParams),
     p,
     policies,
+    !customerCheckout() || acceptsOrders(),
   );
 }
 function TextPage({ k, text }: { k: string; text: string }) {
@@ -201,6 +205,17 @@ export default async function Page({ params, searchParams }: Props) {
   const brand = brandFor(k);
   const schema = section
     ? [
+        ...(special
+          ? [
+              productPageSchema(
+                base,
+                k,
+                special.brand + " " + special.model,
+                special.desc,
+                special.photos.map((photo) => photo.url),
+              ),
+            ]
+          : []),
         {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -218,7 +233,13 @@ export default async function Page({ params, searchParams }: Props) {
       ]
     : p
       ? [
-          productSchema(p, products, base, reviews[p.slug], !holdsOnly()),
+          productSchema(
+            p,
+            products,
+            base,
+            reviews[p.slug],
+            !customerCheckout() || acceptsOrders(),
+          ),
           breadcrumbSchema(base, k, p),
         ]
       : brand
@@ -257,15 +278,40 @@ export default async function Page({ params, searchParams }: Props) {
               ? [breadcrumbSchema(base, k)]
               : [];
   function contents() {
-    if (special)
+    if (special) {
+      const related = gearCards
+        .filter(
+          (item) =>
+            item.slug !== special.slug && requestCategory(item) === categoryKey,
+        )
+        .sort(
+          (a, b) =>
+            Number(b.type === special.type) - Number(a.type === special.type) ||
+            Number(b.brand === special.brand) -
+              Number(a.brand === special.brand) ||
+            Math.abs(a.priceCents - special.priceCents) -
+              Math.abs(b.priceCents - special.priceCents),
+        )
+        .slice(0, 4);
       return (
-        <GearDetail
-          gear={special}
-          reviews={reviews[special.slug] ?? []}
-          initialColor={query.color}
-          initialSize={query.size}
-        />
+        <>
+          <GearDetail
+            gear={special}
+            reviews={reviews[special.slug] ?? []}
+            initialColor={query.color}
+            initialSize={query.size}
+          />
+          <RequestShelf
+            gear={related}
+            relatedTitle={
+              categoryKey.endsWith("/jackets")
+                ? "More motorcycle jackets"
+                : "More motorcycle helmets"
+            }
+          />
+        </>
       );
+    }
     if (section)
       return (
         <GearCollection
@@ -383,7 +429,12 @@ export default async function Page({ params, searchParams }: Props) {
       : products.some((p) => group(p, slide.href.slice(1))),
   );
   return (
-    <StoreProvider all={products} revision={revision} holdsOnly={holdsOnly()}>
+    <StoreProvider
+      all={products}
+      revision={revision}
+      holdsOnly={holdsOnly()}
+      requestModels={requestModels}
+    >
       {schema.map((item, i) => (
         <script
           key={i}

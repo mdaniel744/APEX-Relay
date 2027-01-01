@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
-  ArrowRight,
+  ShoppingCart,
   Check,
   ChevronLeft,
   ChevronRight,
   ImageOff,
-  MessagesSquare,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -17,7 +16,7 @@ import {
   type RequestGear,
   type SourcePhoto,
 } from "../lib/sourcing";
-import { Modal } from "./bag";
+import { Modal, useStore } from "./bag";
 import { money } from "../lib/catalog";
 import { CustomerReviews, Rating } from "./reviews";
 import { reviewSummary, type PublicReview } from "../lib/reviews";
@@ -279,6 +278,9 @@ export function GearDetail({
     size: initialSize,
   });
   const [failed, setFailed] = useState<string[]>([]);
+  const { addRequest } = useStore();
+  const [sizeError, setSizeError] = useState(false);
+  const sizesRef = useRef<HTMLDivElement>(null);
   const { colors, color, sizes, matching, photos } = optionsFor(
     gear,
     selection.color,
@@ -302,6 +304,7 @@ export function GearDetail({
     setFailed((list) => (list.includes(url) ? list : [...list, url]));
   }
   function choose(nextColor: string, nextSize: string) {
+    setSizeError(false);
     const options = optionsFor(gear, nextColor);
     const next = {
       color: options.color,
@@ -354,8 +357,11 @@ export function GearDetail({
           </a>
         </div>
         <div className="row spread wrapitems">
-          <strong className="price">{money(gear.priceCents)}</strong>
-          <b className="pdp-stock">By inquiry</b>
+          <div className="gear-estimate">
+            <strong className="price">{money(gear.priceCents)}</strong>{" "}
+            <span>Estimated</span>
+          </div>
+          <b className="request-badge">By request</b>
         </div>
         <p>{gear.desc}</p>
         {!!colors.length && (
@@ -408,7 +414,13 @@ export function GearDetail({
             )}
           </div>
           {sizes.length ? (
-            <div className="options" role="group" aria-label="Size">
+            <div
+              className="options"
+              role="group"
+              aria-label="Size"
+              ref={sizesRef}
+              aria-describedby="size-guidance"
+            >
               {sizes.map((value) => (
                 <button
                   type="button"
@@ -421,30 +433,48 @@ export function GearDetail({
               ))}
             </div>
           ) : null}
-          <div className="gear-selection" role="status">
-            {size
-              ? ["Size " + size, selected?.mpn && "MPN " + selected.mpn]
-                  .filter(Boolean)
-                  .join(" · ")
-              : sizes.length
-                ? "Unsure of your size? Ask for sizing help with your inquiry."
-                : "We’ll confirm sizing for this color when you inquire."}
+          <div
+            id="size-guidance"
+            className={sizeError ? "gear-selection error" : "gear-selection"}
+            role="status"
+          >
+            {sizeError
+              ? "Select a size to add this item to your cart."
+              : size
+                ? ["Size " + size, selected?.mpn && "MPN " + selected.mpn]
+                    .filter(Boolean)
+                    .join(" · ")
+                : sizes.length
+                  ? "Choose a size for this color."
+                  : "Contact us for sizing options in this color."}
           </div>
         </div>
         <div className="gear-inquiry">
-          <div>
-            <MessagesSquare size={20} aria-hidden />
-            Available by inquiry
-          </div>
-          <p>
-            Choose a color and size. We'll confirm availability and estimated
-            delivery before you order.
+          <button
+            type="button"
+            className="primary full"
+            aria-describedby="request-terms"
+            disabled={!sizes.length}
+            onClick={() => {
+              if (!selected) {
+                setSizeError(true);
+                sizesRef.current?.querySelector("button")?.focus();
+                return;
+              }
+              addRequest({ slug: gear.slug, color, size });
+            }}
+          >
+            <ShoppingCart size={18} aria-hidden /> Add to cart
+          </button>
+          <p id="request-terms">
+            Request stock, final price and delivery from your cart. This item
+            cannot be reserved or paid for online.
           </p>
           <a
-            className="primary"
+            className="under"
             href={"/contact?topic=" + encodeURIComponent(topic)}
           >
-            Check availability <ArrowRight size={18} aria-hidden />
+            Ask about fit or sizing
           </a>
         </div>
       </section>
@@ -453,6 +483,33 @@ export function GearDetail({
   return (
     <>
       {detailsPanel}
+      <section className="pdp-info" aria-label="Model and fit">
+        <div>
+          <h2>{name} options</h2>
+          <p>
+            {gear.type}{" "}
+            {gear.cat.endsWith("/jackets")
+              ? "motorcycle jacket"
+              : "motorcycle helmet"}{" "}
+            · {colors.length} colors
+          </p>
+          <p>{colors.join(" · ")}</p>
+        </div>
+        <div>
+          <h2>Sizes in {color}</h2>
+          <p>{sizes.join(" · ")}</p>
+          {gear.cat.endsWith("/jackets") ? (
+            <p>
+              For help with this jacket, include your chest and waist
+              measurements and the layers you plan to wear when you contact us.
+            </p>
+          ) : (
+            <a className="under" href="/guides/helmet-fit">
+              How to measure for a helmet
+            </a>
+          )}
+        </div>
+      </section>
       <CustomerReviews slug={gear.slug} sku="" reviews={reviews} />
     </>
   );
