@@ -99,6 +99,7 @@ function render(p: Product, id: string) {
     compare: [],
     ready: true,
     inventoryUnavailable: false,
+    regions: ["OR"],
     holdsOnly: false,
     warning: "",
     save() {},

@@ -1,6 +1,14 @@
 import { ArrowRight, ChevronRight, Truck, Package, Timer } from "lucide-react";
 import { money, titleFor } from "../lib/catalog";
-import { delivery, deliveryDays, freeGroundMinimum } from "../lib/commerce";
+import { salesTaxRates } from "../lib/payments";
+import {
+  delivery,
+  deliveryDays,
+  freeGroundMinimum,
+  deliveryArea,
+  deliveryRegions,
+  states,
+} from "../lib/commerce";
 import { policies } from "../lib/info";
 import { ContactDetails } from "./contact-details";
 import type { PublicContact } from "../lib/business";
@@ -123,6 +131,8 @@ export function CarePage({
   contact: PublicContact;
 }) {
   const about = k === "about";
+  const methods = paymentOptions();
+  const regions = deliveryRegions(methods, salesTaxRates());
   const title = titleFor(k);
   const custom =
     k === "payments" && customerCheckout()
@@ -159,7 +169,39 @@ export function CarePage({
       </div>
       <div className="careLayout">
         <div className="careBody">
-          {k === "shipping" && <Rates />}
+          {k === "shipping" && (
+            <>
+              <section className="careText">
+                <h2>Delivery area</h2>
+                <p>
+                  We deliver to {deliveryArea(regions)}.{" "}
+                  {regions.length < states.length && (
+                    <>
+                      For other destinations,{" "}
+                      <a className="under" href="/contact?topic=Delivery">
+                        ask about shipping
+                      </a>{" "}
+                      before ordering.
+                    </>
+                  )}
+                </p>
+              </section>
+              <Rates />
+            </>
+          )}
+          {k === "terms" && methods.bank === "invoice" && (
+            <section className="careText">
+              <h2>Payment by invoice</h2>
+              <p>
+                Placing an order confirms a purchase at the displayed total.
+                Download your invoice on the confirmation page. We email the
+                bank transfer instructions separately. Payment must clear within
+                five days. Unpaid orders expire at the deadline shown on the
+                invoice. If you have sent payment, contact us before canceling
+                or paying again.
+              </p>
+            </section>
+          )}
           {["about", "terms", "privacy", "payments"].includes(k) && (
             <section className="careText">
               <h2>

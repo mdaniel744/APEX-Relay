@@ -17,11 +17,11 @@ Plan the whole setup
 A replacement visor needs the right hinge hardware. A crew headset has to work with the radio and cable already in the garage. Use the comparison tool or build a communications kit to review the parts together. If you need a second look, send us your existing part numbers and what you want to add.
 
 After the order
-We ship to the contiguous United States and Washington, DC. You can follow your order in the same browser, ask about delivery and request a return from your order history.`,
-  shipping: `Compare ground, express and race seat freight rates for the contiguous United States and Washington, DC. See how to track your order and report delivery issues.
+See Shipping & delivery for the destinations available at checkout. You can follow your order in the same browser, ask about delivery and request a return from your order history.`,
+  shipping: `Compare ground, express and race seat freight rates for your destination. See how to track your order and report delivery issues.
 
 Where we deliver
-Enter your street address, apartment or suite, city, state and ZIP code at checkout. We currently serve the 48 contiguous states and Washington, DC. Alaska, Hawaii, US territories, military addresses and international destinations are outside our delivery area.
+Enter your street address, apartment or suite, city, state and ZIP code at checkout. Alaska, Hawaii, US territories, military addresses and international destinations are outside our delivery area.
 
 When to expect your gear
 The estimates above include preparation and transit for in-stock items, starting after payment is confirmed. Count Monday through Friday, excluding holidays. A pending bank transfer can delay the start of that window. Express delivery does not shorten the production time on a custom order.
@@ -83,7 +83,7 @@ Choosing equipment
 Review the model, selected size, color, quantity and included parts. Check event rules and the manufacturer’s fit and installation requirements before use. Product guides are a starting point. Consult a qualified fitter or installer for equipment that needs professional fitting.
 
 Orders and prices
-Prices are in US dollars. Review the delivery address, final total and payment terms before submitting. The order reference confirms receipt. Payment and dispatch are recorded separately. If an item becomes unavailable or we find a price error, we’ll contact you before substituting an item or changing the price. You may decline the change and receive a refund for any amount already paid for the canceled item.
+Prices are in US dollars. Review the delivery address, final total and payment terms before submitting. For orders paid by invoice, the confirmation page confirms your purchase at the agreed total. We record payment and dispatch separately. Free reservations and requests for a price or stock check create no purchase obligation. If an item becomes unavailable or we find a price error, we’ll contact you before substituting an item or changing the price. You may decline the change and receive a refund for any amount already paid for the canceled item.
 
 Changes and cancellations
 Send your order reference as soon as you need a change. We will check whether the order can still be amended before dispatch. For shipped orders, follow our returns process. For custom work, review the measurements, design, price and timeline in your quote before approving production.

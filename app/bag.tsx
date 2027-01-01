@@ -15,7 +15,7 @@ import {
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
 import { sizeLabel as sizeText } from "../lib/size-options";
-import { delivery } from "../lib/commerce";
+import { delivery, deliveryArea, states } from "../lib/commerce";
 import {
   addRequestLine,
   requestLines,
@@ -63,6 +63,7 @@ export type Store = {
   ready: boolean;
   inventoryUnavailable: boolean;
   holdsOnly: boolean;
+  regions: string[];
 };
 export const Context = createContext<Store>(null!);
 export const useStore = () => useContext(Context);
@@ -350,6 +351,7 @@ export function Bag({ close }: { close?: () => void }) {
     ready,
     inventoryUnavailable,
     holdsOnly,
+    regions,
     requests,
     saveRequests,
   } = useStore();
@@ -506,7 +508,12 @@ export function Bag({ close }: { close?: () => void }) {
             </b>
             <b>{money(subtotal)}</b>
           </div>
-          <small>Delivery and taxes calculated at checkout.</small>
+          <small>
+            Delivery and taxes calculated at checkout.{" "}
+            {regions.length < states.length && (
+              <>Delivery to {deliveryArea(regions)} only.</>
+            )}
+          </small>
           {proceed}
           <div className="row spread">
             <a className="under" href="/cart">
@@ -557,7 +564,7 @@ export function Bag({ close }: { close?: () => void }) {
           </div>
         </div>
         {proceed}
-        <small>Shipping within the contiguous United States.</small>
+        <small>Delivery to {deliveryArea(regions)}.</small>
       </aside>
     </div>
   );
@@ -574,6 +581,7 @@ export function CartPage() {
 
 export function StoreProvider({
   holdsOnly = false,
+  regions = states,
   requestModels,
   revision,
   all,
@@ -582,6 +590,7 @@ export function StoreProvider({
   all: Product[];
   requestModels: RequestModel[];
   holdsOnly?: boolean;
+  regions?: string[];
   revision: string;
   children: React.ReactNode;
 }) {
@@ -701,6 +710,7 @@ export function StoreProvider({
         save,
         ready,
         holdsOnly,
+        regions,
         inventoryUnavailable: revision === "unavailable",
         add,
         compare,

@@ -37,7 +37,12 @@ type ReviewState = {
 function delivered(order: Order) {
   return (
     order.state === "Delivered" &&
-    order.payment === "live" &&
+    (order.payment === "live" ||
+      (order.payment === "invoice" &&
+        order.method === "bank" &&
+        !!order.invoiceSeller &&
+        !!order.ecomStoreId &&
+        !order.totals.taxPending)) &&
     order.refund === 0 &&
     !order.pendingIntent &&
     order.totals.total > 0 &&

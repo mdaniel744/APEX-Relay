@@ -24,6 +24,55 @@ export const businessFields = z.object({
 export type PublicContact = z.infer<typeof businessFields>;
 const previousPlaceholder = "123 Example Street, Anytown, USA";
 const businessAddress = "3620 N Pacific Hwy, Medford, OR 97501";
+export function storeSchema(
+  base: string,
+  contact: PublicContact,
+  customReturns = false,
+) {
+  return {
+    "@type": "OnlineStore",
+    "@id": base + "/#store",
+    name: "Apex Relay",
+    url: base + "/",
+    ...(contact.company && { legalName: contact.company }),
+    ...(contact.email && { email: contact.email }),
+    ...(contact.phone && { telephone: contact.phone }),
+    ...(contact.address && {
+      address:
+        contact.address === businessAddress
+          ? {
+              "@type": "PostalAddress",
+              streetAddress: "3620 N Pacific Hwy",
+              addressLocality: "Medford",
+              addressRegion: "OR",
+              postalCode: "97501",
+              addressCountry: "US",
+            }
+          : contact.address,
+    }),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: base + "/contact",
+      ...(contact.email && { email: contact.email }),
+      ...(contact.phone && { telephone: contact.phone }),
+    },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: base + "/returns",
+      ...(!customReturns && {
+        applicableCountry: "US",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+        customerRemorseReturnFees:
+          "https://schema.org/ReturnFeesCustomerResponsibility",
+        itemDefectReturnFees: "https://schema.org/FreeReturn",
+        itemCondition: "https://schema.org/NewCondition",
+      }),
+    },
+  };
+}
 export function publicContact(saved?: PublicContact): PublicContact {
   // Older settings may contain the example address saved by the staff form.
   const address =

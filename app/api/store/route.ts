@@ -31,7 +31,14 @@ import {
   staffRole,
   transact,
 } from "../../../lib/storage";
-import { cancel, move, quote, states, type Order } from "../../../lib/commerce";
+import {
+  cancel,
+  move,
+  quote,
+  states,
+  supportedZip,
+  type Order,
+} from "../../../lib/commerce";
 import { feed, problems } from "../../../lib/merchant";
 import { Product, byId } from "../../../lib/catalog";
 import {
@@ -422,6 +429,11 @@ export async function POST(req: NextRequest) {
           throw Error(
             "Your total changed. Refresh and review it before continuing.",
           );
+        if (
+          (mode === "invoice" || mode === "live") &&
+          !supportedZip(c.address.zip, [c.address.state])
+        )
+          throw Error("Check that the ZIP code matches your delivery state.");
         if (mode === "invoice") {
           if (
             source.mode !== "ecom" ||

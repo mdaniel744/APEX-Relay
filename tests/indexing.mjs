@@ -30,6 +30,7 @@ const anonFixture = () =>
 // Match the production tenant check. All catalog requests are served from
 // in-memory fixtures below and the only network destination is loopback.
 const storeId = seller.apexStoreId;
+const testInvoice = process.env.APEX_TEST_INVOICE === "1";
 Object.assign(process.env, {
   APEX_DATA_DIR: fs.mkdtempSync(path.join(os.tmpdir(), "apex-index-")),
   APEX_ECOM_STORE_ID: storeId,
@@ -37,7 +38,10 @@ Object.assign(process.env, {
   APEX_ORIGIN: origin,
   APEX_PUBLIC_STORE: "false",
   APEX_LIVE_PAYMENTS: "false",
-  APEX_INVOICE_ORDERS: "false",
+  APEX_INVOICE_ORDERS: String(testInvoice),
+  APEX_ADMIN_KEY: randomUUID(),
+  APEX_SECRET: randomUUID(),
+  SALES_TAX_BPS: '{"OR":0}',
   APEX_CATALOG_VERIFIED: "false",
   APEX_SEARCH_PREVIEW: "0",
   DATABASE_URL: "",
@@ -72,7 +76,15 @@ try {
     localBase,
     local,
   );
-  assert.equal(checkout, false);
+  assert.equal(checkout, testInvoice);
+  if (testInvoice) {
+    const policy = await (await local(localBase + "/payments")).text();
+    assert.match(policy, /Bank transfer by invoice/);
+    const terms = await (await local(localBase + "/terms")).text();
+    assert.match(terms, /Payment by invoice/);
+    const shipping = await (await local(localBase + "/shipping")).text();
+    assert.match(shipping.replace(/<!-- -->/g, ""), /We deliver to Oregon/);
+  }
   assert(paths.has("/shop?page=2"));
   for (const p of rows.product_families)
     assert(paths.has("/products/" + p.slug), p.slug);

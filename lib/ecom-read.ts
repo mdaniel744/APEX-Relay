@@ -4,8 +4,7 @@ import { bestOffer, type Product, type Variant } from "./catalog";
 import type { Order } from "./commerce";
 import { requiresVerifiedCatalog, isVerified } from "./publication";
 import { sizeText } from "./seo";
-import { checkGTIN } from "./channel";
-import { matchingPart } from "./merchant-options";
+import { identifiersFor } from "./merchant-options";
 
 export type RemoteOffer = {
   id: string;
@@ -244,11 +243,7 @@ function makeVariant(
     price: discount ? sale : price,
     was: discount ? price : undefined,
     stock: Math.max(0, r.stock_quantity - held),
-    gtin: r.gtin && checkGTIN(r.gtin.trim()) ? r.gtin.trim() : undefined,
-    mpn:
-      r.mpn?.trim() && r.mpn.trim() !== v.id
-        ? r.mpn.trim()
-        : matchingPart(p, v.size, color),
+    ...identifiersFor(p, v, color, r),
     listing: {
       slug: typeof r.slug === "string" ? r.slug : "",
       name,

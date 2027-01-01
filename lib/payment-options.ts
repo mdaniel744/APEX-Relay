@@ -6,7 +6,12 @@ import {
   type PaymentOptions,
   finish,
 } from "./commerce";
-import { checkoutOrigin, cryptoMode, paymentMode } from "./payments";
+import {
+  checkoutOrigin,
+  cryptoMode,
+  paymentMode,
+  salesTaxRates,
+} from "./payments";
 import { catalogVerified, configuredOrigin, publicStore } from "./publication";
 import { invoiceEnabled, linkedSeller } from "./seller";
 import { audit, notice, type State } from "./storage";
@@ -62,7 +67,7 @@ export function customerCheckout() {
   );
 }
 export function paymentOptions(): PaymentOptions {
-  if (invoiceEnabled())
+  if (invoiceEnabled() && Object.keys(salesTaxRates()).length > 0)
     return { bank: "invoice", card: "offline", crypto: "offline" };
   return {
     card: paymentMode(),
@@ -79,7 +84,7 @@ export function acceptsOrders() {
 export function holdsOnly() {
   return (
     linkedSeller() &&
-    !invoiceEnabled() &&
+    paymentOptions().bank !== "invoice" &&
     process.env.APEX_LIVE_PAYMENTS !== "true" &&
     !publicStore()
   );

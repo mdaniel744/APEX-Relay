@@ -10,6 +10,8 @@ import {
   holdsOnly,
 } from "../../lib/payment-options";
 import { salesTaxRates } from "../../lib/payments";
+import { storeSchema } from "../../lib/business";
+import { deliveryRegions } from "../../lib/commerce";
 import { origin, searchEnabled } from "../../lib/publication";
 import { GearCollection, RequestShelf } from "../gear";
 import { GearDetail } from "../gear-detail";
@@ -263,15 +265,7 @@ export default async function Page({ params, searchParams }: Props) {
                   "@type": "WebSite",
                   name: "Apex Relay",
                   url: base + "/",
-                  publisher: {
-                    "@type": "OnlineStore",
-                    name: "Apex Relay",
-                    url: base + "/",
-                    ...(contact.company ? { legalName: contact.company } : {}),
-                    ...(contact.email ? { email: contact.email } : {}),
-                    ...(contact.address ? { address: contact.address } : {}),
-                    ...(contact.phone ? { telephone: contact.phone } : {}),
-                  },
+                  publisher: storeSchema(base, contact, !!overrides.returns?.trim()),
                 },
               ]
             : k.startsWith("guides/")
@@ -433,6 +427,7 @@ export default async function Page({ params, searchParams }: Props) {
       all={products}
       revision={revision}
       holdsOnly={holdsOnly()}
+      regions={deliveryRegions(paymentOptions(), salesTaxRates())}
       requestModels={requestModels}
     >
       {schema.map((item, i) => (

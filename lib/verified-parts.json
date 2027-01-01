@@ -1,0 +1,769 @@
+{
+  "alpinestars-stella-gp-pro-v3-womens-racing-suit": {
+    "source": "https://www.alpinestars.com/products/stella-gp-pro-v3-suit-fia-sfi",
+    "brand": "Alpinestars",
+    "color": "Black / Asphalt",
+    "options": {
+      "38": {
+        "mpn": "3360227-1120-38",
+        "gtin": "8054866229398"
+      },
+      "42": {
+        "mpn": "3360227-1120-42",
+        "gtin": "8054866221316",
+        "barcodeSource": "https://fr.alpinestars.com/products/stella-gp-pro-v3-suit-fia-sfi"
+      }
+    }
+  },
+  "alpinestars-tech-1-zx-v4-racing-gloves": {
+    "source": "https://fr.alpinestars.com/en/products/tech-1-zx-v4-gloves-black-blue?variant=48382107746639",
+    "brand": "Alpinestars",
+    "color": "Black / Blue",
+    "options": {
+      "S": {
+        "mpn": "3550224-17-S",
+        "gtin": "8059347319575"
+      }
+    }
+  },
+  "alpinestars-sp-plus-racing-shoes": {
+    "source": "https://www.alpinestars.com/products/sp-plus-shoes-black-yellow-fluo",
+    "brand": "Alpinestars",
+    "color": "Black / Yellow",
+    "options": {
+      "5": {
+        "mpn": "2710823-155-5",
+        "gtin": "8059347157986"
+      },
+      "9.5": {
+        "mpn": "2710823-155-9.5",
+        "gtin": "8059347158051",
+        "barcodeSource": "https://www.alpinestars.com/products/sp-plus-shoes-black-yellow-fluo?variant=40390435995706"
+      }
+    }
+  },
+  "alpinestars-zx-evo-v3-long-sleeve-base-layer-top": {
+    "source": "https://eu.alpinestars.com/products/zx-top-evo-v3-long-sleeve-white",
+    "brand": "Alpinestars",
+    "color": "White",
+    "options": {
+      "XS/S": {
+        "mpn": "4750325-20-XSS",
+        "gtin": "8059347514048"
+      }
+    }
+  },
+  "alpinestars-kmx-9-v3-karting-suit": {
+    "source": "https://gb.alpinestars.com/products/kmx-9-v3-suit-black-red-white",
+    "brand": "Alpinestars",
+    "color": "Black / Red / White",
+    "options": {
+      "40": {
+        "mpn": "3356024-132-40",
+        "gtin": "8059347317564"
+      }
+    }
+  },
+  "alpinestars-tech-1-kx-v3-karting-shoes": {
+    "source": "https://www.alpinestars.com/products/tech-1-kx-v3-shoes?variant=40390612123706",
+    "brand": "Alpinestars",
+    "color": "Black / White / Red",
+    "options": {
+      "5": {
+        "mpn": "2712124-123-5",
+        "gtin": "8059347359274",
+        "barcodeSource": "https://www.alpinestars.com/products/tech-1-kx-v3-shoes?variant=40390612090938"
+      },
+      "6": {
+        "mpn": "2712124-123-6",
+        "gtin": "8059347359281"
+      }
+    }
+  },
+  "alpinestars-youth-kmx-9-v3-graphic-3-karting-suit": {
+    "source": "https://fr.alpinestars.com/products/kmx-9-v3-s-suit-black-red-fluo",
+    "brand": "Alpinestars",
+    "color": "Black / Red",
+    "options": {
+      "EU 120 / US 6": {
+        "mpn": "3356524-1030-120",
+        "gtin": "8059347326313"
+      }
+    }
+  },
+  "alpinestars-tech-1-k-race-v2-pure-karting-gloves": {
+    "source": "https://www.alpinestars.com/collections/karting/products/tech-1-k-race-v2-pure-gloves-asphalt-red",
+    "brand": "Alpinestars",
+    "color": "Gray / Red",
+    "options": {
+      "2XL": {
+        "mpn": "3550625-9152-2XL",
+        "gtin": "8059347481319"
+      }
+    }
+  },
+  "alpinestars-tech-1-race-v4-gloves": {
+    "source": "https://www.alpinestars.com/products/tech-1-race-v4-gloves?variant=40390624641082",
+    "brand": "Alpinestars",
+    "color": "Black Tar Gray",
+    "options": {
+      "S": {
+        "mpn": "3552024-1169-S",
+        "gtin": "8059347319674"
+      }
+    }
+  },
+  "arai-gpv-r-and-skv-r-replacement-visor": {
+    "source": "https://parts.araiamericas.com/products/gpv-r-shield-clear",
+    "brand": "Arai",
+    "color": "Clear",
+    "options": {
+      "One": {
+        "mpn": "01-1641"
+      }
+    }
+  },
+  "arai-ck-6-cheek-pads": {
+    "source": "https://parts.araiamericas.com/products/ck-6-cheekpad-{size}",
+    "brand": "Arai",
+    "color": "Navy",
+    "options": {
+      "15mm": {
+        "mpn": "05-4192"
+      },
+      "20mm": {
+        "mpn": "05-4193"
+      },
+      "25mm": {
+        "mpn": "05-4194"
+      },
+      "30mm": {
+        "mpn": "05-4195"
+      },
+      "35mm": {
+        "mpn": "05-4196"
+      },
+      "40mm": {
+        "mpn": "05-4197"
+      }
+    }
+  },
+  "bell-racing-mag-sa2025": {
+    "source": "https://www.powersportsid.com/bell/helmet-mag-matte-black-line-56519.html",
+    "brand": "Bell Racing",
+    "color": "Matte Black",
+    "options": {
+      "57-58": {
+        "mpn": "1435B01"
+      },
+      "58-59": {
+        "mpn": "1435B02"
+      },
+      "60-61": {
+        "mpn": "1435B03"
+      },
+      "61-61+": {
+        "mpn": "1435B04"
+      },
+      "63-64": {
+        "mpn": "1435B05"
+      },
+      "65-66": {
+        "mpn": "1435B06"
+      },
+      "67-68": {
+        "mpn": "1435B07"
+      }
+    }
+  },
+  "bell-racing-k1-sport-sa2025": {
+    "source": "https://www.powersportsid.com/bell/helmet-k1-white-line-56521.html",
+    "brand": "Bell Racing",
+    "color": "White",
+    "options": {
+      "54-55": {
+        "mpn": "1420C01"
+      },
+      "55-56": {
+        "mpn": "1420C02"
+      },
+      "57-58": {
+        "mpn": "1420C03"
+      },
+      "58-59": {
+        "mpn": "1420C04"
+      },
+      "60-61": {
+        "mpn": "1420C05"
+      },
+      "61-61+": {
+        "mpn": "1420C06"
+      }
+    }
+  },
+  "bell-racing-m8-sport-sa2025": {
+    "source": "https://www.powersportsid.com/bell/helmet-m8-white-line-56525.html",
+    "brand": "Bell Racing",
+    "color": "White",
+    "options": {
+      "54-55": {
+        "mpn": "1419A51"
+      },
+      "55-56": {
+        "mpn": "1419A52"
+      },
+      "57-58": {
+        "mpn": "1419A53"
+      },
+      "58-59": {
+        "mpn": "1419A54"
+      },
+      "60-61": {
+        "mpn": "1419A55"
+      },
+      "61-61+": {
+        "mpn": "1419A56"
+      },
+      "63-64": {
+        "mpn": "1419A57"
+      },
+      "65-66": {
+        "mpn": "1419A58"
+      },
+      "67-68": {
+        "mpn": "1419A59"
+      }
+    }
+  },
+  "bell-racing-xd7-ultra-sa2025": {
+    "source": "https://www.powersportsid.com/bell/helmet-xd7-carbon-hans-line-56493.html",
+    "brand": "Bell Racing",
+    "color": "Black Carbon",
+    "options": {
+      "57-": {
+        "mpn": "1264001"
+      },
+      "57": {
+        "mpn": "1264002"
+      },
+      "58": {
+        "mpn": "1264003"
+      },
+      "59": {
+        "mpn": "1264004"
+      },
+      "59+": {
+        "mpn": "1264005"
+      },
+      "60": {
+        "mpn": "1264006"
+      },
+      "61": {
+        "mpn": "1264007"
+      },
+      "61+": {
+        "mpn": "1264008"
+      }
+    }
+  },
+  "bell-racing-rs7-pro-sa2025": {
+    "source": "https://www.powersportsid.com/bell/helmet-rs7-matte-black-hans-line-56505.html",
+    "brand": "Bell Racing",
+    "color": "Matte Black",
+    "options": {
+      "54": {
+        "mpn": "1310B41"
+      },
+      "55": {
+        "mpn": "1310B42"
+      },
+      "56": {
+        "mpn": "1310B43"
+      },
+      "57": {
+        "mpn": "1310B46"
+      },
+      "58": {
+        "mpn": "1310B47"
+      },
+      "59": {
+        "mpn": "1310B48"
+      },
+      "60": {
+        "mpn": "1310B50"
+      },
+      "61": {
+        "mpn": "1310B51"
+      },
+      "61+": {
+        "mpn": "1310B52"
+      }
+    }
+  },
+  "bell-racing-rs7-k-karting-helmet": {
+    "source": "https://www.powersportsid.com/bell/helmet-rs7-k-white-line-56509.html",
+    "brand": "Bell Racing",
+    "color": "White",
+    "options": {
+      "57-58": {
+        "mpn": "1310C11"
+      },
+      "58-59": {
+        "mpn": "1310C12"
+      },
+      "60-61": {
+        "mpn": "1310C13"
+      },
+      "61-61+": {
+        "mpn": "1310C14"
+      }
+    }
+  },
+  "bell-racing-rs7-k-stamina-karting-helmet": {
+    "source": "https://www.powersportsid.com/bell/helmet-rs7-k-stamina-anthracite-orange-line-56512.html",
+    "brand": "Bell Racing",
+    "color": "Anthracite / Orange",
+    "options": {
+      "57-58": {
+        "mpn": "1310B91"
+      },
+      "58-59": {
+        "mpn": "1310B92"
+      },
+      "60-61": {
+        "mpn": "1310B93"
+      },
+      "61-61+": {
+        "mpn": "1310B94"
+      }
+    }
+  },
+  "bell-racing-rs7-k-ultra-karting-helmet": {
+    "source": "https://www.powersportsid.com/bell/helmet-rs7-k-carbon-line-56492.html",
+    "brand": "Bell Racing",
+    "color": "Black Carbon",
+    "options": {
+      "54": {
+        "mpn": "1204B01"
+      },
+      "55": {
+        "mpn": "1204B02"
+      },
+      "56": {
+        "mpn": "1204B03"
+      },
+      "57": {
+        "mpn": "1204B06"
+      },
+      "58": {
+        "mpn": "1204B07"
+      },
+      "59": {
+        "mpn": "1204B08"
+      },
+      "60": {
+        "mpn": "1204B10"
+      },
+      "61": {
+        "mpn": "1204B11"
+      },
+      "61+": {
+        "mpn": "1204B12"
+      }
+    }
+  },
+  "bell-racing-kc7-cmr-karting-helmet": {
+    "source": "https://www.1strace.co.za/wp-content/uploads/2026/09/BELL_CATALOG_2026_DIGITAL_v1-1.pdf#page=79",
+    "brand": "Bell Racing",
+    "color": "White",
+    "options": {
+      "54": {
+        "mpn": "1311003"
+      },
+      "55": {
+        "mpn": "1311004"
+      },
+      "56": {
+        "mpn": "1311005"
+      },
+      "57": {
+        "mpn": "1311006"
+      },
+      "58": {
+        "mpn": "1311007"
+      },
+      "59": {
+        "mpn": "1311008"
+      }
+    }
+  },
+  "bell-racing-se07-3-mm-clear-dsaf-shield": {
+    "source": "https://www.bellracing.com/p/shield-se07-3mm/",
+    "brand": "Bell Racing",
+    "color": "Clear",
+    "options": {
+      "One": {
+        "mpn": "2010041"
+      }
+    }
+  },
+  "bell-racing-se07-3-mm-blue-mirror-dsaf-shield": {
+    "source": "https://www.bellracing.com/p/shield-se07-3mm/?attribute_pa_color=blue&attribute_pa_visor-type=mirror-dsaf",
+    "brand": "Bell Racing",
+    "color": "Blue Mirror",
+    "options": {
+      "One": {
+        "mpn": "2010047"
+      }
+    }
+  },
+  "bell-racing-air-intake-central-kit": {
+    "source": "https://www.bellracing.com/p/air-intake-central-kit/",
+    "brand": "Bell Racing",
+    "color": "Clear",
+    "options": {
+      "One": {
+        "mpn": "2060041"
+      }
+    }
+  },
+  "bell-racing-mag-and-mag-rally-pivot-kit": {
+    "source": "https://www.bellracing.com/p/pivot-kit-mag-mag-rally/",
+    "brand": "Bell Racing",
+    "color": "Black",
+    "options": {
+      "One": {
+        "mpn": "2020213"
+      }
+    }
+  },
+  "cobra-imola-pro-fit-fixed-back-seat": {
+    "source": "https://www.summitracing.com/part/cobra-seats/impf-s-bks-grp/4379951",
+    "brand": "Cobra",
+    "color": "Black",
+    "options": {
+      "Standard": {
+        "mpn": "IMPF-S-BKS-GRP"
+      },
+      "GT (Wide)": {
+        "mpn": "IMPF-X-BKS-GRP",
+        "source": "https://www.summitracing.com/part/cobra-seats/impf-x-bks-grp/4361790"
+      }
+    }
+  },
+  "fly-racing-kinetic-lite-helmet": {
+    "source": "https://www.revzilla.com/motorcycle/fly-racing-kinetic-lite-helmet",
+    "brand": "FLY Racing",
+    "color": "Matte Black",
+    "options": {
+      "XS": {
+        "mpn": "73-3473XS",
+        "gtin": "191361547386",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-3473xs/8709480"
+      },
+      "S": {
+        "mpn": "73-3473S",
+        "gtin": "191361547362",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-3473s/8709499"
+      },
+      "M": {
+        "mpn": "73-3473M",
+        "gtin": "191361547355",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-3473m/8709489"
+      },
+      "L": {
+        "mpn": "73-3473L",
+        "gtin": "191361547348",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-3473l/8709479"
+      },
+      "XL": {
+        "mpn": "73-3473X",
+        "gtin": "191361547379",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-3473x/8709471"
+      },
+      "2XL": {
+        "mpn": "73-34732X"
+      }
+    }
+  },
+  "fly-racing-kinetic-verdict-kryptek-helmet": {
+    "source": "https://www.revzilla.com/motorcycle/fly-racing-dirt-kinetic-verdict-kryptek-helmet",
+    "brand": "FLY Racing",
+    "color": "Black / Grey",
+    "options": {
+      "XS": {
+        "mpn": "73-8728XS",
+        "gtin": "191361507496",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-8728xs/8585498"
+      },
+      "S": {
+        "mpn": "73-8728S",
+        "gtin": "191361507502",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-8728s/8585493"
+      },
+      "M": {
+        "mpn": "73-8728M",
+        "gtin": "191361507519",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-8728m/8585483"
+      },
+      "L": {
+        "mpn": "73-8728L",
+        "gtin": "191361507526",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-8728l/8585473"
+      },
+      "XL": {
+        "mpn": "73-8728X",
+        "gtin": "191361507533",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-8728x/8585491"
+      },
+      "2XL": {
+        "mpn": "73-87282X",
+        "gtin": "191361507540",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-87282x/8585463"
+      }
+    }
+  },
+  "fly-racing-formula-cp-solid-helmet": {
+    "source": "https://www.revzilla.com/motorcycle/fly-racing-dirt-formula-cp-solid-helmet",
+    "brand": "FLY Racing",
+    "color": "Matte Black",
+    "options": {
+      "XS": {
+        "mpn": "73-0025XS"
+      },
+      "S": {
+        "mpn": "73-0025S"
+      },
+      "M": {
+        "mpn": "73-0025M",
+        "gtin": "191361292903",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-0025m/7793566"
+      },
+      "L": {
+        "mpn": "73-0025L",
+        "gtin": "191361292910",
+        "barcodeSource": "https://www.summitracing.com/part/fly-racing/73-0025l/7793556"
+      },
+      "XL": {
+        "mpn": "73-0025X"
+      },
+      "2XL": {
+        "mpn": "73-00252X",
+        "gtin": "191361292934",
+        "barcodeSource": "https://powersportjunkies.com/fly-racing-formula-cp-solid-helmet-matte-black-2x-73-00252x/"
+      }
+    }
+  },
+  "g-force-rookie-youth-full-face-helmet": {
+    "source": "https://www.summitracing.com/part/g-force-racing/3419bk/6487065",
+    "brand": "G-Force",
+    "color": "Black",
+    "options": {
+      "One": {
+        "mpn": "3419BK",
+        "gtin": "845917015118"
+      }
+    }
+  },
+  "hans-iii-quick-click": {
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hans/hans_iii/parts/DK14237411SFI",
+    "brand": "HANS",
+    "color": "Black",
+    "options": {
+      "M": {
+        "mpn": "DK14237411SFI",
+        "gtin": "090127403839"
+      }
+    }
+  },
+  "hans-iv-post-anchor": {
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hans/hans_iv/parts/H4M20PASFI",
+    "brand": "HANS",
+    "color": "Black",
+    "options": {
+      "M": {
+        "mpn": "H4M20PASFI",
+        "gtin": "090127850350"
+      }
+    }
+  },
+  "omp-first-racing-shoes": {
+    "source": "https://www.topracingshop.com/en/products/omp-first-my21-racing-shoes-navy-blue-fia-20169",
+    "brand": "OMP",
+    "color": "Navy / Tiffany",
+    "options": {
+      "37": {
+        "mpn": "IC0-0824-A01-248-37"
+      },
+      "38": {
+        "mpn": "IC0-0824-A01-248-38"
+      },
+      "39": {
+        "mpn": "IC0-0824-A01-248-39"
+      },
+      "40": {
+        "mpn": "IC0-0824-A01-248-40"
+      },
+      "41": {
+        "mpn": "IC0-0824-A01-248-41"
+      },
+      "42": {
+        "mpn": "IC0-0824-A01-248-42"
+      },
+      "43": {
+        "mpn": "IC0-0824-A01-248-43"
+      },
+      "44": {
+        "mpn": "IC0-0824-A01-248-44"
+      },
+      "45": {
+        "mpn": "IC0-0824-A01-248-45"
+      },
+      "46": {
+        "mpn": "IC0-0824-A01-248-46"
+      },
+      "47": {
+        "mpn": "IC0-0824-A01-248-47"
+      },
+      "48": {
+        "mpn": "IC0-0824-A01-248-48"
+      }
+    }
+  },
+  "omp-hrc-r-air-carbon-containment-seat": {
+    "source": "https://www.fastracer.com/products/omp-hrc-r-carbon-air-racing-seat",
+    "brand": "OMP",
+    "color": "Carbon",
+    "options": {
+      "L": {
+        "mpn": "HA0-0786-A01-071-L"
+      }
+    }
+  },
+  "racequip-pro25-full-face-helmet": {
+    "source": "https://www.holley.com/products/safety_equipment/helmets/helmets/pro25_helmet/parts/277115RQP",
+    "brand": "RaceQuip",
+    "color": "Gloss White",
+    "options": {
+      "L": {
+        "mpn": "277115RQP",
+        "gtin": "090127980880"
+      }
+    }
+  },
+  "racequip-latch-link-6-point-harness-set": {
+    "source": "https://www.holley.com/products/safety_equipment/belts/6_point_harnesses/parts/712002RQP",
+    "brand": "RaceQuip",
+    "color": "Black",
+    "options": {
+      "One": {
+        "mpn": "712002RQP",
+        "gtin": "887753137081"
+      }
+    }
+  },
+  "schroth-shr-super-sport-xlt-head-restraint": {
+    "source": "https://www.schroth.com/en/racing/racing/details/show/id-20-super-sport-xlt-medium/",
+    "brand": "Schroth",
+    "color": "Black",
+    "options": {
+      "M": {
+        "mpn": "42292A"
+      },
+      "L": {
+        "mpn": "42293A",
+        "source": "https://www.schroth.com/de/racing/racing/details/show/id-20-super-sport-xlt-large/"
+      }
+    }
+  },
+  "schuberth-sp1-carbon-evo-full-face-helmet": {
+    "source": "https://www.demon-tweeks.com/au/schuberth-sp1-carbon-evo-helmet-7002340/",
+    "brand": "Schuberth",
+    "color": "Carbon",
+    "options": {
+      "54": {
+        "mpn": "1010007322"
+      },
+      "55": {
+        "mpn": "1010007324"
+      },
+      "57": {
+        "mpn": "1010007325"
+      },
+      "58-59": {
+        "mpn": "1010007326"
+      },
+      "60-61": {
+        "mpn": "1010007327"
+      },
+      "62": {
+        "mpn": "1010007328"
+      },
+      "63": {
+        "mpn": "1010007329"
+      }
+    }
+  },
+  "schuberth-sk1-carbon-evo-karting-helmet": {
+    "source": "https://www.demon-tweeks.com/schuberth-sk1-carbon-evo-kart-helmet-7002341/",
+    "brand": "Schuberth",
+    "color": "Carbon",
+    "options": {
+      "52-53": {
+        "mpn": "1010007323",
+        "gtin": "4017765162801",
+        "barcodeSource": "https://www.drakekart.com/en/caschi/2158-6721-helmet-sk1-carbon-evo-schuberth.html"
+      },
+      "54-55": {
+        "mpn": "1010007351",
+        "gtin": "4017765162818",
+        "barcodeSource": "https://www.drakekart.com/en/caschi/2158-helmet-sk1-carbon-evo-schuberth.html"
+      },
+      "56": {
+        "mpn": "1010007352"
+      },
+      "57": {
+        "mpn": "1010007353"
+      },
+      "58-59": {
+        "mpn": "1010007354"
+      },
+      "59+": {
+        "mpn": "1010007355"
+      }
+    }
+  },
+  "simpson-racing-viper-iridium-replacement-shield": {
+    "source": "https://www.simpsonraceproducts.com/products/helmets/accessories/automotive/shields_and_visors/viper/parts/VPR03",
+    "brand": "Simpson Racing",
+    "color": "Iridium Red",
+    "options": {
+      "One": {
+        "mpn": "VPR03",
+        "gtin": "090127460238"
+      }
+    }
+  },
+  "simpson-racing-hans-m6-anchor": {
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/accessories/anchors/parts/M61HAKSAH",
+    "brand": "Simpson Racing",
+    "color": "Black / Yellow",
+    "options": {
+      "One": {
+        "mpn": "M61HAKSAH",
+        "gtin": "090127437933"
+      }
+    }
+  },
+  "simpson-racing-hybrid-s-small-post-anchor": {
+    "source": "https://www.simpsonraceproducts.com/products/head_and_neck_restraints/hybrid/hybrid_s/parts/HYSSML11PA",
+    "brand": "Simpson Racing",
+    "color": "Black",
+    "options": {
+      "S": {
+        "mpn": "HYSSML11PA",
+        "gtin": "090127415986"
+      }
+    }
+  }
+}

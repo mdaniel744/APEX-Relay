@@ -83,6 +83,34 @@ export const deliveryDays = {
   Freight: "6-12",
 } as const;
 export const freeGroundMinimum = 30000;
+// Reservations and a local preview do not require a tax quote. A purchase does.
+export function deliveryRegions(
+  methods: PaymentOptions,
+  rates: Record<string, number>,
+) {
+  if (!Object.values(methods).some((m) => m === "invoice" || m === "live"))
+    return states;
+  return states.filter(
+    (s) => Number.isInteger(rates[s]) && rates[s] >= 0 && rates[s] <= 10000,
+  );
+}
+export function deliveryArea(regions: string[]) {
+  if (regions.length === states.length)
+    return "the 48 contiguous states and Washington, DC";
+  if (regions.length === 1 && regions[0] === "OR") return "Oregon";
+  return regions.join(", ");
+}
+export function supportedZip(zip: string, regions: string[]) {
+  if (
+    !/^\d{5}(-\d{4})?$/.test(zip) ||
+    /^(00[679]|96[6789]|99[5-9]|000)/.test(zip)
+  )
+    return false;
+  return (
+    regions.length > 0 &&
+    (regions.length !== 1 || regions[0] !== "OR" || /^97[0-9]/.test(zip))
+  );
+}
 export function delivery(sub: number, freight: boolean, express: boolean) {
   return freight ? 14900 : express ? 2995 : sub >= freeGroundMinimum ? 0 : 1295;
 }
@@ -95,11 +123,7 @@ export function quote(
   taxRates: Record<string, number> = {},
 ) {
   if (!cart.length) throw Error("Your cart is empty.");
-  if (
-    !states.includes(region) ||
-    !/^\d{5}(-\d{4})?$/.test(zip) ||
-    /^(00[679]|96[6789]|99[5-9]|000)/.test(zip)
-  )
+  if (!states.includes(region) || !supportedZip(zip, states))
     throw Error("Choose a supported US delivery address.");
   const usage: Record<string, number> = {};
   let freight = false;

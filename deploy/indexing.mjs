@@ -221,6 +221,8 @@ export async function auditIndexing(localBase = origin, local = fetch) {
         assert(row, v.sku);
         assert.equal(v.offers.url, origin + row.path);
         assert.equal(v.offers.priceCurrency, "USD");
+        assert.equal(v.gtin, row.gtin, v.sku);
+        assert.equal(v.mpn, row.mpn, v.sku);
         assert.equal(v.offers.price, (row.price / 100).toFixed(2));
         assert.equal(
           v.offers.availability === "https://schema.org/InStock",

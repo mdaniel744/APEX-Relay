@@ -8,7 +8,7 @@ import { ask, message } from "./request";
 import { policies } from "../lib/info";
 import { ProductResearch, type HelmetCandidate } from "./research";
 import { ReviewDesk } from "./reviews";
-import { downloadInvoice } from "../lib/invoice";
+import { deliveryWindow, downloadInvoice } from "../lib/invoice";
 type Panel = State & {
   candidates: HelmetCandidate[];
   liveInventory?: { sku: string; name: string; price: number; stock: number }[];
@@ -31,6 +31,35 @@ function download(data: string, name: string) {
 function fields(e: FormEvent<HTMLFormElement>) {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.currentTarget));
+}
+const paymentDeadline = (expires: number) =>
+  new Date(expires).toLocaleString("en-US", {
+    dateStyle: "medium",
+    timeStyle: "long",
+    timeZone: "America/Los_Angeles",
+  });
+
+function paymentDraft(o: State["orders"][number]) {
+  const body = [
+    "Thank you for your order. We have confirmed order " + o.id + ".",
+    "Your invoice total is " +
+      money(o.totals.total) +
+      " USD. Use " +
+      o.id +
+      " as your bank transfer reference. Payment must clear by " +
+      paymentDeadline(o.expires) +
+      ".",
+    "Estimated delivery is " + deliveryWindow(o.totals) + ".",
+    "If you have already transferred the funds, please wait for confirmation before taking any further action.",
+  ].join("\r\n\r\n");
+  return (
+    "mailto:" +
+    encodeURIComponent(o.address.email).replace("%40", "@") +
+    "?subject=" +
+    encodeURIComponent("Apex Relay • Invoice " + o.id) +
+    "&body=" +
+    encodeURIComponent(body + "\r\n\r\n")
+  );
 }
 export function Admin() {
   const [s, set] = useState<Panel>(),
@@ -96,6 +125,9 @@ export function Admin() {
       </form>
     );
   const p = s.products.find((x) => x.slug === slug) || s.products[0];
+  const awaitingTransfers = s.orders.filter(
+    (o) => o.payment === "invoice" && o.state === "Pending",
+  ).length;
   const editor = p ? productContent(p) : null;
   const rows = s.products
     .flatMap((a) => a.variants.map((v) => ({ p: a, v })))
@@ -132,6 +164,17 @@ export function Admin() {
       <b>
         Store · {s.role} · {s.orders.length} orders · {s.tickets.length} tickets
       </b>
+      {awaitingTransfers > 0 && (
+        <div className="note">
+          <button type="button" className="under" onClick={() => go("Orders")}>
+            {awaitingTransfers}{" "}
+            {awaitingTransfers === 1 ? "invoice awaits" : "invoices await"}{" "}
+            payment
+          </button>
+          . Check sent mail before emailing instructions. The internal mailbox
+          records events only.
+        </div>
+      )}
       <div className="pills">
         {[
           "Inventory",
@@ -700,32 +743,27 @@ export function Admin() {
                   Download invoice
                 </button>
                 {o.state === "Pending" && (
-                  <a
-                    className="under"
-                    href={
-                      "mailto:" +
-                      encodeURIComponent(o.address.email).replace("%40", "@") +
-                      "?subject=" +
-                      encodeURIComponent("Apex Relay • Invoice " + o.id) +
-                      "&body=" +
-                      encodeURIComponent(
-                        "Thank you for your order. Your invoice total is " +
-                          money(o.totals.total) +
-                          " USD. Please use " +
-                          o.id +
-                          " as the bank transfer reference.\n\n",
-                      )
-                    }
-                  >
-                    Prepare payment email
-                  </a>
-                )}
-                {o.state === "Pending" && (
-                  <small>
-                    Attach the invoice and add verified bank instructions before
-                    sending from the store mailbox. Verify receipt before
-                    shipping.
-                  </small>
+                  <>
+                    <a
+                      className="under"
+                      href={paymentDraft(o)}
+                      onClick={(e) => {
+                        if (o.expires <= Date.now()) {
+                          e.preventDefault();
+                          note(
+                            "Payment deadline passed. Refresh orders before contacting the customer.",
+                          );
+                        }
+                      }}
+                    >
+                      Prepare confirmation email
+                    </a>
+                    <small>
+                      Attach the invoice and add verified bank instructions
+                      before sending from the store mailbox. Verify cleared
+                      funds before shipping.
+                    </small>
+                  </>
                 )}
               </div>
             )}
@@ -761,7 +799,10 @@ export function Admin() {
               {o.state === "Pending" && (
                 <span>
                   {" "}
-                  · Reserved until {new Date(o.expires).toLocaleString()}
+                  {o.payment === "invoice"
+                    ? "· Payment due by " + paymentDeadline(o.expires)
+                    : "· Reserved until " +
+                      new Date(o.expires).toLocaleString()}
                 </span>
               )}
             </p>
@@ -841,7 +882,7 @@ export function Admin() {
                   onSubmit={(e) => {
                     const d = fields(e);
                     if (
-                      (o.payment === "offline" || o.payment === "invoice") &&
+                      o.state === "Pending" &&
                       !window.confirm(
                         "Cancel this unpaid order and release stock?",
                       )

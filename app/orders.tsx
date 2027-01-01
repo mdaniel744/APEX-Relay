@@ -31,6 +31,8 @@ import {
   type PaymentOptions,
   delivery,
   deliveryDays,
+  deliveryArea,
+  supportedZip,
 } from "../lib/commerce";
 import type { PublicContact } from "../lib/business";
 import { ContactDetails } from "./contact-details";
@@ -83,10 +85,12 @@ function AddressForm({
   a,
   update,
   billing = false,
+  regions = states,
 }: {
   a: Address;
   update: (v: Address) => void;
   billing?: boolean;
+  regions?: string[];
 }) {
   return (
     <div className="purchase-fields">
@@ -120,7 +124,7 @@ function AddressForm({
                 onChange={(e) => update({ ...a, state: e.target.value })}
               >
                 <option value="">State</option>
-                {states.map((s) => (
+                {regions.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
@@ -487,7 +491,8 @@ export function Checkout({
   publicStore: boolean;
   taxRates?: Record<string, number>;
 }) {
-  const { cart, all, ready, save, holdsOnly, requestCount } = useStore();
+  const { cart, all, ready, save, holdsOnly, requestCount, regions } =
+    useStore();
   const [selected, choose] = useState<PaymentMethod>(() =>
     publicStore
       ? (paymentChoices.find(
@@ -638,6 +643,10 @@ export function Checkout({
     e.preventDefault();
     if (!totals || busy || submitting.current || unavailable || pending) return;
     if (!reviewing) {
+      if (!regions.includes(a.state) || !supportedZip(a.zip, [a.state])) {
+        fail("Check that the ZIP code matches your delivery state.");
+        return;
+      }
       if (!validZip) {
         fail("Enter a five-digit ZIP code or ZIP+4.");
         return;
@@ -887,8 +896,19 @@ export function Checkout({
               </section>
               <section>
                 <h2>Delivery address</h2>
-                <small>We ship within the contiguous United States.</small>
-                <AddressForm a={a} update={addr} />
+                <small>
+                  Delivery to {deliveryArea(regions)}.{" "}
+                  {regions.length < states.length && (
+                    <>
+                      Outside this area?{" "}
+                      <a href="/contact?topic=Delivery" className="under">
+                        Ask about delivery
+                      </a>
+                      .
+                    </>
+                  )}
+                </small>
+                <AddressForm a={a} update={addr} regions={regions} />
                 <label className="check">
                   <input
                     name="same"
@@ -999,6 +1019,28 @@ export function Checkout({
               <span>
                 {holdsOnly ? (
                   "I understand this is a free reservation and no payment will be taken."
+                ) : mode === "invoice" && totals ? (
+                  <>
+                    I agree to the{" "}
+                    <a
+                      className="under"
+                      href="/terms"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      terms of sale
+                    </a>{" "}
+                    and will pay {money(totals.total)} USD by{" "}
+                    <a
+                      className="under"
+                      href="/payments"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      bank transfer
+                    </a>
+                    . Payment must clear within five days of placing my order.
+                  </>
                 ) : (
                   <>
                     I’ve checked the items, sizes, delivery address and{" "}
@@ -1072,11 +1114,13 @@ function statusTitle(o: Summary, done: boolean) {
     case "Canceled":
       return "Order canceled";
     case "Expired":
+      if (o.payment === "invoice") return "Payment deadline passed";
       return "Reservation expired";
     case "Failed":
       return "Payment failed";
     case "Pending":
       if (o.payment === "offline") return "Reservation received";
+      if (o.payment === "invoice") return "Order confirmed";
       return o.method === "bank"
         ? "Order received"
         : done || o.processing
@@ -1129,16 +1173,21 @@ export function Orders({
         if (
           result.state === "Pending" &&
           result.method === "bank" &&
-          result.payment === "live"
+          (result.payment === "live" || result.payment === "invoice")
         ) {
           const remaining = result.expires - Date.now();
-          if (remaining <= 0) result.bank = undefined;
-          else
+          if (remaining <= 0) {
+            result.bank = undefined;
+            result.state = "Expired";
+          } else
             delay = setTimeout(() => {
               // Suppress old instructions even if the subsequent lookup fails.
               set((current) =>
-                current?.id === id ? { ...current, bank: undefined } : current,
+                current?.id === id && current.state === "Pending"
+                  ? { ...current, bank: undefined, state: "Expired" }
+                  : current,
               );
+              confirmCancel(false);
               load(0);
             }, remaining + 100);
         }
@@ -1318,10 +1367,12 @@ export function Orders({
               <div className="stack">
                 {pending && (
                   <p>
-                    We’ll email your bank transfer instructions separately. Use{" "}
-                    <b>{o.id}</b> as your reference. Payment must clear by{" "}
-                    <b>{orderDate(o.expires, true)}</b>. If you’ve paid, wait
-                    for confirmation and do not send a second transfer.
+                    Download your invoice below and save the private tracking
+                    link. Our team will email bank transfer instructions
+                    separately. Use <b>{o.id}</b> as your reference. Payment
+                    must clear by <b>{orderDate(o.expires, true)}</b>. If you’ve
+                    paid, wait for confirmation and do not send a second
+                    transfer.
                   </p>
                 )}
                 {pending && <p>Estimated delivery in {deliveryWindow(o)}.</p>}

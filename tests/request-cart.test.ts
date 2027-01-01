@@ -145,6 +145,7 @@ function store(cart: Line[]): Store {
     compare: [],
     warning: "",
     ready: true,
+    regions: ["OR"],
     holdsOnly: true,
     inventoryUnavailable: false,
     addRequest() {},

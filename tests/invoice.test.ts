@@ -7,6 +7,7 @@ import path from "node:path";
 import { NextRequest } from "next/server";
 import { apexStoreId } from "../lib/seller";
 import { invoiceHtml } from "../lib/invoice";
+import { publicReviews, reviewOptions } from "../lib/reviews";
 
 test("ECOM invoices, international billing, merchant availability and receipt controls", async () => {
   const base = "https://www.apexrelaysports.com";
@@ -78,7 +79,10 @@ test("ECOM invoices, international billing, merchant availability and receipt co
     assert.equal(all.length, 418);
     assert.equal(new Set(all.map((x) => x.id)).size, 418);
     assert.ok(all.every((x) => x.available));
-    assert.equal(all.filter((x) => x.mpn).length, 6);
+    assert.equal(
+      all.filter((x) => x.sku.startsWith("AR-019-") && x.mpn).length,
+      6,
+    );
     const shoes = all.filter((x) => x.category === "187");
     assert.equal(shoes.length, 60);
     assert.ok(shoes.every((x) => x.size && x.gender && x.ageGroup && x.system));
@@ -148,13 +152,37 @@ test("ECOM invoices, international billing, merchant availability and receipt co
     await call("checkout", { ...order, method: "card", mode: "offline" }, 400);
     await call("checkout", { ...order, address: billing }, 400);
     await call("checkout", { ...order, total: 1 }, 400);
+    await call("checkout", { ...order, agree: false }, 400);
+    await call(
+      "checkout",
+      { ...order, address: { ...address, zip: "10001" } },
+      400,
+    );
+    await call(
+      "checkout",
+      { ...order, address: { ...address, state: "CA", zip: "90210" } },
+      400,
+    );
     const o = await call("checkout", order);
+    assert.equal(o.payment, "invoice");
+    assert.equal(o.state, "Pending");
+    assert.equal(o.expires - o.created, 5 * 24 * 60 * 60 * 1000);
     assert.equal(o.taxPending, false);
     assert.equal(o.tax, 0);
     assert.equal(o.total, 59995);
     assert.equal(o.billing.country, "Canada");
     assert.equal(o.bank, undefined);
     assert.equal((await call("checkout", order)).id, o.id);
+    assert.equal(
+      await transact(
+        (s) =>
+          s.mail.filter(
+            (m) => m.to === address.email && m.subject.includes(o.id),
+          ).length,
+        false,
+      ),
+      1,
+    );
     const html = invoiceHtml(o);
     assert.ok(!html.includes("<script>"));
     assert.ok(
@@ -170,6 +198,9 @@ test("ECOM invoices, international billing, merchant availability and receipt co
     await transact((s) => {
       s.orders.find((x) => x.id === exp.id)!.expires = Date.now() - 1;
     });
+    const expired = await call("lookup", { id: exp.id });
+    assert.equal(expired.state, "Expired");
+    assert.doesNotMatch(invoiceHtml(expired), /Payment must clear/);
     assert.equal(await available(), true);
     const paid = await call("checkout", { ...order, key: randomUUID() });
     await call("login", { code: process.env.APEX_ADMIN_KEY });
@@ -181,9 +212,53 @@ test("ECOM invoices, international billing, merchant availability and receipt co
       verified: true,
     };
     await call("bank-receipt", { ...receipt, amount: 1 }, 400);
+    await call("bank-receipt", { ...receipt, id: exp.id }, 400);
     await call("bank-receipt", receipt);
+    const settled = await call("lookup", { id: paid.id });
+    assert.equal(settled.state, "Paid");
+    assert.deepEqual(settled.reviewOptions, []);
+    assert.doesNotMatch(invoiceHtml(settled), /Payment must clear/);
     await call("order", { id: paid.id, to: "Shipped", tracking: "TEST" });
-    assert.equal((await call("lookup", { id: paid.id })).state, "Shipped");
+    const shipped = await call("lookup", { id: paid.id });
+    assert.equal(shipped.state, "Shipped");
+    assert.deepEqual(shipped.reviewOptions, []);
+    await call("order", { id: paid.id, to: "Delivered" });
+    const delivered = await call("lookup", { id: paid.id });
+    assert.equal(delivered.state, "Delivered");
+    assert.equal(delivered.reviewOptions[0].sku, sku);
+    assert.equal(delivered.reviewOptions[0].status, "available");
+    const reviewed = await call("review", {
+      id: paid.id,
+      review: {
+        sku,
+        rating: 3,
+        nickname: "Racer",
+        body: "The helmet fit true to size.",
+      },
+    });
+    assert.equal(reviewed.reviewOptions[0].status, "pending");
+    await transact((s) => {
+      const sale = s.orders.find((x) => x.id === paid.id)!;
+      const entry = s.reviews!.find((r) => r.orderId === paid.id)!;
+      assert.equal(entry.status, "pending");
+      assert.deepEqual(publicReviews(s, apexStoreId), {});
+      entry.status = "published";
+      assert.equal(publicReviews(s, apexStoreId)[entry.slug][0].rating, 3);
+      assert.deepEqual(publicReviews(s, "unrelated"), {});
+      for (const change of [
+        { invoiceSeller: undefined },
+        { ecomStoreId: undefined },
+        { bankReceipt: undefined },
+        { bankReceipt: { ...sale.bankReceipt!, amount: 1 } },
+        { refund: 1 },
+        { totals: { ...sale.totals, taxPending: true } },
+      ]) {
+        const bad = { ...sale, ...change };
+        const changed = { ...s, orders: [bad] };
+        assert.deepEqual(reviewOptions(changed, bad), []);
+        assert.deepEqual(publicReviews(changed, apexStoreId), {});
+      }
+    }, false);
     assert.equal(await available(), false);
     assert.ok(!JSON.stringify(await variants()).includes("Customer Test"));
     process.env.APEX_INVOICE_ORDERS = "false";

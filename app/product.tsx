@@ -32,7 +32,7 @@ import {
   leaves,
 } from "../lib/catalog";
 import { productContent } from "../lib/product-content";
-import { delivery } from "../lib/commerce";
+import { delivery, deliveryArea, supportedZip, states } from "../lib/commerce";
 import { canCheckout, lineKey, remaining } from "../lib/cart";
 import { Modal, useStore } from "./bag";
 import { Card } from "./store";
@@ -457,11 +457,11 @@ function VisorCheck({ p }: { p: Product }) {
 
 function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
   const [zip, enter] = useState("");
+  const { regions } = useStore();
   const freight = isFreightItem(p);
   const price = delivery(subtotal, freight, false);
   const service = freight ? "Freight" : "Ground";
-  const valid =
-    /^\d{5}$/.test(zip) && !/^(00[679]|96[6789]|99[5-9]|000)/.test(zip);
+  const valid = supportedZip(zip, regions);
   return (
     <div className="delivery pdp-delivery">
       <div className="row">
@@ -480,14 +480,24 @@ function DeliveryEstimate({ p, subtotal }: { p: Product; subtotal: number }) {
       </div>
       <p aria-live="polite">
         {zip && !valid ? (
-          "Enter a supported five-digit US ZIP code."
+          <>
+            Enter a five-digit ZIP code in {deliveryArea(regions)}.{" "}
+            <a className="under" href="/contact?topic=Delivery">
+              Ask about delivery
+            </a>
+          </>
         ) : (
           <>
             {price
               ? service + " shipping · " + money(price)
               : "Free ground shipping"}
-            {zip ? " to " + zip : " within the contiguous US"}.{" "}
-            {zip && "Allow " + deliveryDays[service] + " business days. "}
+            {zip && regions.length === states.length
+              ? " to " + zip
+              : " to " + deliveryArea(regions)}
+            .{" "}
+            {"Allow " +
+              deliveryDays[service] +
+              " business days after payment confirmation. "}
             Final delivery cost depends on your full cart.
           </>
         )}
@@ -1068,6 +1078,12 @@ export function Detail({
                 <div>
                   <dt>SKU</dt>
                   <dd>{v.id}</dd>
+                </div>
+              )}
+              {!needsSize && v.listing && v.gtin && (
+                <div>
+                  <dt>GTIN</dt>
+                  <dd>{v.gtin}</dd>
                 </div>
               )}
               {!needsSize && v.mpn && (
